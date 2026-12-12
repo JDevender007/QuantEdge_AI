@@ -111,6 +111,16 @@ def run_event_backtest(
     cost_config = load_cost_config(config_dir)
     store = ParquetStore(data_dir)
 
+    # Point-in-time gating: drop signals for dates when the symbol was
+    # not an index member (if a membership history file exists).
+    pit_index = None
+    pit_path = Path(config_dir) / "universe_history.csv"
+    if pit_path.is_file():
+        from quantedge.data.universe_history import is_member, load_membership_index
+
+        pit_index = load_membership_index(pit_path)
+    pit_filtered_counts: dict[str, int] = {}
+
     # Generate features/signals once on full frames per symbol.
     features_by_symbol: dict[str, pd.DataFrame] = {}
     signals_by_symbol: dict[str, list] = {}
@@ -121,6 +131,12 @@ def run_event_backtest(
         bars = pd.read_parquet(path, engine="pyarrow")
         features = strategy.generate_features(bars)
         signals, _rej = strategy.generate_signal(features)
+        if pit_index:
+            kept = [
+                s for s in signals if is_member(pit_index, symbol, pd.Timestamp(s.timestamp).date())
+            ]
+            pit_filtered_counts[symbol] = int(len(signals) - len(kept))
+            signals = kept
         features_by_symbol[symbol] = features
         signals_by_symbol[symbol] = signals
 
@@ -232,6 +248,8 @@ def run_event_backtest(
         "symbols": symbols,
         "walk_forward_folds": int(walk_forward_folds),
         "research_override": bool(research_override),
+        "pit_filtered_signals_by_symbol": pit_filtered_counts,
+        "pit_filtering_applied": pit_index is not None,
         "metrics": pooled_metrics,
         "folds": fold_results if walk_forward_folds > 1 else None,
         "vectorbt_path_a": run_vectorbt_exploration(

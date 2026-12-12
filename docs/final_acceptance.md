@@ -113,4 +113,9 @@ ML/deep/ensemble/event-backtests. Verdict unchanged: validation fit
 improved, untouched-test performance stayed at-chance to negative
 (full table in docs/improvement_cycle_2.md). Positional showed PF 1.75
 on the survivorship-biased universe — explicitly not promoted.
-Test suite now **152 passed, 1 skipped**.
+Test suite now **156 passed, 1 skipped** (incl. point-in-time
+universe-history parser/interval/filter tests). The first PIT
+walk-forward pooled simulation (+2,599%) was diagnosed as a
+mixed-calendar pooling artifact (no leakage; verified 0 overlapping
+symbols) and replaced with global-calendar folds — corrected sims
+are −28%/−29%. See docs/improvement_cycle_2.md correction note.

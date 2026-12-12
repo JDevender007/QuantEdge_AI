@@ -1,8 +1,8 @@
 # Model Card — catboost (direction_5)
 
-- **Stage:** experimental (gate reasons: ['validation profit factor 1.0338708072249818 does not exceed 1.2'])
-- **Artifact:** `D:\Projects\QuantEdge-AI\models\catboost_direction_5_20261212T140333.joblib` sha256 `4ad887a074c29319…`
-- **Train/val/test rows:** 69642/22614/23416 (chronological per symbol, purged+embargoed)
+- **Stage:** experimental (gate reasons: ['validation profit factor 1.0354028736970977 does not exceed 1.2'])
+- **Artifact:** `D:\Projects\QuantEdge-AI\models\catboost_direction_5_20261212T151111.joblib` sha256 `7516d44d7b7d5b99…`
+- **Train/val/test rows:** 67543/22666/23489 (chronological per symbol, purged+embargoed)
 - **Symbols:** ADANIENT, ADANIPORTS, APOLLOHOSP, ASIANPAINT, AXISBANK, BAJAJ-AUTO, BAJAJFINSV, BAJFINANCE, BEL, BHARTIARTL, BSE, CIPLA, COALINDIA, DRREDDY, EICHERMOT, ETERNAL, GRASIM, HCLTECH, HDFCBANK, HDFCLIFE, HINDALCO, HINDUNILVR, ICICIBANK, INDIGO, INFY, ITC, JIOFIN, JSWSTEEL, KOTAKBANK, LT, M&M, MARUTI, MAXHEALTH, NESTLEIND, NTPC, ONGC, POWERGRID, RELIANCE, SBILIFE, SBIN, SHRIRAMFIN, SUNPHARMA, TATACONSUM, TATASTEEL, TCS, TECHM, TITAN, TMPV, TRENT, ULTRACEMCO
 - **Feature version:** v1 | **Labels:** v1
 
@@ -10,9 +10,9 @@
 
 | Split | Accuracy | Balanced acc | Macro F1 | Log loss | Sim net return | Sim profit factor |
 |---|---|---|---|---|---|---|
-| train | 0.5089 | 0.5188 | 0.4693 | 1.0281 | 29.2480 | 1.7348331207686936 |
-| val | 0.4082 | 0.3737 | 0.3578 | 1.0653 | 0.0400 | 1.0338708072249818 |
-| test | 0.4034 | 0.3550 | 0.3485 | 1.0617 | -0.1034 | 0.8970820644731394 |
+| train | 0.5190 | 0.5232 | 0.4766 | 1.0223 | 21.2825 | 2.3142395259036204 |
+| val | 0.4057 | 0.3668 | 0.3524 | 1.0717 | 0.0333 | 1.0354028736970977 |
+| test | 0.4067 | 0.3628 | 0.3543 | 1.0657 | -0.0777 | 0.9235564804502305 |
 
 ## Limitations
 

@@ -36,6 +36,19 @@ LightGBM bal-acc 0.365 (best macro-F1 0.360), sim **−14.8%**.
 Consistent weak classification signal that does not survive
 positioning + costs. Deep best epochs remain 0–1 even at 5× data.
 
+**Correction (PIT cycle):** the first PIT walk-forward run pooled
+per-symbol fold windows spanning different calendar eras into one
+simulation, producing a spurious +2,599% LightGBM figure. Diagnosis
+showed no train/test leakage (0 overlapping symbols) but the pooled
+panel chained single-name days from different eras — not a tradable
+portfolio. Walk-forward was rewritten with **global calendar folds**
+(35-day purge buffer, inner-split hyperparameter selection that
+cannot touch fold data). Corrected pooled OOF: LogReg bal-acc 0.367,
+sim **−28.3%**; LightGBM bal-acc 0.362, sim **−29.1%**. The weak
+classification signal (~0.36) is consistent across folds; the
+tradable result is negative. The spurious figure is retained here
+only as a documented methodology warning.
+
 Event backtests @₹100k (risk-sized, costs in):
 - Swing 50-stock: 102 trades, PF 1.04, +0.54% total (exposure ~small;
   ^NSEI +217% over the decade). Walk-forward folds (first 817 bars,
