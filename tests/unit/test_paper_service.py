@@ -99,7 +99,7 @@ def test_ensemble_provider_smoke_if_artifacts_exist():
     ensembles = (
         sorted((ROOT / "models").glob("ensemble_*.joblib")) if (ROOT / "models").is_dir() else []
     )
-    features = ROOT / "data" / "features" / "RELIANCE_1d_v1.parquet"
+    features = ROOT / "data" / "features" / "RELIANCE_1d_v2.parquet"
     if not ensembles or not features.is_file():
         pytest.skip("ensemble artifacts/data not present in this checkout")
     from quantedge.services.model_inference import EnsembleSignalProvider

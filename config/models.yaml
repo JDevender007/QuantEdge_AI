@@ -1,7 +1,60 @@
 # Phase 5 model experiment configuration.
-# These are fixed, pre-registered defaults - NOT tuned on validation/test.
+# Symbols expanded to the full current NIFTY-50 constituent list in the
+# improvement cycle (2026-12-12); point-in-time limitation documented in
+# config/universe.yaml. These are fixed, pre-registered defaults - NOT
+# tuned on validation/test.
 target: direction_5
-symbols: [RELIANCE, TCS, HDFCBANK, INFY, ICICIBANK]
+symbols:
+  - "ADANIENT"
+  - "ADANIPORTS"
+  - "APOLLOHOSP"
+  - "ASIANPAINT"
+  - "AXISBANK"
+  - "BAJAJ-AUTO"
+  - "BAJAJFINSV"
+  - "BAJFINANCE"
+  - "BEL"
+  - "BHARTIARTL"
+  - "BSE"
+  - "CIPLA"
+  - "COALINDIA"
+  - "DRREDDY"
+  - "EICHERMOT"
+  - "ETERNAL"
+  - "GRASIM"
+  - "HCLTECH"
+  - "HDFCBANK"
+  - "HDFCLIFE"
+  - "HINDALCO"
+  - "HINDUNILVR"
+  - "ICICIBANK"
+  - "INDIGO"
+  - "INFY"
+  - "ITC"
+  - "JIOFIN"
+  - "JSWSTEEL"
+  - "KOTAKBANK"
+  - "LT"
+  - "M&M"
+  - "MARUTI"
+  - "MAXHEALTH"
+  - "NESTLEIND"
+  - "NTPC"
+  - "ONGC"
+  - "POWERGRID"
+  - "RELIANCE"
+  - "SBILIFE"
+  - "SBIN"
+  - "SHRIRAMFIN"
+  - "SUNPHARMA"
+  - "TATACONSUM"
+  - "TATASTEEL"
+  - "TCS"
+  - "TECHM"
+  - "TITAN"
+  - "TMPV"
+  - "TRENT"
+  - "ULTRACEMCO"
 random_state: 42
 # Cost assumption for the Phase 5 signal simulation only (per side):
 transaction_cost_per_side_pct: 0.001

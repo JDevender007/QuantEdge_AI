@@ -170,6 +170,16 @@ re-run. Validation fit improved; untouched-test performance did not
 (all models ≈chance or below, all strategies negative vs buy-hold).
 See docs/final_acceptance.md for the complete audit and open items.
 
+## Improvement cycle 2 (10y / NIFTY-50 / VIX v2 / walk-forward)
+
+Data expanded to 10y × 51 instruments (current NIFTY-50 constituents;
+survivorship caveat in `config/universe.yaml`), features v2 adds
+India-VIX market features, and `quantedge.models.walkforward` provides
+validation-selected expanding-window retraining. All model/strategy
+families re-evaluated: classification ≈0.35 balanced accuracy OOF but
+simulations remain negative after costs; positional PF 1.75 carries a
+survivorship caveat and stays disabled. See docs/improvement_cycle_2.md.
+
 ## Target architecture (later phases, interfaces not yet built)
 
 ```

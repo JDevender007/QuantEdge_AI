@@ -1,0 +1,229 @@
+{
+  "chosen_hyperparams": {
+    "logistic_regression": {
+      "params": {
+        "C": 0.01
+      },
+      "val_log_loss": 1.0926107346076999
+    },
+    "lightgbm": {
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 31
+      },
+      "val_log_loss": 1.0480475597495382
+    }
+  },
+  "status": "ok",
+  "target": "direction_5",
+  "n_folds": 4,
+  "results": {
+    "logistic_regression": {
+      "params": {
+        "C": 0.01
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 68892,
+          "n_test": 11786,
+          "balanced_accuracy": 0.36466430464324356,
+          "macro_f1": 0.31208773397731365,
+          "sim_net_return_pct": -0.019634469193781645,
+          "sim_profit_factor": 1.0137431063390316
+        },
+        {
+          "fold": 1,
+          "n_train": 80678,
+          "n_test": 11830,
+          "balanced_accuracy": 0.3790253305968941,
+          "macro_f1": 0.3255113971517804,
+          "sim_net_return_pct": 0.21892320728317038,
+          "sim_profit_factor": 1.155534484405385
+        },
+        {
+          "fold": 2,
+          "n_train": 92508,
+          "n_test": 11831,
+          "balanced_accuracy": 0.36128158762399615,
+          "macro_f1": 0.3414134485977372,
+          "sim_net_return_pct": -0.2692739672573278,
+          "sim_profit_factor": 0.766272090955066
+        },
+        {
+          "fold": 3,
+          "n_train": 104339,
+          "n_test": 11833,
+          "balanced_accuracy": 0.3651405397944825,
+          "macro_f1": 0.3301953477559679,
+          "sim_net_return_pct": 0.005459822341717491,
+          "sim_profit_factor": 1.0220507467029485
+        }
+      ],
+      "pooled_oof": {
+        "classification": {
+          "accuracy": 0.36634940778341796,
+          "balanced_accuracy": 0.36493175770354885,
+          "macro_f1": 0.3292796196165473,
+          "weighted_f1": 0.3732811336874629,
+          "confusion_matrix": [
+            [
+              9836,
+              4856,
+              5171
+            ],
+            [
+              2113,
+              1621,
+              1022
+            ],
+            [
+              11245,
+              5552,
+              5864
+            ]
+          ],
+          "n": 47280,
+          "per_class": {
+            "-1": {
+              "precision": 0.4240751918599638,
+              "recall": 0.4951920656497005,
+              "f1": 0.4568827368372158,
+              "support": 19863
+            },
+            "0": {
+              "precision": 0.13475766896666388,
+              "recall": 0.34083263246425566,
+              "f1": 0.19314864462317546,
+              "support": 4756
+            },
+            "1": {
+              "precision": 0.4863564734179315,
+              "recall": 0.2587705749966904,
+              "f1": 0.33780747738925054,
+              "support": 22661
+            }
+          },
+          "log_loss": 1.090359152252669
+        },
+        "simulation": {
+          "days": 979,
+          "total_net_return_pct": -0.3479593019932071,
+          "total_gross_return_pct": -0.11832504379328512,
+          "benchmark_total_return_pct": 0.6244549803946895,
+          "total_cost_pct": 0.3015788783810275,
+          "profit_factor_daily": 0.7234907587153697,
+          "win_rate_active_days": 0.4463738508682329,
+          "max_drawdown_pct": -0.40067838556592894,
+          "position_changes": 9503,
+          "cost_per_side_pct": 0.001
+        },
+        "n": 47280
+      }
+    },
+    "lightgbm": {
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 31
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 68892,
+          "n_test": 11786,
+          "balanced_accuracy": 0.35588988829221413,
+          "macro_f1": 0.3557232904124296,
+          "sim_net_return_pct": -0.1554646892391215,
+          "sim_profit_factor": 0.9543157039259383
+        },
+        {
+          "fold": 1,
+          "n_train": 80678,
+          "n_test": 11830,
+          "balanced_accuracy": 0.3829398509802333,
+          "macro_f1": 0.35792459414150896,
+          "sim_net_return_pct": -0.14599333308831763,
+          "sim_profit_factor": 0.9480907926385859
+        },
+        {
+          "fold": 2,
+          "n_train": 92508,
+          "n_test": 11831,
+          "balanced_accuracy": 0.3588195116784734,
+          "macro_f1": 0.35186365670861247,
+          "sim_net_return_pct": -0.17825313454111635,
+          "sim_profit_factor": 0.8830934286025696
+        },
+        {
+          "fold": 3,
+          "n_train": 104339,
+          "n_test": 11833,
+          "balanced_accuracy": 0.3583200661609949,
+          "macro_f1": 0.3504297815737029,
+          "sim_net_return_pct": -0.0398813120949536,
+          "sim_profit_factor": 0.9366234773443315
+        }
+      ],
+      "pooled_oof": {
+        "classification": {
+          "accuracy": 0.42366751269035535,
+          "balanced_accuracy": 0.36543938018530103,
+          "macro_f1": 0.3604231359398389,
+          "weighted_f1": 0.43088343108343014,
+          "confusion_matrix": [
+            [
+              9230,
+              2872,
+              7761
+            ],
+            [
+              2028,
+              933,
+              1795
+            ],
+            [
+              9692,
+              3101,
+              9868
+            ]
+          ],
+          "n": 47280,
+          "per_class": {
+            "-1": {
+              "precision": 0.4405727923627685,
+              "recall": 0.4646830790917787,
+              "f1": 0.45230686300933526,
+              "support": 19863
+            },
+            "0": {
+              "precision": 0.13509991311902694,
+              "recall": 0.19617325483599662,
+              "f1": 0.16000685988681188,
+              "support": 4756
+            },
+            "1": {
+              "precision": 0.5080313014827018,
+              "recall": 0.4354618066281276,
+              "f1": 0.46895568492336936,
+              "support": 22661
+            }
+          },
+          "log_loss": 1.057027112093582
+        },
+        "simulation": {
+          "days": 979,
+          "total_net_return_pct": -0.1480949230602132,
+          "total_gross_return_pct": 0.4695938368720345,
+          "benchmark_total_return_pct": 0.6244549803946895,
+          "total_cost_pct": 0.5452246281520485,
+          "profit_factor_daily": 0.922952185588768,
+          "win_rate_active_days": 0.45658835546475995,
+          "max_drawdown_pct": -0.21593599374287198,
+          "position_changes": 16450,
+          "cost_per_side_pct": 0.001
+        },
+        "n": 47280
+      }
+    }
+  }
+}

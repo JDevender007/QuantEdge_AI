@@ -254,6 +254,10 @@ def _cmd_features_build(args) -> int:
     bench_path = store.processed_path("^NSEI", args.frequency)
     if bench_path.is_file():
         benchmark = pd.read_parquet(bench_path, engine="pyarrow")
+    vix = None
+    vix_path = store.processed_path("^INDIAVIX", args.frequency)
+    if vix_path.is_file():
+        vix = pd.read_parquet(vix_path, engine="pyarrow")
 
     results = []
     for path in files:
@@ -263,10 +267,12 @@ def _cmd_features_build(args) -> int:
             if safe_symbol.startswith("IDX_")
             else safe_symbol
         )
+        if symbol == "^INDIAVIX":
+            continue  # VIX is an input feature source, not a modeled symbol
         bars = pd.read_parquet(path, engine="pyarrow")
         bench_arg = None if symbol == "^NSEI" else benchmark
-        features = build_features(bars, benchmark=bench_arg, frequency=freq)
-        out_path, meta_path = save_feature_dataset(features, symbol, freq, data_dir, version="v1")
+        features = build_features(bars, benchmark=bench_arg, frequency=freq, vix=vix)
+        out_path, meta_path = save_feature_dataset(features, symbol, freq, data_dir, version="v2")
         results.append(
             {
                 "symbol": symbol,
@@ -288,7 +294,7 @@ def _cmd_features_build(args) -> int:
         init_db(engine)
         session = session_factory(engine)()
         try:
-            registered = register_feature_metadata(session, FEATURE_REGISTRY, version="v1")
+            registered = register_feature_metadata(session, FEATURE_REGISTRY, version="v2")
             session.commit()
         finally:
             session.close()
@@ -1057,6 +1063,72 @@ def _cmd_monitoring_health(args) -> int:
     return 2 if report["status"] == "fail" else 0
 
 
+def _cmd_models_walkforward(args) -> int:
+    setup_logging("INFO")
+    root = _project_root()
+    config_dir = _resolve_config_dir(args)
+    data_dir = args.data_dir or (root / "data")
+    try:
+        import json as _json
+        from datetime import UTC, datetime
+
+        from quantedge.models.config import load_models_config
+        from quantedge.models.walkforward import run_walk_forward, select_hyperparams
+
+        cfg = load_models_config(config_dir)
+        symbols = (
+            [s.strip() for s in args.symbols.split(",") if s.strip()]
+            if args.symbols
+            else cfg.symbols
+        )
+        model_names = tuple(s.strip() for s in args.models.split(",") if s.strip())
+        chosen = select_hyperparams(
+            data_dir,
+            symbols,
+            target=args.target or cfg.target,
+            frequency=args.frequency,
+            random_state=cfg.random_state,
+        )
+        summary = run_walk_forward(
+            data_dir,
+            symbols,
+            model_names=model_names,
+            target=args.target or cfg.target,
+            frequency=args.frequency,
+            n_folds=args.folds,
+            random_state=cfg.random_state,
+            cost_per_side=cfg.transaction_cost_per_side_pct,
+            chosen_params=chosen,
+        )
+    except Exception as exc:
+        print(f"MODEL ERROR: {exc}", file=sys.stderr)
+        return 2
+    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
+    reports_dir = root / "reports" / "model_evaluation"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    out_path = reports_dir / f"walkforward_{run_id}.json"
+    out_path.write_text(
+        _json.dumps({"chosen_hyperparams": chosen, **summary}, indent=2, default=str),
+        encoding="utf-8",
+    )
+    compact = {
+        "chosen_hyperparams": chosen,
+        "report_path": str(out_path),
+        "pooled": {
+            name: {
+                "balanced_accuracy": r["pooled_oof"]["classification"]["balanced_accuracy"],
+                "macro_f1": r["pooled_oof"]["classification"]["macro_f1"],
+                "sim_net_return_pct": r["pooled_oof"]["simulation"]["total_net_return_pct"],
+                "sim_profit_factor": r["pooled_oof"]["simulation"]["profit_factor_daily"],
+                "folds_bal_acc": [f["balanced_accuracy"] for f in r["folds"]],
+            }
+            for name, r in summary["results"].items()
+        },
+    }
+    print(json.dumps(compact, indent=2, default=str))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="quantedge", description="QuantEdge AI (Phase 1 foundation)"
@@ -1152,6 +1224,15 @@ def build_parser() -> argparse.ArgumentParser:
     mdt.add_argument("--frequency", default="1d")
     mdt.add_argument("--symbols", default=None)
     mdt.add_argument("--data-dir", type=Path, default=None)
+    mwf = models_sub.add_parser(
+        "walkforward", help="expanding-window WF evaluation (improvement cycle)"
+    )
+    mwf.add_argument("--models", default="logistic_regression,lightgbm")
+    mwf.add_argument("--folds", type=int, default=4)
+    mwf.add_argument("--target", default=None)
+    mwf.add_argument("--frequency", default="1d")
+    mwf.add_argument("--symbols", default=None)
+    mwf.add_argument("--data-dir", type=Path, default=None)
     ens = models_sub.add_parser("ensemble-train", help="validation-selected ensemble (Phase 8)")
     ens.add_argument("--target", default=None)
     ens.add_argument("--frequency", default="1d")
@@ -1313,6 +1394,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_models_deep_train(args)
         if args.models_command == "ensemble-train":
             return _cmd_models_ensemble_train(args)
+        if args.models_command == "walkforward":
+            return _cmd_models_walkforward(args)
         parser.print_help(sys.stderr)
         return 2
 

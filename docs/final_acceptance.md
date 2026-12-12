@@ -101,3 +101,16 @@ edge exists in this system yet.** Next accuracy levers (not done here):
 fundamentals, India-VIX as a model feature, walk-forward retraining,
 and Optuna search restricted to train/validation. Each must beat the
 baselines above on untouched test data before any approval claim.
+
+## Addendum — Improvement Cycle 2 (2026-12-12)
+
+Done since the audit above: **10y daily data** (2,472 bars/symbol),
+**full current NIFTY-50 universe downloaded** (point-in-time membership
+still OPEN — current list backfilled, survivorship bias applies),
+**India-VIX features (v2, 61 features)**, **walk-forward ML retraining**
+with validation-only hyperparameter selection, and full reruns of
+ML/deep/ensemble/event-backtests. Verdict unchanged: validation fit
+improved, untouched-test performance stayed at-chance to negative
+(full table in docs/improvement_cycle_2.md). Positional showed PF 1.75
+on the survivorship-biased universe — explicitly not promoted.
+Test suite now **152 passed, 1 skipped**.

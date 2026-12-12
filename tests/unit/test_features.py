@@ -129,7 +129,10 @@ def test_registry_matches_output_columns():
     df = _series()
     bench = _series().rename(columns={"close": "close"})  # same closes shape as benchmark
     bench["symbol"] = "^NSEI"
-    with_bench = build_features(df, benchmark=bench)
+    vix = _series()
+    vix["close"] = 15.0
+    with_bench = build_features(df, benchmark=bench, vix=vix)
+    assert with_bench["india_vix"].iloc[-1] == pytest.approx(15.0)
     registry_names = {s.name for s in FEATURE_REGISTRY}
     produced = {c for c in with_bench.columns if c in registry_names}
     assert produced == registry_names

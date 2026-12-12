@@ -11,7 +11,9 @@ import numpy as np
 import pandas as pd
 
 
-def add_market_features(df: pd.DataFrame, benchmark: pd.DataFrame) -> pd.DataFrame:
+def add_market_features(
+    df: pd.DataFrame, benchmark: pd.DataFrame, vix: pd.DataFrame | None = None
+) -> pd.DataFrame:
     out = df.copy()
     bench = benchmark[["timestamp", "close"]].copy()
     bench.columns = ["timestamp", "bench_close"]
@@ -34,4 +36,13 @@ def add_market_features(df: pd.DataFrame, benchmark: pd.DataFrame) -> pd.DataFra
     rolling_var = bench_lr1.rolling(60, min_periods=60).var()
     merged["rolling_beta_60"] = rolling_cov / rolling_var.replace(0, np.nan)
     merged["rolling_corr_60"] = stock_lr1.rolling(60, min_periods=60).corr(bench_lr1)
+
+    if vix is not None and not vix.empty:
+        v = vix[["timestamp", "close"]].copy()
+        v = v.drop_duplicates(subset="timestamp").sort_values("timestamp")
+        v["india_vix"] = v["close"].astype(float)
+        v["india_vix_change_5d"] = v["india_vix"] / v["india_vix"].shift(5) - 1.0
+        merged = merged.merge(
+            v[["timestamp", "india_vix", "india_vix_change_5d"]], on="timestamp", how="left"
+        )
     return merged

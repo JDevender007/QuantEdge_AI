@@ -4,15 +4,13 @@ Research-driven algorithmic trading research platform for Indian equity
 markets (NSE / BSE), base currency INR. Initial research capital ₹20,000
 (max ₹25,000 in Phase 1 config validation).
 
-> **Status: Phases 1–13 + 5y improvement cycle complete.**
-> Full stack built and tested (149 passed): data → features → labels →
-> ML/deep/ensemble → strategies → risk engine → event backtester →
-> paper broker/service → Kite adapter (non-live, double-gated) → Docker
-> deployment (image built, compose stack smoked on PostgreSQL 17).
-> Improvement cycle expanded data 1y→5y and re-ran everything:
-> **still no validated edge** (see docs/final_acceptance.md).
-> Open by design: scalping (no tick data), live trading (compliance
-> items open), 8–12 week paper duration, cloud GPU, TFT/RL.
+> **Status: Phases 1–13 + improvement cycles 1–2 complete (152 tests pass).**
+> Full stack: data (10y, NIFTY-50) → features v2 (+VIX) → labels → ML/deep/
+> ensemble/walk-forward → strategies → risk engine → event backtester →
+> paper broker/service → Kite adapter (non-live) → Docker deployment.
+> **Still no validated edge** — 10y/50-stock reruns confirm it at scale
+> (docs/improvement_cycle_2.md). Open by design: scalping tick data, live
+> compliance items, 8–12wk paper clock, point-in-time universe/fundamentals.
 > **Cannot place real orders.**
 
 ## Design principles (non-negotiable)
@@ -237,7 +235,7 @@ src/quantedge/ __init__.py, __main__.py, main.py
                features/{price,technical,volume,volatility,statistical,market}_features.py
                features/feature_pipeline.py        # build_features + FEATURE_REGISTRY (59, v1)
                labels/{config,generation,validation,splits,pipeline}.py
-               models/{config,dataset,classifiers,metrics,training,registry,runner}.py
+               models/{config,dataset,classifiers,metrics,training,registry,runner,walkforward}.py
                models/deep_learning/{config,device,sequences,models,training,runner}.py
                news/{schemas,providers,storage,sentiment,features,pipeline}.py
                regimes/{inputs,detectors,evaluation,pipeline}.py
@@ -252,12 +250,12 @@ scripts/       check_environment.py, download_data.py, validate_data.py
                sync_database.py, build_features.py, generate_labels.py
                train_models.py, evaluate_models.py, train_deep_models.py
                collect_news.py, evaluate_regimes.py, train_ensemble.py, backtest_strategies.py
-               run_backtest.py, test_risk.py, run_paper_trading.py
+               run_backtest.py, test_risk.py, run_paper_trading.py, run_walkforward.py
 tests/unit/    test_config.py, test_exceptions_and_logging.py, test_main_and_hardware.py
                test_data_providers.py, test_data_validation_pipeline.py
                test_db.py, test_features.py, test_labels.py, test_label_splits.py, test_models.py, test_deep_learning.py
                test_news.py, test_regimes.py, test_ensemble.py, test_strategies.py
-               test_risk_and_costs.py, test_backtest_engine.py, test_paper_broker.py, test_paper_service.py
+               test_risk_and_costs.py, test_backtest_engine.py, test_paper_broker.py, test_paper_service.py, test_walkforward.py
 tests/stress/  test_stress.py
 tests/leakage/ test_feature_no_lookahead.py, test_label_no_lookahead.py
 tests/integration/ test_postgres_smoke.py          # gated by QUANTEDGE_TEST_PG_URL
@@ -288,9 +286,10 @@ reports/       data_quality/, model_evaluation/, strategies/<id>_backtest_<run>.
 
 ## Next phase
 
-All 13 phases + the 5y improvement cycle are implemented (see
-docs/final_acceptance.md for the item-by-item audit and open items).
-Next accuracy levers, in order: 10y data + point-in-time NIFTY universe,
-point-in-time fundamentals, India-VIX model feature, walk-forward
-retraining, Optuna restricted to train/validation — each must beat the
-current baselines on untouched test data before any approval claim.
+All 13 phases + improvement cycles 1–2 (10y data, NIFTY-50 universe,
+VIX features v2, walk-forward ML) are implemented — see
+docs/final_acceptance.md + docs/improvement_cycle_2.md.
+Next levers, in order: point-in-time constituent history, point-in-time
+fundamentals, Optuna restricted to train/validation, and starting the
+8–12 week paper clock — each must beat current baselines on untouched
+test data before any approval claim.

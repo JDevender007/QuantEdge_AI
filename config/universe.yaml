@@ -1,36 +1,214 @@
-# Controlled initial universe (Phase 2).
-# IMPORTANT point-in-time limitation: membership below is as of `as_of` (the
-# collection date). It must NOT be used to claim these were the constituents
-# in earlier years. Historical membership files are a later-phase task.
-as_of: "2026-12-11"
+# Expanded universe (improvement cycle 2, 2026-12-12).
+# Constituent list source: public NIFTY 50 list (Wikipedia, accessed 2026-12-12;
+# NSE's official constituent API returned 404/403 in probes).
+# CRITICAL point-in-time limitation: these are CURRENT constituents applied
+# retrospectively for data download convenience. Historical membership is NOT
+# represented - results carry survivorship bias and must be read with that caveat.
+# Benchmark ^NSEI first, then constituents alphabetically.
+as_of: "2026-12-12"
 symbols:
   - symbol: "^NSEI"
     exchange: NSE
     yahoo_symbol: "^NSEI"
     instrument_type: benchmark
     name: NIFTY 50 index
-  - symbol: RELIANCE
+  - symbol: "ADANIENT"
     exchange: NSE
-    yahoo_symbol: RELIANCE.NS
+    yahoo_symbol: "ADANIENT.NS"
     instrument_type: equity
-    name: Reliance Industries
-  - symbol: TCS
+  - symbol: "ADANIPORTS"
     exchange: NSE
-    yahoo_symbol: TCS.NS
+    yahoo_symbol: "ADANIPORTS.NS"
     instrument_type: equity
-    name: Tata Consultancy Services
-  - symbol: HDFCBANK
+  - symbol: "APOLLOHOSP"
     exchange: NSE
-    yahoo_symbol: HDFCBANK.NS
+    yahoo_symbol: "APOLLOHOSP.NS"
     instrument_type: equity
-    name: HDFC Bank
-  - symbol: INFY
+  - symbol: "ASIANPAINT"
     exchange: NSE
-    yahoo_symbol: INFY.NS
+    yahoo_symbol: "ASIANPAINT.NS"
     instrument_type: equity
-    name: Infosys
-  - symbol: ICICIBANK
+  - symbol: "AXISBANK"
     exchange: NSE
-    yahoo_symbol: ICICIBANK.NS
+    yahoo_symbol: "AXISBANK.NS"
     instrument_type: equity
-    name: ICICI Bank
+  - symbol: "BAJAJ-AUTO"
+    exchange: NSE
+    yahoo_symbol: "BAJAJ-AUTO.NS"
+    instrument_type: equity
+  - symbol: "BAJAJFINSV"
+    exchange: NSE
+    yahoo_symbol: "BAJAJFINSV.NS"
+    instrument_type: equity
+  - symbol: "BAJFINANCE"
+    exchange: NSE
+    yahoo_symbol: "BAJFINANCE.NS"
+    instrument_type: equity
+  - symbol: "BEL"
+    exchange: NSE
+    yahoo_symbol: "BEL.NS"
+    instrument_type: equity
+  - symbol: "BHARTIARTL"
+    exchange: NSE
+    yahoo_symbol: "BHARTIARTL.NS"
+    instrument_type: equity
+  - symbol: "BSE"
+    exchange: NSE
+    yahoo_symbol: "BSE.NS"
+    instrument_type: equity
+  - symbol: "CIPLA"
+    exchange: NSE
+    yahoo_symbol: "CIPLA.NS"
+    instrument_type: equity
+  - symbol: "COALINDIA"
+    exchange: NSE
+    yahoo_symbol: "COALINDIA.NS"
+    instrument_type: equity
+  - symbol: "DRREDDY"
+    exchange: NSE
+    yahoo_symbol: "DRREDDY.NS"
+    instrument_type: equity
+  - symbol: "EICHERMOT"
+    exchange: NSE
+    yahoo_symbol: "EICHERMOT.NS"
+    instrument_type: equity
+  - symbol: "ETERNAL"
+    exchange: NSE
+    yahoo_symbol: "ETERNAL.NS"
+    instrument_type: equity
+  - symbol: "GRASIM"
+    exchange: NSE
+    yahoo_symbol: "GRASIM.NS"
+    instrument_type: equity
+  - symbol: "HCLTECH"
+    exchange: NSE
+    yahoo_symbol: "HCLTECH.NS"
+    instrument_type: equity
+  - symbol: "HDFCBANK"
+    exchange: NSE
+    yahoo_symbol: "HDFCBANK.NS"
+    instrument_type: equity
+  - symbol: "HDFCLIFE"
+    exchange: NSE
+    yahoo_symbol: "HDFCLIFE.NS"
+    instrument_type: equity
+  - symbol: "HINDALCO"
+    exchange: NSE
+    yahoo_symbol: "HINDALCO.NS"
+    instrument_type: equity
+  - symbol: "HINDUNILVR"
+    exchange: NSE
+    yahoo_symbol: "HINDUNILVR.NS"
+    instrument_type: equity
+  - symbol: "ICICIBANK"
+    exchange: NSE
+    yahoo_symbol: "ICICIBANK.NS"
+    instrument_type: equity
+  - symbol: "INDIGO"
+    exchange: NSE
+    yahoo_symbol: "INDIGO.NS"
+    instrument_type: equity
+  - symbol: "INFY"
+    exchange: NSE
+    yahoo_symbol: "INFY.NS"
+    instrument_type: equity
+  - symbol: "ITC"
+    exchange: NSE
+    yahoo_symbol: "ITC.NS"
+    instrument_type: equity
+  - symbol: "JIOFIN"
+    exchange: NSE
+    yahoo_symbol: "JIOFIN.NS"
+    instrument_type: equity
+  - symbol: "JSWSTEEL"
+    exchange: NSE
+    yahoo_symbol: "JSWSTEEL.NS"
+    instrument_type: equity
+  - symbol: "KOTAKBANK"
+    exchange: NSE
+    yahoo_symbol: "KOTAKBANK.NS"
+    instrument_type: equity
+  - symbol: "LT"
+    exchange: NSE
+    yahoo_symbol: "LT.NS"
+    instrument_type: equity
+  - symbol: "M&M"
+    exchange: NSE
+    yahoo_symbol: "M&M.NS"
+    instrument_type: equity
+  - symbol: "MARUTI"
+    exchange: NSE
+    yahoo_symbol: "MARUTI.NS"
+    instrument_type: equity
+  - symbol: "MAXHEALTH"
+    exchange: NSE
+    yahoo_symbol: "MAXHEALTH.NS"
+    instrument_type: equity
+  - symbol: "NESTLEIND"
+    exchange: NSE
+    yahoo_symbol: "NESTLEIND.NS"
+    instrument_type: equity
+  - symbol: "NTPC"
+    exchange: NSE
+    yahoo_symbol: "NTPC.NS"
+    instrument_type: equity
+  - symbol: "ONGC"
+    exchange: NSE
+    yahoo_symbol: "ONGC.NS"
+    instrument_type: equity
+  - symbol: "POWERGRID"
+    exchange: NSE
+    yahoo_symbol: "POWERGRID.NS"
+    instrument_type: equity
+  - symbol: "RELIANCE"
+    exchange: NSE
+    yahoo_symbol: "RELIANCE.NS"
+    instrument_type: equity
+  - symbol: "SBILIFE"
+    exchange: NSE
+    yahoo_symbol: "SBILIFE.NS"
+    instrument_type: equity
+  - symbol: "SBIN"
+    exchange: NSE
+    yahoo_symbol: "SBIN.NS"
+    instrument_type: equity
+  - symbol: "SHRIRAMFIN"
+    exchange: NSE
+    yahoo_symbol: "SHRIRAMFIN.NS"
+    instrument_type: equity
+  - symbol: "SUNPHARMA"
+    exchange: NSE
+    yahoo_symbol: "SUNPHARMA.NS"
+    instrument_type: equity
+  - symbol: "TATACONSUM"
+    exchange: NSE
+    yahoo_symbol: "TATACONSUM.NS"
+    instrument_type: equity
+  - symbol: "TATASTEEL"
+    exchange: NSE
+    yahoo_symbol: "TATASTEEL.NS"
+    instrument_type: equity
+  - symbol: "TCS"
+    exchange: NSE
+    yahoo_symbol: "TCS.NS"
+    instrument_type: equity
+  - symbol: "TECHM"
+    exchange: NSE
+    yahoo_symbol: "TECHM.NS"
+    instrument_type: equity
+  - symbol: "TITAN"
+    exchange: NSE
+    yahoo_symbol: "TITAN.NS"
+    instrument_type: equity
+  - symbol: "TMPV"
+    exchange: NSE
+    yahoo_symbol: "TMPV.NS"
+    instrument_type: equity
+  - symbol: "TRENT"
+    exchange: NSE
+    yahoo_symbol: "TRENT.NS"
+    instrument_type: equity
+  - symbol: "ULTRACEMCO"
+    exchange: NSE
+    yahoo_symbol: "ULTRACEMCO.NS"
+    instrument_type: equity

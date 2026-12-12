@@ -96,13 +96,15 @@ class EnsembleSignalProvider:
         self._benchmark = (
             pd.read_parquet(bench_path, engine="pyarrow") if bench_path.is_file() else None
         )
+        vix_path = Path(data_dir) / "processed" / "bars" / "IDX_INDIAVIX_1d.parquet"
+        self._vix = pd.read_parquet(vix_path, engine="pyarrow") if vix_path.is_file() else None
         self._history: dict[str, deque] = {s: deque(maxlen=seq_len) for s in symbols}
 
     def build_features(self, bars: pd.DataFrame) -> pd.DataFrame:
         """Feature frame WITH benchmark market features (matching training)."""
         from quantedge.features.feature_pipeline import build_features
 
-        return build_features(bars, benchmark=self._benchmark, frequency="1d")
+        return build_features(bars, benchmark=self._benchmark, frequency="1d", vix=self._vix)
 
     def _probabilities_for_row(self, symbol: str, row: pd.Series) -> np.ndarray | None:
         probs: dict[str, np.ndarray] = {}

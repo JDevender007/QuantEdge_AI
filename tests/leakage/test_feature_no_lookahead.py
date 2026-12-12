@@ -43,9 +43,13 @@ def _series(n=300):
 def test_truncation_does_not_change_past_features():
     df = _series()
     bench = _series()
-    full = build_features(df, benchmark=bench)
+    vix = _series()
+    vix["close"] = 15.0
+    full = build_features(df, benchmark=bench, vix=vix)
     cut = 180
-    truncated = build_features(df.iloc[:cut].copy(), benchmark=bench.iloc[:cut].copy())
+    truncated = build_features(
+        df.iloc[:cut].copy(), benchmark=bench.iloc[:cut].copy(), vix=vix.iloc[:cut].copy()
+    )
 
     feature_cols = [s.name for s in FEATURE_REGISTRY]
     for col in feature_cols:

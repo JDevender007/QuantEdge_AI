@@ -1,18 +1,18 @@
 # Model Card — majority (direction_5)
 
 - **Stage:** experimental (gate reasons: ['baseline models are never approved for paper trading'])
-- **Artifact:** `D:\Projects\QuantEdge-AI\models\majority_direction_5_20261212T024725.joblib` sha256 `fa4256999ac715e6…`
-- **Train/val/test rows:** 3505/1110/1185 (chronological per symbol, purged+embargoed)
-- **Symbols:** RELIANCE, TCS, HDFCBANK, INFY, ICICIBANK
+- **Artifact:** `D:\Projects\QuantEdge-AI\models\majority_direction_5_20261212T140333.joblib` sha256 `daf29431bca5a9e7…`
+- **Train/val/test rows:** 69642/22614/23416 (chronological per symbol, purged+embargoed)
+- **Symbols:** ADANIENT, ADANIPORTS, APOLLOHOSP, ASIANPAINT, AXISBANK, BAJAJ-AUTO, BAJAJFINSV, BAJFINANCE, BEL, BHARTIARTL, BSE, CIPLA, COALINDIA, DRREDDY, EICHERMOT, ETERNAL, GRASIM, HCLTECH, HDFCBANK, HDFCLIFE, HINDALCO, HINDUNILVR, ICICIBANK, INDIGO, INFY, ITC, JIOFIN, JSWSTEEL, KOTAKBANK, LT, M&M, MARUTI, MAXHEALTH, NESTLEIND, NTPC, ONGC, POWERGRID, RELIANCE, SBILIFE, SBIN, SHRIRAMFIN, SUNPHARMA, TATACONSUM, TATASTEEL, TCS, TECHM, TITAN, TMPV, TRENT, ULTRACEMCO
 - **Feature version:** v1 | **Labels:** v1
 
 ## Metrics (test is reported, never used for selection/approval)
 
 | Split | Accuracy | Balanced acc | Macro F1 | Log loss | Sim net return | Sim profit factor |
 |---|---|---|---|---|---|---|
-| train | 0.4913 | 0.3333 | 0.2196 | 17.5699 | 0.1245 | 1.0611235376443275 |
-| val | 0.4378 | 0.3333 | 0.2030 | 19.4164 | -0.0442 | 0.9510109655414417 |
-| test | 0.3983 | 0.3333 | 0.1899 | 20.7816 | -0.1298 | 0.8881924283763234 |
+| train | 0.4843 | 0.3333 | 0.2175 | 17.8110 | 4.1212 | 1.2007078308668078 |
+| val | 0.5096 | 0.3333 | 0.2250 | 16.9380 | 0.4059 | 1.1249761079103062 |
+| test | 0.4511 | 0.3333 | 0.2073 | 18.9568 | 0.0732 | 1.0581682291187713 |
 
 ## Limitations
 

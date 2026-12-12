@@ -1,18 +1,18 @@
 # Model Card — catboost (direction_5)
 
-- **Stage:** experimental (gate reasons: ['validation profit factor 0.9569613942926369 does not exceed 1.2', 'validation cost-aware net return is not positive'])
-- **Artifact:** `D:\Projects\QuantEdge-AI\models\catboost_direction_5_20261212T024725.joblib` sha256 `2c46e88ff8ddf019…`
-- **Train/val/test rows:** 3505/1110/1185 (chronological per symbol, purged+embargoed)
-- **Symbols:** RELIANCE, TCS, HDFCBANK, INFY, ICICIBANK
+- **Stage:** experimental (gate reasons: ['validation profit factor 1.0338708072249818 does not exceed 1.2'])
+- **Artifact:** `D:\Projects\QuantEdge-AI\models\catboost_direction_5_20261212T140333.joblib` sha256 `4ad887a074c29319…`
+- **Train/val/test rows:** 69642/22614/23416 (chronological per symbol, purged+embargoed)
+- **Symbols:** ADANIENT, ADANIPORTS, APOLLOHOSP, ASIANPAINT, AXISBANK, BAJAJ-AUTO, BAJAJFINSV, BAJFINANCE, BEL, BHARTIARTL, BSE, CIPLA, COALINDIA, DRREDDY, EICHERMOT, ETERNAL, GRASIM, HCLTECH, HDFCBANK, HDFCLIFE, HINDALCO, HINDUNILVR, ICICIBANK, INDIGO, INFY, ITC, JIOFIN, JSWSTEEL, KOTAKBANK, LT, M&M, MARUTI, MAXHEALTH, NESTLEIND, NTPC, ONGC, POWERGRID, RELIANCE, SBILIFE, SBIN, SHRIRAMFIN, SUNPHARMA, TATACONSUM, TATASTEEL, TCS, TECHM, TITAN, TMPV, TRENT, ULTRACEMCO
 - **Feature version:** v1 | **Labels:** v1
 
 ## Metrics (test is reported, never used for selection/approval)
 
 | Split | Accuracy | Balanced acc | Macro F1 | Log loss | Sim net return | Sim profit factor |
 |---|---|---|---|---|---|---|
-| train | 0.8536 | 0.8907 | 0.8345 | 0.6993 | 10.3716 | 3.9557539493702283 |
-| val | 0.4559 | 0.3628 | 0.3595 | 1.0065 | -0.0245 | 0.9569613942926369 |
-| test | 0.3814 | 0.3099 | 0.2870 | 1.0850 | -0.0726 | 0.9150791584913709 |
+| train | 0.5089 | 0.5188 | 0.4693 | 1.0281 | 29.2480 | 1.7348331207686936 |
+| val | 0.4082 | 0.3737 | 0.3578 | 1.0653 | 0.0400 | 1.0338708072249818 |
+| test | 0.4034 | 0.3550 | 0.3485 | 1.0617 | -0.1034 | 0.8970820644731394 |
 
 ## Limitations
 

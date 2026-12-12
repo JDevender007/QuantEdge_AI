@@ -1,18 +1,18 @@
 # Model Card — random_forest (direction_5)
 
-- **Stage:** experimental (gate reasons: ['validation profit factor 0.9632120019870771 does not exceed 1.2', 'validation cost-aware net return is not positive'])
-- **Artifact:** `D:\Projects\QuantEdge-AI\models\random_forest_direction_5_20261212T024725.joblib` sha256 `ede39ea0787784c3…`
-- **Train/val/test rows:** 3505/1110/1185 (chronological per symbol, purged+embargoed)
-- **Symbols:** RELIANCE, TCS, HDFCBANK, INFY, ICICIBANK
+- **Stage:** experimental (gate reasons: ['validation profit factor 0.8055465106587233 does not exceed 1.2', 'validation cost-aware net return is not positive'])
+- **Artifact:** `D:\Projects\QuantEdge-AI\models\random_forest_direction_5_20261212T140333.joblib` sha256 `3abc149a682dbb8b…`
+- **Train/val/test rows:** 69642/22614/23416 (chronological per symbol, purged+embargoed)
+- **Symbols:** ADANIENT, ADANIPORTS, APOLLOHOSP, ASIANPAINT, AXISBANK, BAJAJ-AUTO, BAJAJFINSV, BAJFINANCE, BEL, BHARTIARTL, BSE, CIPLA, COALINDIA, DRREDDY, EICHERMOT, ETERNAL, GRASIM, HCLTECH, HDFCBANK, HDFCLIFE, HINDALCO, HINDUNILVR, ICICIBANK, INDIGO, INFY, ITC, JIOFIN, JSWSTEEL, KOTAKBANK, LT, M&M, MARUTI, MAXHEALTH, NESTLEIND, NTPC, ONGC, POWERGRID, RELIANCE, SBILIFE, SBIN, SHRIRAMFIN, SUNPHARMA, TATACONSUM, TATASTEEL, TCS, TECHM, TITAN, TMPV, TRENT, ULTRACEMCO
 - **Feature version:** v1 | **Labels:** v1
 
 ## Metrics (test is reported, never used for selection/approval)
 
 | Split | Accuracy | Balanced acc | Macro F1 | Log loss | Sim net return | Sim profit factor |
 |---|---|---|---|---|---|---|
-| train | 0.9892 | 0.9918 | 0.9881 | 0.4655 | 19.7609 | 5.450441731685475 |
-| val | 0.4730 | 0.3580 | 0.3325 | 0.9659 | -0.0221 | 0.9632120019870771 |
-| test | 0.3966 | 0.3094 | 0.2664 | 1.0054 | -0.1914 | 0.7888029515437012 |
+| train | 0.9987 | 0.9989 | 0.9985 | 0.4912 | 1462697.6559 | 8.399610419734374 |
+| val | 0.4633 | 0.3390 | 0.3215 | 0.9624 | -0.4500 | 0.8055465106587233 |
+| test | 0.4532 | 0.3365 | 0.3171 | 0.9709 | -0.1806 | 0.7776474596793752 |
 
 ## Limitations
 

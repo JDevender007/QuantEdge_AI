@@ -164,7 +164,12 @@ FEATURE_REGISTRY: list[FeatureSpec] = [
         "61 bars",
         "[-1,1]",
     ),
+    # India VIX (only when a VIX frame is supplied; feature version v2)
+    _spec("india_vix", "market", "^INDIAVIX close aligned by timestamp (v2)", "1 bar", ">=0"),
+    _spec("india_vix_change_5d", "market", "india_vix_t/india_vix_t-5 - 1 (v2)", "6 bars"),
 ]
+
+VIX_FEATURES = {"india_vix", "india_vix_change_5d"}
 
 MARKET_FEATURES = {
     "bench_log_ret_1",
@@ -175,6 +180,8 @@ MARKET_FEATURES = {
     "relative_strength_20",
     "rolling_beta_60",
     "rolling_corr_60",
+    "india_vix",
+    "india_vix_change_5d",
 }
 
 
@@ -182,6 +189,7 @@ def build_features(
     bars: pd.DataFrame,
     benchmark: pd.DataFrame | None = None,
     frequency: str = "1d",
+    vix: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Build the full Phase 3 feature frame for one symbol.
 
@@ -202,7 +210,7 @@ def build_features(
     work = add_volatility_features(work, frequency=frequency)
     work = add_statistical_features(work)
     if benchmark is not None and not benchmark.empty:
-        work = add_market_features(work, benchmark)
+        work = add_market_features(work, benchmark, vix=vix)
 
     expected = {s.name for s in FEATURE_REGISTRY}
     present_market = MARKET_FEATURES & expected
