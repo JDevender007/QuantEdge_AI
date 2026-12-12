@@ -1192,6 +1192,141 @@ def _cmd_fundamentals_build(args) -> int:
     return 0
 
 
+def _cmd_models_optuna(args) -> int:
+    setup_logging("INFO")
+    root = _project_root()
+    config_dir = _resolve_config_dir(args)
+    data_dir = args.data_dir or (root / "data")
+    try:
+        from datetime import UTC, datetime
+
+        from quantedge.models.config import load_models_config
+        from quantedge.models.optuna_search import search_for_model
+
+        cfg = load_models_config(config_dir)
+        symbols = (
+            [s.strip() for s in args.symbols.split(",") if s.strip()]
+            if args.symbols
+            else cfg.symbols
+        )
+        result = search_for_model(
+            args.model,
+            data_dir,
+            symbols,
+            target=args.target or cfg.target,
+            frequency=args.frequency,
+            n_trials=args.trials,
+            random_state=cfg.random_state,
+        )
+        reports_dir = root / "reports" / "model_evaluation"
+        reports_dir.mkdir(parents=True, exist_ok=True)
+        run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
+        out_path = reports_dir / f"optuna_{args.model}_{run_id}.json"
+        payload = {
+            "run_id": run_id,
+            "selection": "train/val only (log-loss); test untouched",
+            **result,
+        }
+        if args.apply_walkforward:
+            from quantedge.models.walkforward import run_walk_forward
+
+            wf = run_walk_forward(
+                data_dir,
+                symbols,
+                model_names=(args.model,),
+                target=args.target or cfg.target,
+                frequency=args.frequency,
+                n_folds=args.folds,
+                random_state=cfg.random_state,
+                cost_per_side=cfg.transaction_cost_per_side_pct,
+                chosen_params={args.model: {"params": result["best_params"]}},
+            )
+            payload["walkforward"] = wf
+        out_path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    except Exception as exc:
+        print(f"MODEL ERROR: {exc}", file=sys.stderr)
+        return 2
+    compact = {
+        "report_path": str(out_path),
+        "model": result["model"],
+        "default_val_log_loss": result["default_val_log_loss"],
+        "best_val_log_loss": result["best_val_log_loss"],
+        "best_params": result["best_params"],
+    }
+    if args.apply_walkforward:
+        compact["walkforward_pooled"] = payload["walkforward"]["results"][args.model]["pooled_oof"][
+            "classification"
+        ]
+        compact["walkforward_sim"] = payload["walkforward"]["results"][args.model]["pooled_oof"][
+            "simulation"
+        ]["total_net_return_pct"]
+    print(json.dumps(compact, indent=2, default=str))
+    return 0
+
+
+def _cmd_paper_clock(args) -> int:
+    setup_logging("INFO")
+    root = _project_root()
+    config_dir = _resolve_config_dir(args)
+    data_dir = args.data_dir or (root / "data")
+    try:
+        from quantedge.models.config import load_models_config
+        from quantedge.services.paper_clock import PaperClockRunner
+        from quantedge.services.paper_trading_service import PaperTradingService
+
+        cfg = load_models_config(config_dir)
+        symbols = (
+            [s.strip() for s in args.symbols.split(",") if s.strip()]
+            if args.symbols
+            else cfg.symbols
+        )
+        service = PaperTradingService(
+            project_root=root,
+            data_dir=data_dir,
+            config_dir=config_dir,
+            symbols=symbols,
+            strategy_id=args.strategy,
+            capital_inr=args.capital,
+            mode="intraday" if args.strategy == "intraday" else "delivery",
+            signal_source=args.signal_source,
+            research_override=args.research_override,
+        )
+        from quantedge.data.providers.yahoo import YahooChartProvider
+
+        provider = YahooChartProvider(timeout=20)
+        freq = "5m" if args.strategy == "intraday" else "1d"
+        period = "1mo" if freq == "5m" else "1y"
+
+        def fetcher(syms):
+            from quantedge.data.cleaning import bars_to_frame
+
+            return {
+                s: bars_to_frame(provider.get_historical_data(s, frequency=freq, period=period))
+                for s in syms
+            }
+
+        snapshot_path = args.snapshot_path or (
+            root / "reports" / "paper_trading" / "clock_state.json"
+        )
+        runner = PaperClockRunner(
+            service,
+            fetcher,
+            interval_seconds=args.interval_seconds,
+            max_cycles=(args.cycles if args.cycles and args.cycles > 0 else None),
+            snapshot_path=snapshot_path,
+            save_every_cycles=args.snapshot_every,
+            output_dir=root / "reports" / "paper_trading",
+        )
+        resumed = runner.restore_snapshot_if_exists() if args.resume else False
+        summary = runner.run()
+    except Exception as exc:
+        print(f"PAPER ERROR: {exc}", file=sys.stderr)
+        return 2
+    summary["resumed_from_snapshot"] = bool(resumed)
+    print(json.dumps(summary, indent=2, default=str))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="quantedge", description="QuantEdge AI (Phase 1 foundation)"
@@ -1296,6 +1431,19 @@ def build_parser() -> argparse.ArgumentParser:
     mwf.add_argument("--frequency", default="1d")
     mwf.add_argument("--symbols", default=None)
     mwf.add_argument("--data-dir", type=Path, default=None)
+    opt = models_sub.add_parser("optuna", help="Optuna search on train/val only (cycle 3)")
+    opt.add_argument(
+        "--model",
+        required=True,
+        choices=["logistic_regression", "lightgbm", "xgboost", "random_forest", "catboost"],
+    )
+    opt.add_argument("--trials", type=int, default=20)
+    opt.add_argument("--target", default=None)
+    opt.add_argument("--frequency", default="1d")
+    opt.add_argument("--symbols", default=None)
+    opt.add_argument("--data-dir", type=Path, default=None)
+    opt.add_argument("--apply-walkforward", action="store_true")
+    opt.add_argument("--folds", type=int, default=4)
     ens = models_sub.add_parser("ensemble-train", help="validation-selected ensemble (Phase 8)")
     ens.add_argument("--target", default=None)
     ens.add_argument("--frequency", default="1d")
@@ -1387,6 +1535,20 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument("--cycles", type=int, default=2)
     pl.add_argument("--research-override", action="store_true")
     paper_sub.add_parser("report", help="print latest paper session report JSON")
+    pc = paper_sub.add_parser(
+        "clock", help="continuous paper clock (bounded by --cycles; 0 = infinite)"
+    )
+    pc.add_argument("--strategy", default="swing", choices=["swing", "intraday", "positional"])
+    pc.add_argument("--capital", type=float, default=100_000.0)
+    pc.add_argument("--symbols", default=None)
+    pc.add_argument("--data-dir", type=Path, default=None)
+    pc.add_argument("--signal-source", default="rule", choices=["rule", "ensemble"])
+    pc.add_argument("--cycles", type=int, default=2, help="0 = run until stopped")
+    pc.add_argument("--interval-seconds", type=float, default=300.0)
+    pc.add_argument("--snapshot-path", type=Path, default=None)
+    pc.add_argument("--snapshot-every", type=int, default=1)
+    pc.add_argument("--resume", action="store_true", help="restore state from snapshot file")
+    pc.add_argument("--research-override", action="store_true")
     pd_drill = paper_sub.add_parser(
         "drill", help="run incident drills (duplicate/disconnect/feed/kill)"
     )
@@ -1472,6 +1634,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_models_ensemble_train(args)
         if args.models_command == "walkforward":
             return _cmd_models_walkforward(args)
+        if args.models_command == "optuna":
+            return _cmd_models_optuna(args)
         parser.print_help(sys.stderr)
         return 2
 
@@ -1526,6 +1690,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_paper_report(args)
         if args.paper_command == "drill":
             return _cmd_paper_drill(args)
+        if args.paper_command == "clock":
+            return _cmd_paper_clock(args)
         parser.print_help(sys.stderr)
         return 2
 

@@ -287,6 +287,44 @@ class OrderManager:
         self.events.append(event)
         return event
 
+    def snapshot(self) -> dict:
+        return {
+            "brackets": [
+                {
+                    "entry_client_id": b.entry_client_id,
+                    "symbol": b.symbol,
+                    "direction": int(b.direction),
+                    "stop_price": float(b.stop_price),
+                    "target_price": float(b.target_price),
+                    "stop_order_id": b.stop_order_id,
+                    "target_order_id": b.target_order_id,
+                    "status": b.status,
+                    "quantity": int(b.quantity),
+                    "max_holding_bars": int(b.max_holding_bars),
+                    "holding_bars": int(b.holding_bars),
+                }
+                for b in self.brackets.values()
+            ]
+        }
+
+    def load_snapshot(self, data: dict) -> None:
+        self.brackets = {}
+        for raw in data.get("brackets", []):
+            bracket = Bracket(
+                entry_client_id=str(raw["entry_client_id"]),
+                symbol=str(raw["symbol"]),
+                direction=int(raw["direction"]),
+                stop_price=float(raw["stop_price"]),
+                target_price=float(raw["target_price"]),
+                stop_order_id=raw.get("stop_order_id"),
+                target_order_id=raw.get("target_order_id"),
+                status=str(raw.get("status", "PENDING_ENTRY")),
+                quantity=int(raw.get("quantity", 0)),
+                max_holding_bars=int(raw.get("max_holding_bars", 20)),
+                holding_bars=int(raw.get("holding_bars", 0)),
+            )
+            self.brackets[bracket.entry_client_id] = bracket
+
 
 def _is_nan(value) -> bool:
     return value is None or (isinstance(value, float) and value != value)

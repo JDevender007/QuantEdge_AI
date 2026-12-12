@@ -323,6 +323,23 @@ class PaperTradingService:
         return cycle_reports
 
     # ---------- reporting ----------
+    def snapshot_state(self) -> dict:
+        return {
+            "broker": self.broker.snapshot(),
+            "manager": self.manager.snapshot(),
+            "last_closes": dict(self.last_closes),
+            "day_start_equity": float(self._day_start_equity),
+            "week_start_equity": float(self._week_start_equity),
+        }
+
+    def restore_state(self, state: dict) -> None:
+        self.broker.load_snapshot(state["broker"])
+        self.manager.load_snapshot(state.get("manager", {}))
+        self.last_closes = {str(k): float(v) for k, v in (state.get("last_closes") or {}).items()}
+        self._day_start_equity = float(state.get("day_start_equity", self._capital))
+        self._week_start_equity = float(state.get("week_start_equity", self._capital))
+        self.record_incident("state_restored", {"orders": len(self.broker.get_orders())})
+
     def generate_report(self) -> dict:
         trades = self.broker.closed_trades
         by_date: dict[str, dict] = {}

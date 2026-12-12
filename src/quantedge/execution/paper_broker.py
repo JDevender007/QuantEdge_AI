@@ -411,3 +411,81 @@ class PaperBroker(BaseBroker):
 
     def set_last_price(self, symbol: str, price: float) -> None:
         self.last_prices[symbol] = float(price)
+
+    # ---- snapshot / restore (paper clock persistence) ----
+    def snapshot(self) -> dict:
+        return {
+            "initial_cash_inr": float(self.initial_cash_inr),
+            "cash_inr": float(self.cash_inr),
+            "mode": self.mode,
+            "allow_short": bool(self.allow_short),
+            "seq": int(self._seq),
+            "duplicate_prevented_count": int(self.duplicate_prevented_count),
+            "last_prices": dict(self.last_prices),
+            "positions": {
+                s: {
+                    "quantity": int(p.quantity),
+                    "avg_price": float(p.avg_price),
+                    "entry_costs_inr": float(p.entry_costs_inr),
+                }
+                for s, p in self.positions.items()
+            },
+            "orders": [
+                {
+                    "order_id": o.order_id,
+                    "client_order_id": o.client_order_id,
+                    "symbol": o.symbol,
+                    "side": o.side,
+                    "quantity": int(o.quantity),
+                    "order_type": o.order_type,
+                    "limit_price": o.limit_price,
+                    "stop_price": o.stop_price,
+                    "status": o.status,
+                    "filled_quantity": int(o.filled_quantity),
+                    "avg_fill_price": o.avg_fill_price,
+                    "created_at": str(o.created_at),
+                    "updated_at": str(o.updated_at),
+                    "fills": list(o.fills),
+                    "reject_reason": o.reject_reason,
+                }
+                for o in self.get_orders()
+            ],
+            "closed_trades": list(self.closed_trades),
+        }
+
+    def load_snapshot(self, data: dict) -> None:
+        from quantedge.execution.paper_broker import PaperPosition
+
+        self.cash_inr = float(data["cash_inr"])
+        self._seq = int(data.get("seq", 0))
+        self.duplicate_prevented_count = int(data.get("duplicate_prevented_count", 0))
+        self.last_prices = {str(k): float(v) for k, v in (data.get("last_prices") or {}).items()}
+        self.positions = {
+            s: PaperPosition(
+                s, int(v["quantity"]), float(v["avg_price"]), float(v.get("entry_costs_inr", 0.0))
+            )
+            for s, v in (data.get("positions") or {}).items()
+        }
+        self.orders = {}
+        self._by_client_id = {}
+        for raw in data.get("orders", []):
+            order = Order(
+                order_id=str(raw["order_id"]),
+                client_order_id=str(raw["client_order_id"]),
+                symbol=str(raw["symbol"]),
+                side=str(raw["side"]),
+                quantity=int(raw["quantity"]),
+                order_type=str(raw.get("order_type", "MARKET")),
+                limit_price=raw.get("limit_price"),
+                stop_price=raw.get("stop_price"),
+                status=str(raw.get("status", "PENDING")),
+                filled_quantity=int(raw.get("filled_quantity", 0)),
+                avg_fill_price=raw.get("avg_fill_price"),
+                created_at=raw.get("created_at"),
+                updated_at=raw.get("updated_at"),
+                fills=list(raw.get("fills", [])),
+                reject_reason=raw.get("reject_reason"),
+            )
+            self.orders[order.order_id] = order
+            self._by_client_id[order.client_order_id] = order.order_id
+        self.closed_trades = list(data.get("closed_trades", []))

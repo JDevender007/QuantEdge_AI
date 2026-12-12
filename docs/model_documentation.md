@@ -50,6 +50,20 @@ DB rows in `models`/`experiments` tables.
 - Majority/neutral log-loss values are degenerate (one-hot probabilities);
   compare them on accuracy/sim, not log-loss.
 
+## Addendum — Optuna (train/val only, 2026-12-12)
+
+20-trial TPE searches on the PIT+fundamentals panel (test untouched):
+
+| Model | Default val LL | Best val LL | Best params | Walk-forward with best |
+|---|---|---|---|---|
+| LogisticRegression | 1.09209 | 1.09136 | C≈0.0011 | — (gain −0.07% relative, negligible) |
+| LightGBM | 1.04880 | 1.01798 | lr 0.0398, leaves 127, min_child 59, n_est 385 | bal-acc 0.347 (vs 0.357 default), sim −29.3% |
+
+Validation gains do not transfer to walk-forward folds — the search
+fits the validation period's regime. No Optuna parameters are adopted
+into defaults. Search is incumbent-safe (never worse than defaults on
+validation by construction). Reports: `reports/model_evaluation/optuna_*.json`.
+
 ## Phase 8 — Ensemble (run ensemble_20261211T165844)
 
 Eligibility (validation balanced accuracy > majority 0.3333): only

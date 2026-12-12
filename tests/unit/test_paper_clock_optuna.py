@@ -1,0 +1,155 @@
+"""Paper clock + snapshot/restore + Optuna smoke tests (Phase 13 cycle)."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from quantedge.core.config import default_config_dir
+from quantedge.models.dataset import ExperimentData
+from quantedge.models.optuna_search import search_hyperparams
+from quantedge.services.paper_clock import PaperClockRunner
+from quantedge.services.paper_trading_service import PaperTradingService
+
+ROOT = Path(__file__).resolve().parents[2]
+CFG = default_config_dir()
+
+
+def _bars(n=160, start_day=0):
+    rows = []
+    for i in range(n):
+        close = 100.0 * np.exp(0.004 * i + 0.03 * np.sin(i / 5.0))
+        rows.append(
+            {
+                "timestamp": datetime(2026, 1, 5, tzinfo=UTC) + timedelta(days=start_day + i),
+                "exchange": "NSE",
+                "symbol": "TEST",
+                "instrument_token": None,
+                "open": close * 0.999,
+                "high": close * 1.01,
+                "low": close * 0.99,
+                "close": float(close),
+                "adj_close": float(close),
+                "volume": 100_000 + i * 100,
+                "turnover": None,
+                "vwap": None,
+                "data_source": "fixture",
+                "data_frequency": "1d",
+                "ingestion_timestamp": datetime(2026, 6, 1, tzinfo=UTC),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _service(tmp_path):
+    return PaperTradingService(
+        project_root=ROOT,
+        data_dir=tmp_path,
+        config_dir=CFG,
+        symbols=["TEST"],
+        strategy_id="swing",
+        capital_inr=500_000.0,
+        mode="delivery",
+        signal_source="rule",
+    )
+
+
+def test_clock_cycles_and_snapshot_resume(tmp_path):
+    service = _service(tmp_path)
+    frames = {"TEST": _bars()}
+    calls = {"n": 0}
+
+    def fetcher(_symbols):
+        calls["n"] += 1
+        return frames
+
+    snap = tmp_path / "clock_state.json"
+    runner = PaperClockRunner(
+        service,
+        fetcher,
+        interval_seconds=0,
+        max_cycles=2,
+        snapshot_path=snap,
+        sleep_fn=lambda _s: None,
+        output_dir=tmp_path / "reports",
+    )
+    summary = runner.run()
+    assert summary["status"] == "completed"
+    assert summary["cycles_completed"] == 2
+    assert snap.is_file()
+    original_equity = service.broker.get_balance(service.last_closes)["equity_inr"]
+
+    # resume into a fresh service: broker state must round-trip
+    service2 = _service(tmp_path)
+    runner2 = PaperClockRunner(
+        service2,
+        fetcher,
+        interval_seconds=0,
+        max_cycles=1,
+        snapshot_path=snap,
+        sleep_fn=lambda _s: None,
+        output_dir=tmp_path / "reports2",
+    )
+    assert runner2.restore_snapshot_if_exists() is True
+    restored_equity = service2.broker.get_balance(service2.last_closes)["equity_inr"]
+    assert restored_equity == pytest_approx(original_equity)
+
+
+def pytest_approx(a):
+    import pytest as _pytest
+
+    return _pytest.approx(a)
+
+
+def test_clock_feed_failure_aborts_after_limit(tmp_path):
+    service = _service(tmp_path)
+
+    def broken(_symbols):
+        raise RuntimeError("feed down")
+
+    runner = PaperClockRunner(
+        service,
+        broken,
+        interval_seconds=0,
+        max_cycles=10,
+        max_consecutive_failures=2,
+        sleep_fn=lambda _s: None,
+        output_dir=tmp_path / "reports",
+    )
+    summary = runner.run()
+    assert summary["status"] == "aborted_feed_failures"
+    assert any(i["type"] == "feed_interruption" for i in service.incidents)
+
+
+def test_optuna_tiny_search():
+    def frame(n, offset):
+        rows = []
+        for i in range(n):
+            rows.append(
+                {
+                    "timestamp": datetime(2026, 1, 5, tzinfo=UTC) + timedelta(days=offset + i),
+                    "symbol": "TEST",
+                    "f1": float(i % 7),
+                    "f2": float((i * 3) % 11),
+                    "direction_5": [-1, 0, 1][i % 3],
+                    "next_log_ret": 0.001,
+                }
+            )
+        return pd.DataFrame(rows)
+
+    data = ExperimentData(
+        feature_columns=["f1", "f2"],
+        splits={"train": frame(60, 0), "val": frame(30, 100), "test": frame(30, 200)},
+        feature_availability_train={"f1": 1.0, "f2": 1.0},
+        panel_rows=120,
+        target="direction_5",
+    )
+    result = search_hyperparams("logistic_regression", data, n_trials=3, random_state=7)
+    assert result["n_trials"] == 3
+    assert result["best_val_log_loss"] <= result["default_val_log_loss"] + 1e-9
+    # best_params is either a searched dict (with C) or {} meaning factory defaults won
+    assert set(result["best_params"]) <= {"C"}
+    assert len(result["trials"]) == 3

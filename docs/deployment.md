@@ -65,6 +65,31 @@ PostgreSQL, ALSO schedule `pg_dump` from the postgres container:
   (config/DB unreachable/python mismatch); stale data and low disk are
   warnings with alerts emitted as JSON.
 
+## Paper clock (continuous paper session)
+
+```powershell
+# foreground bounded run (2 cycles, real Yahoo fetch):
+py -3.12 -m quantedge paper clock --strategy swing --cycles 2 --interval-seconds 0
+# continuous (Ctrl-C stops gracefully, writes report + state snapshot):
+py -3.12 -m quantedge paper clock --strategy swing --cycles 0 --interval-seconds 300
+# via compose profile:
+docker compose --profile paper up -d paper
+docker compose stop paper
+```
+
+- State every cycle: broker cash/positions/orders, manager brackets,
+  last closes and per-symbol processed timestamps are saved to
+  `reports/paper_trading/clock_state.json` (git-ignored journals;
+  state file is local operational data). `--resume` restores it on
+  restart — verified by unit test (equity round-trips exactly).
+- Feed failures: incident recorded, data marked stale (risk gate then
+  rejects new entries), clock aborts after 5 consecutive failures.
+  Kill-switch trip cancels pending orders and blocks new signals.
+- This is the mechanism for the 8–12 week evaluation protocol in
+  docs/paper_trading.md; starting the clock begins that accumulation
+  but does not complete it. Review `paper report` + `monitoring health`
+  weekly; any reconciliation mismatch pauses the clock pending review.
+
 ## Operational notes / limits
 
 - The app service default command is the health smoke, not a daemon.

@@ -1,0 +1,185 @@
+"""Paper clock runner (Phase 13 deployment): bounded or continuous polling.
+
+Each cycle: fetch bars (Yahoo in production CLI, injected fake in tests)
+-> process only new bars through the paper service -> health snapshot ->
+optional state snapshot save. Feed failures are incidents; the clock
+aborts after max_consecutive_failures in a row. Ctrl-C (KeyboardInterrupt)
+stops gracefully and still writes reports + state.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pandas as pd
+
+from quantedge.core.logging import get_logger
+from quantedge.monitoring.alerts import evaluate_alerts
+from quantedge.services.paper_trading_service import PaperTradingService
+
+log = get_logger(__name__)
+
+
+class PaperClockRunner:
+    def __init__(
+        self,
+        service: PaperTradingService,
+        fetcher,
+        *,
+        interval_seconds: float = 300.0,
+        max_cycles: int | None = None,
+        snapshot_path: Path | str | None = None,
+        save_every_cycles: int = 1,
+        max_consecutive_failures: int = 5,
+        sleep_fn=time.sleep,
+        output_dir: Path | str | None = None,
+    ):
+        self.service = service
+        self.fetcher = fetcher
+        self.interval_seconds = float(interval_seconds)
+        self.max_cycles = max_cycles
+        self.snapshot_path = Path(snapshot_path) if snapshot_path else None
+        self.save_every = max(int(save_every_cycles), 1)
+        self.max_consecutive_failures = int(max_consecutive_failures)
+        self.sleep_fn = sleep_fn
+        self.output_dir = (
+            Path(output_dir) if output_dir else service.project_root / "reports" / "paper_trading"
+        )
+        self.processed_ts: dict[str, pd.Timestamp] = {}
+        self.primed = False
+
+    def _save_snapshot(self) -> None:
+        if not self.snapshot_path:
+            return
+        state = {
+            "saved_at": datetime.now(UTC).isoformat(),
+            "service": self.service.snapshot_state(),
+            "processed_ts": {s: str(t) for s, t in self.processed_ts.items()},
+            "primed": self.primed,
+        }
+        self.snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+        self.snapshot_path.write_text(json.dumps(state, indent=2, default=str), encoding="utf-8")
+
+    def restore_snapshot_if_exists(self) -> bool:
+        if not self.snapshot_path or not self.snapshot_path.is_file():
+            return False
+        state = json.loads(self.snapshot_path.read_text(encoding="utf-8"))
+        self.service.restore_state(state["service"])
+        self.processed_ts = {
+            s: pd.Timestamp(t) for s, t in (state.get("processed_ts") or {}).items()
+        }
+        self.primed = bool(state.get("primed", False))
+        return True
+
+    def run(self) -> dict:
+        run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
+        cycle_reports: list[dict] = []
+        consecutive_failures = 0
+        status = "completed"
+        cycle = 0
+        try:
+            while self.max_cycles is None or cycle < self.max_cycles:
+                try:
+                    fetched = self.fetcher(self.service.symbols)
+                    self.service._last_fetch_ok = True
+                    self.service._last_fetch_error = None
+                except Exception as exc:  # feed interruption: incident, no crash
+                    consecutive_failures += 1
+                    self.service._last_fetch_ok = False
+                    self.service._last_fetch_error = f"{type(exc).__name__}: {exc}"
+                    self.service.record_incident(
+                        "feed_interruption",
+                        {"cycle": cycle, "error": self.service._last_fetch_error},
+                    )
+                    cycle_reports.append(
+                        {
+                            "cycle": cycle,
+                            "status": "feed_interruption",
+                            "health": self.service.health(),
+                        }
+                    )
+                    if consecutive_failures >= self.max_consecutive_failures:
+                        status = "aborted_feed_failures"
+                        break
+                    cycle += 1
+                    if self.max_cycles is not None and cycle >= self.max_cycles:
+                        break
+                    self.sleep_fn(self.interval_seconds)
+                    continue
+
+                consecutive_failures = 0
+                if not self.primed:
+                    # Delegate first cycle to the service's priming path.
+                    self.service.run_live_cycles(lambda _s, f=fetched: f, cycles=1)
+                    self.primed = True
+                    for symbol, frame in fetched.items():
+                        if len(frame):
+                            self.processed_ts[symbol] = pd.Timestamp(frame["timestamp"].max())
+                    bars_processed = 1
+                else:
+                    bars_processed = 0
+                    events: list[tuple] = []
+                    features_cache: dict[str, pd.DataFrame] = {}
+                    for symbol, bars in fetched.items():
+                        frame = bars.sort_values("timestamp", kind="stable").reset_index(drop=True)
+                        feats = self.service._build_features(frame)
+                        features_cache[symbol] = feats
+                        last_ts = self.processed_ts.get(symbol)
+                        for idx, ts in enumerate(feats["timestamp"]):
+                            if last_ts is None or pd.Timestamp(ts) > last_ts:
+                                events.append((pd.Timestamp(ts), symbol, idx))
+                        if len(feats):
+                            self.processed_ts[symbol] = pd.Timestamp(feats["timestamp"].iloc[-1])
+                    for _ts, symbol, idx in sorted(events):
+                        self.service._process_bar(symbol, features_cache[symbol], idx)
+                        bars_processed += 1
+
+                health = self.service.health()
+                alerts = evaluate_alerts(
+                    {"status": "fail" if health["kill_switch"]["active"] else "ok", "checks": []}
+                )
+                cycle_reports.append(
+                    {
+                        "cycle": cycle,
+                        "status": "ok",
+                        "bars_processed": int(bars_processed),
+                        "health": health,
+                        "alerts": alerts,
+                        "kill_switch_active": bool(health["kill_switch"]["active"]),
+                    }
+                )
+                if (cycle + 1) % self.save_every == 0:
+                    self._save_snapshot()
+                cycle += 1
+                if self.max_cycles is not None and cycle >= self.max_cycles:
+                    break
+                self.sleep_fn(self.interval_seconds)
+        except KeyboardInterrupt:
+            status = "stopped_by_user"
+            self.service.record_incident("clock_stopped_by_user", {"cycles_completed": cycle})
+
+        self._save_snapshot()
+        outputs = self.service.write_outputs(self.output_dir, f"clock_{run_id}")
+        self.service.record_incident("clock_sessions_finished", {"status": status, "cycles": cycle})
+        return {
+            "run_id": run_id,
+            "status": status,
+            "cycles_completed": int(cycle),
+            "cycle_reports": cycle_reports,
+            "outputs": {k: v for k, v in outputs.items() if k != "report"},
+            "summary": {
+                k: outputs["report"][k]
+                for k in (
+                    "strategy_id",
+                    "equity_inr",
+                    "total_return_pct",
+                    "closed_trades",
+                    "realized_pnl_inr",
+                )
+            },
+            "health": self.service.health(),
+            "snapshot_path": str(self.snapshot_path) if self.snapshot_path else None,
+        }

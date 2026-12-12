@@ -1,0 +1,34 @@
+{
+  "saved_at": "2026-12-12T17:48:35.402215+00:00",
+  "service": {
+    "broker": {
+      "initial_cash_inr": 100000.0,
+      "cash_inr": 100000.0,
+      "mode": "delivery",
+      "allow_short": false,
+      "seq": 0,
+      "duplicate_prevented_count": 0,
+      "last_prices": {
+        "RELIANCE": 1284.699951171875,
+        "TCS": 2646.60009765625
+      },
+      "positions": {},
+      "orders": [],
+      "closed_trades": []
+    },
+    "manager": {
+      "brackets": []
+    },
+    "last_closes": {
+      "RELIANCE": 1284.699951171875,
+      "TCS": 2646.60009765625
+    },
+    "day_start_equity": 100000.0,
+    "week_start_equity": 100000.0
+  },
+  "processed_ts": {
+    "RELIANCE": "2026-12-11 03:45:00+00:00",
+    "TCS": "2026-12-11 03:45:00+00:00"
+  },
+  "primed": true
+}
