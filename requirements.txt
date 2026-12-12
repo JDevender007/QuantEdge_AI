@@ -1,0 +1,23 @@
+# Phase 1 + Phase 2 + Phase 3 + Phase 5 dependencies.
+# Installed into the shared user environment (D:\Environment\Python_Environment\userbase),
+# never into a per-project .venv. See scripts/check_environment.py.
+# Later phases add sklearn/xgboost/torch etc. after compatibility checks.
+pydantic>=2.11,<3
+pydantic-settings>=2.14,<3
+PyYAML>=6.0.3,<7
+pandas>=2.3,<3
+pyarrow>=21,<22
+requests>=2.32,<3
+SQLAlchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+scikit-learn>=1.9,<2
+xgboost>=3.4,<4
+lightgbm>=4.7,<5
+catboost>=1.2,<2
+joblib>=1.4,<2
+# Phase 6 deep learning. On this Windows machine install the CUDA build with:
+#   py -3.12 -m pip install --user torch --index-url https://download.pytorch.org/whl/cu128
+# (plain PyPI gives the CPU-only wheel here; see docs/deep_learning.md)
+torch>=2.11,<3
+transformers>=4.57,<5
+hmmlearn>=0.3,<0.4

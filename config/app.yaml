@@ -1,0 +1,11 @@
+# QuantEdge AI application configuration (Phase 1).
+# environment must be one of: dev, research, paper, live
+# live_trading_enabled is hard-checked in code: it must stay false unless
+# separate regulatory/broker/risk approvals exist (not Phase 1).
+app_name: QuantEdge AI
+environment: dev
+log_level: INFO
+exchange_timezone: Asia/Kolkata
+canonical_timezone: UTC
+live_trading_enabled: false
+paper_trading_enabled: true

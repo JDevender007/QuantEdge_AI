@@ -1,0 +1,417 @@
+{
+  "run_timestamp": "2026-12-11T17:03:12.544057+00:00",
+  "provider": "yahoo_finance_chart",
+  "summary": {
+    "symbols_ok": 5,
+    "symbols_failed": 0,
+    "rows_raw_total": 7880,
+    "rows_processed_total": 7777
+  },
+  "results": [
+    {
+      "symbol": "RELIANCE",
+      "status": "ok",
+      "rows_raw": 1576,
+      "rows_processed": 1556,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\RELIANCE_5m_20261211T170306.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\RELIANCE_5m.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "RELIANCE",
+          "data_frequency": "5m",
+          "total_records": 1576,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 20,
+            "high": 20,
+            "low": 20,
+            "close": 20,
+            "volume": 20,
+            "adj_close": 1576
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1576,
+          "rows_after": 1556,
+          "dropped_missing_ohlc": 20,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "RELIANCE",
+          "data_frequency": "5m",
+          "total_records": 1556,
+          "status": "pass",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 1556
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [],
+          "warnings": []
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "5m",
+        "period": "1mo",
+        "ingestion_timestamp": "2026-12-11T17:03:06.631590+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "TCS",
+      "status": "ok",
+      "rows_raw": 1576,
+      "rows_processed": 1555,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\TCS_5m_20261211T170309.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\TCS_5m.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "TCS",
+          "data_frequency": "5m",
+          "total_records": 1576,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 21,
+            "high": 21,
+            "low": 21,
+            "close": 21,
+            "volume": 21,
+            "adj_close": 1576
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1576,
+          "rows_after": 1555,
+          "dropped_missing_ohlc": 21,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "TCS",
+          "data_frequency": "5m",
+          "total_records": 1555,
+          "status": "pass",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 1555
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [],
+          "warnings": []
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "5m",
+        "period": "1mo",
+        "ingestion_timestamp": "2026-12-11T17:03:09.074868+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "HDFCBANK",
+      "status": "ok",
+      "rows_raw": 1576,
+      "rows_processed": 1557,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\HDFCBANK_5m_20261211T170311.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\HDFCBANK_5m.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "HDFCBANK",
+          "data_frequency": "5m",
+          "total_records": 1576,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 19,
+            "high": 19,
+            "low": 19,
+            "close": 19,
+            "volume": 19,
+            "adj_close": 1576
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1576,
+          "rows_after": 1557,
+          "dropped_missing_ohlc": 19,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "HDFCBANK",
+          "data_frequency": "5m",
+          "total_records": 1557,
+          "status": "pass",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 1557
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [],
+          "warnings": []
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "5m",
+        "period": "1mo",
+        "ingestion_timestamp": "2026-12-11T17:03:11.806085+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "INFY",
+      "status": "ok",
+      "rows_raw": 1576,
+      "rows_processed": 1556,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\INFY_5m_20261211T170312.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\INFY_5m.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "INFY",
+          "data_frequency": "5m",
+          "total_records": 1576,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 20,
+            "high": 20,
+            "low": 20,
+            "close": 20,
+            "volume": 20,
+            "adj_close": 1576
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1576,
+          "rows_after": 1556,
+          "dropped_missing_ohlc": 20,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "INFY",
+          "data_frequency": "5m",
+          "total_records": 1556,
+          "status": "pass",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 1556
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [],
+          "warnings": []
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "5m",
+        "period": "1mo",
+        "ingestion_timestamp": "2026-12-11T17:03:12.059119+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ICICIBANK",
+      "status": "ok",
+      "rows_raw": 1576,
+      "rows_processed": 1553,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ICICIBANK_5m_20261211T170312.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ICICIBANK_5m.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ICICIBANK",
+          "data_frequency": "5m",
+          "total_records": 1576,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 23,
+            "high": 23,
+            "low": 23,
+            "close": 23,
+            "volume": 23,
+            "adj_close": 1576
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1576,
+          "rows_after": 1553,
+          "dropped_missing_ohlc": 23,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ICICIBANK",
+          "data_frequency": "5m",
+          "total_records": 1553,
+          "status": "pass",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 1553
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 0,
+          "missing_session_dates_sample": [],
+          "extreme_jumps": 0,
+          "first_timestamp": "2026-11-12 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 10:00:00+00:00",
+          "critical_reasons": [],
+          "warnings": []
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "5m",
+        "period": "1mo",
+        "ingestion_timestamp": "2026-12-11T17:03:12.296954+00:00"
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+"""Backtest runner (Phase 10): strategy signals -> risk engine -> event engine.
+
+Capital scenarios are explicit: the Phase 1 research capital (Rs 20,000)
+yields zero-share sizes for most swing signals (median risk share ~Rs 55
+vs Rs 50 risk budget) - that is a finding, not a bug. Sensitivity runs at
+Rs 100k/500k show what the same rules would do with scalable capital.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pandas as pd
+
+from quantedge.backtesting.cost_model import load_cost_config
+from quantedge.backtesting.engine import EventDrivenBacktester
+from quantedge.backtesting.portfolio_simulator import Portfolio
+from quantedge.backtesting.reports import compute_metrics
+from quantedge.backtesting.vectorbt_adapter import run_vectorbt_exploration
+from quantedge.backtesting.walk_forward import fold_boundaries
+from quantedge.core.config import load_settings
+from quantedge.core.logging import get_logger
+from quantedge.data.storage import ParquetStore
+from quantedge.risk.engine import RiskEngine, RiskEngineConfig
+from quantedge.strategies.config import load_strategy_config
+from quantedge.strategies.runner import _instantiate
+
+log = get_logger(__name__)
+
+
+def _benchmark_curve(data_dir: Path, initial_equity: float) -> pd.DataFrame | None:
+    path = Path(data_dir) / "processed" / "bars" / "IDX_NSEI_1d.parquet"
+    if not path.is_file():
+        return None
+    bars = pd.read_parquet(path, engine="pyarrow").sort_values("timestamp")
+    first_close = float(bars["close"].iloc[0])
+    return pd.DataFrame(
+        {
+            "timestamp": bars["timestamp"].reset_index(drop=True),
+            "equity_inr": initial_equity * bars["close"].astype(float).to_numpy() / first_close,
+        }
+    )
+
+
+def _run_once(
+    strategy_id,
+    bars_by_symbol,
+    signals_by_symbol,
+    *,
+    capital,
+    mode,
+    cost_config,
+    risk_settings,
+    trailing_start_r,
+    trailing_atr_mult,
+    research_override,
+    forced_exit="15:15",
+):
+    risk_engine = RiskEngine(risk_config=risk_settings.risk, config=RiskEngineConfig())
+    portfolio = Portfolio(capital)
+    bt = EventDrivenBacktester(
+        bars_by_symbol=bars_by_symbol,
+        signals_by_symbol=signals_by_symbol,
+        risk_engine=risk_engine,
+        portfolio=portfolio,
+        cost_config=cost_config,
+        mode=mode,
+        trailing_start_r=trailing_start_r,
+        trailing_atr_mult=trailing_atr_mult,
+        forced_exit=forced_exit,
+        research_override=research_override,
+        model_approved=True,  # Phase 9 rule strategies under test (documented)
+    )
+    result = bt.run()
+    return result, risk_engine
+
+
+def run_event_backtest(
+    strategy_id: str,
+    data_dir: Path | str,
+    config_dir: Path | str,
+    symbols: list[str],
+    capital: float = 100_000.0,
+    frequency: str | None = None,
+    walk_forward_folds: int = 1,
+    research_override: bool = False,
+) -> dict:
+    data_dir = Path(data_dir)
+    config = load_strategy_config(config_dir, strategy_id)
+    strategy = _instantiate(strategy_id, config, data_dir)
+    status = strategy.get_strategy_status()
+    if strategy_id == "scalping":
+        return {
+            "strategy_id": strategy_id,
+            "status": "disabled",
+            "disabled_reason": status.get("disabled_reason"),
+        }
+    if not strategy.enabled and not research_override:
+        return {
+            "strategy_id": strategy_id,
+            "status": "disabled_by_config",
+            "note": "pass research_override for offline evaluation only",
+        }
+
+    freq = frequency or ("5m" if strategy_id == "intraday" else "1d")
+    mode = "intraday" if strategy_id == "intraday" else "delivery"
+    settings = load_settings(config_dir)
+    cost_config = load_cost_config(config_dir)
+    store = ParquetStore(data_dir)
+
+    # Generate features/signals once on full frames per symbol.
+    features_by_symbol: dict[str, pd.DataFrame] = {}
+    signals_by_symbol: dict[str, list] = {}
+    for symbol in symbols:
+        path = store.processed_path(symbol, freq)
+        if not path.is_file():
+            continue
+        bars = pd.read_parquet(path, engine="pyarrow")
+        features = strategy.generate_features(bars)
+        signals, _rej = strategy.generate_signal(features)
+        features_by_symbol[symbol] = features
+        signals_by_symbol[symbol] = signals
+
+    trailing_start = config.get("trailing_start_r") if strategy_id != "intraday" else None
+    trailing_mult = float(config.get("trailing_atr_mult", 2.0))
+
+    def _slice_fold(start: int, end: int):
+        bars_fold, sigs_fold = {}, {}
+        for symbol, feats in features_by_symbol.items():
+            bars_fold[symbol] = feats.iloc[start:end].reset_index(drop=True)
+            shifted = []
+            for s in signals_by_symbol[symbol]:
+                if s.bar_index is not None and start <= s.bar_index < end:
+                    shifted.append(dataclasses.replace(s, bar_index=int(s.bar_index) - start))
+            sigs_fold[symbol] = shifted
+        return bars_fold, sigs_fold
+
+    # folds defined on the shortest symbol length (all symbols share the calendar here)
+    ref_len = min(len(f) for f in features_by_symbol.values()) if features_by_symbol else 0
+    folds = (
+        fold_boundaries(ref_len, walk_forward_folds) if walk_forward_folds > 1 else [(0, ref_len)]
+    )
+    fold_results = []
+    all_trades: list[dict] = []
+    for fi, (start, end) in enumerate(folds):
+        bars_fold, sigs_fold = _slice_fold(start, end)
+        result, risk_engine = _run_once(
+            strategy_id,
+            bars_fold,
+            sigs_fold,
+            capital=capital,
+            mode=mode,
+            cost_config=cost_config,
+            risk_settings=settings,
+            trailing_start_r=trailing_start,
+            trailing_atr_mult=trailing_mult,
+            research_override=research_override,
+            forced_exit=str(config.get("forced_exit", "15:15")),
+        )
+        bench = _benchmark_curve(data_dir, capital) if mode == "delivery" else None
+        if bench is not None and walk_forward_folds > 1:
+            # slice benchmark to the fold window by position for reporting
+            bench_fold = bench.iloc[start:end]
+            bench = bench_fold if len(bench_fold) > 1 else None
+        metrics = compute_metrics(
+            result["equity_curve"],
+            result["trades"],
+            capital,
+            benchmark_curve=bench,
+            periods_per_year=252 if mode == "delivery" else 252 * 75,
+        )
+        fold_results.append(
+            {
+                "fold": fi,
+                "bars": [int(start), int(end)],
+                "metrics": metrics,
+                "audit_counts": pd.Series([e["type"] for e in result["events"]])
+                .value_counts()
+                .to_dict(),
+                "kill_switch": risk_engine.kill_switch.status(),
+                "risk_rejections": [e for e in result["events"] if e["type"] == "RISK_REJECTION"][
+                    :5
+                ],
+            }
+        )
+        all_trades.extend(result["trades"])
+        if fi == 0 and walk_forward_folds == 1:
+            main_result = result
+            main_metrics = metrics
+
+    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
+    if walk_forward_folds == 1:
+        pooled_metrics = main_metrics
+        equity_curve = main_result["equity_curve"]
+    else:
+        pooled_metrics = compute_metrics(
+            fold_results[0]["metrics"] and pd.DataFrame(), [], capital
+        )  # placeholder replaced below
+        # pooled = aggregate fold metrics honestly (no fake concatenated curve)
+        pooled_metrics = {
+            "status": "walk_forward_folds",
+            "folds": [
+                {
+                    "fold": f["fold"],
+                    "total_return_pct": f["metrics"].get("total_return_pct"),
+                    "trades": f["metrics"].get("trades"),
+                    "max_drawdown_pct": f["metrics"].get("max_drawdown_pct"),
+                }
+                for f in fold_results
+            ],
+            "total_trades": int(sum(f["metrics"].get("trades", 0) for f in fold_results)),
+            "mean_fold_return_pct": float(
+                sum(f["metrics"].get("total_return_pct", 0.0) for f in fold_results)
+                / len(fold_results)
+            )
+            if fold_results
+            else 0.0,
+        }
+        equity_curve = pd.DataFrame()
+
+    reports_dir = data_dir.parent / "reports" / "backtests"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "strategy_id": strategy_id,
+        "run_id": run_id,
+        "capital_inr": float(capital),
+        "mode": mode,
+        "frequency": freq,
+        "symbols": symbols,
+        "walk_forward_folds": int(walk_forward_folds),
+        "research_override": bool(research_override),
+        "metrics": pooled_metrics,
+        "folds": fold_results if walk_forward_folds > 1 else None,
+        "vectorbt_path_a": run_vectorbt_exploration(
+            next(iter(features_by_symbol.values()))
+            if features_by_symbol
+            else pd.DataFrame({"close": []}),
+            [0] * ref_len,
+        )
+        if strategy_id == "swing" and features_by_symbol
+        else {"status": "skipped"},
+        "costs_config": {
+            "slippage_bps": cost_config.slippage_bps_per_side,
+            "half_spread_bps": cost_config.half_spread_bps,
+            "participation_pct": cost_config.max_participation_pct_of_bar_volume,
+        },
+        "created_at": datetime.now(UTC).isoformat(),
+    }
+    out_path = reports_dir / f"{strategy_id}_event_{run_id}.json"
+    out_path.write_text(
+        json.dumps({**payload, "trades": all_trades}, indent=2, default=str), encoding="utf-8"
+    )
+    if not equity_curve.empty:
+        equity_curve.to_parquet(
+            reports_dir / f"{strategy_id}_event_{run_id}_equity.parquet",
+            engine="pyarrow",
+            index=False,
+        )
+    payload["report_path"] = str(out_path)
+    payload["trades_count"] = int(len(all_trades))
+    return payload
+
+
+def capital_scenarios(
+    strategy_id: str,
+    data_dir,
+    config_dir,
+    symbols,
+    capitals=(20_000.0, 100_000.0, 500_000.0),
+    research_override: bool = False,
+) -> list[dict]:
+    """Same fixed strategy across capital levels (sizing feasibility scan)."""
+    out = []
+    for cap in capitals:
+        r = run_event_backtest(
+            strategy_id,
+            data_dir,
+            config_dir,
+            symbols,
+            capital=cap,
+            walk_forward_folds=1,
+            research_override=research_override,
+        )
+        m = r.get("metrics", {})
+        out.append(
+            {
+                "capital_inr": cap,
+                "status": r.get("status"),
+                "trades": m.get("trades") if isinstance(m, dict) else None,
+                "total_return_pct": m.get("total_return_pct") if isinstance(m, dict) else None,
+                "max_drawdown_pct": m.get("max_drawdown_pct") if isinstance(m, dict) else None,
+            }
+        )
+    return out

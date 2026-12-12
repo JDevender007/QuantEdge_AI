@@ -1,0 +1,44 @@
+# QuantEdge AI deployment (Phase 13).
+#   docker compose up -d postgres        # database only
+#   docker compose up -d                 # postgres + app (health smoke)
+#   docker compose exec app python -m quantedge paper live --cycles 2
+# Password comes from the environment / .env (never commit a real password).
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: quantedge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${QUANTEDGE_PG_USER:-quantedge}
+      POSTGRES_PASSWORD: ${QUANTEDGE_PG_PASSWORD:?set QUANTEDGE_PG_PASSWORD in env or .env}
+      POSTGRES_DB: ${QUANTEDGE_PG_DB:-quantedge}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - quantedge_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${QUANTEDGE_PG_USER:-quantedge} -d ${QUANTEDGE_PG_DB:-quantedge}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: quantedge-ai:slim
+    container_name: quantedge-app
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      QUANTEDGE_DATABASE_URL: postgresql+psycopg://${QUANTEDGE_PG_USER:-quantedge}:${QUANTEDGE_PG_PASSWORD}@postgres:5432/${QUANTEDGE_PG_DB:-quantedge}
+      QUANTEDGE_CONFIG_DIR: /app/config
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    command: ["python", "-m", "quantedge", "system", "health"]
+
+volumes:
+  quantedge_pgdata:

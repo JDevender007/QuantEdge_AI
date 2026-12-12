@@ -1,0 +1,98 @@
+"""Positional strategy v1 (daily): long-horizon trend/momentum, long-only.
+
+Disabled by default (config + risk config). Research evaluation requires
+an explicit override in the runner. No fundamental/quality claims: the
+fundamentals pipeline does not exist yet, so v1 uses price trend +
+60-bar momentum + benchmark relative strength only.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from quantedge.strategies.base import BaseStrategy, RejectedSignal, Signal
+
+
+class PositionalStrategy(BaseStrategy):
+    strategy_id = "positional"
+    model_version = "positional_rule_v1"
+
+    def __init__(self, config: dict | None = None, benchmark: pd.DataFrame | None = None):
+        super().__init__(config)
+        self._benchmark = benchmark
+
+    def generate_features(self, bars: pd.DataFrame) -> pd.DataFrame:
+        from quantedge.features.feature_pipeline import build_features
+
+        df = bars.sort_values("timestamp", kind="stable").reset_index(drop=True).copy()
+        if not {"ema_100", "momentum_60"} <= set(df.columns):
+            df = build_features(df, benchmark=self._benchmark, frequency="1d")
+        close = df["close"].astype(float)
+        df["momentum_60"] = close / close.shift(60) - 1.0
+        df["ema_100"] = close.ewm(span=100, adjust=False, min_periods=100).mean()
+        if self._benchmark is not None and not self._benchmark.empty:
+            bench = self._benchmark.sort_values("timestamp").drop_duplicates("timestamp")
+            bench_close = (
+                bench.set_index("timestamp")["close"].reindex(df["timestamp"]).to_numpy(dtype=float)
+            )
+            bench_mom60 = pd.Series(bench_close).pct_change(60).to_numpy()
+            df["relative_strength_60"] = df["momentum_60"].to_numpy(dtype=float) - bench_mom60
+        else:
+            df["relative_strength_60"] = np.nan
+        return df
+
+    def generate_signal(self, features: pd.DataFrame) -> tuple[list[Signal], list[RejectedSignal]]:
+        cfg = self.config
+        atr_mult = float(cfg.get("atr_stop_mult", 3.0))
+        rr = float(cfg.get("reward_risk", 3.0))
+        max_hold = int(cfg.get("max_holding_bars", 60))
+        mom_min = float(cfg.get("momentum_60_min", 0.05))
+        atr_pct_max = float(cfg.get("atr_pct_max", 0.04))
+
+        signals: list[Signal] = []
+        rejected: list[RejectedSignal] = []
+        df = features.reset_index(drop=True)
+        for idx, row in df.iterrows():
+            needed = ["close", "ema_100", "momentum_60", "atr_14", "atr_pct_14"]
+            if any(pd.isna(row.get(c)) for c in needed):
+                continue
+            close = float(row["close"])
+            reasons = []
+            if not close > float(row["ema_100"]):
+                reasons.append("close_not_above_ema100")
+            if not float(row["momentum_60"]) > mom_min:
+                reasons.append("momentum_60_below_min")
+            rs = row.get("relative_strength_60")
+            if rs is not None and not pd.isna(rs) and float(rs) <= 0:
+                reasons.append("relative_strength_60_nonpositive")
+            if not float(row["atr_pct_14"]) < atr_pct_max:
+                reasons.append("atr_pct_too_high")
+            if reasons:
+                rejected.append(
+                    RejectedSignal(
+                        self.strategy_id,
+                        str(row["symbol"]),
+                        row["timestamp"],
+                        ";".join(reasons),
+                        int(idx),
+                    )
+                )
+                continue
+            entry = close
+            stop = entry - atr_mult * float(row["atr_14"])
+            target = entry + rr * (entry - stop)
+            signals.append(
+                self._signal_with_estimates(
+                    symbol=str(row["symbol"]),
+                    timestamp=row["timestamp"],
+                    direction=1,
+                    entry=entry,
+                    stop=stop,
+                    target=target,
+                    expected_holding_bars=max_hold,
+                    confidence=0.65,
+                    bar_index=int(idx),
+                )
+            )
+        return signals, rejected

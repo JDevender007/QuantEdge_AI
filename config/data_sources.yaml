@@ -1,0 +1,8 @@
+# Phase 2 data ingestion configuration.
+# Provider research and limitations: docs/data_sources.md
+# yahoo = Yahoo Finance chart API (unofficial endpoint, local research only,
+# data is git-ignored and never redistributed). csv = local CSV files.
+provider: yahoo
+frequency: 1d
+period: 1y
+request_timeout_seconds: 20

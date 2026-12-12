@@ -1,0 +1,671 @@
+{
+  "strategy_id": "swing",
+  "run_id": "20261211T171732",
+  "capital_inr": 100000.0,
+  "mode": "delivery",
+  "frequency": "1d",
+  "symbols": [
+    "RELIANCE",
+    "TCS",
+    "HDFCBANK",
+    "INFY",
+    "ICICIBANK"
+  ],
+  "walk_forward_folds": 4,
+  "research_override": false,
+  "metrics": {
+    "status": "walk_forward_folds",
+    "folds": [
+      {
+        "fold": 0,
+        "total_return_pct": -0.0040398328070360146,
+        "trades": 1,
+        "max_drawdown_pct": -0.00405929245613601
+      },
+      {
+        "fold": 1,
+        "total_return_pct": -0.0006634740059655586,
+        "trades": 2,
+        "max_drawdown_pct": -0.0021748936193360935
+      },
+      {
+        "fold": 2,
+        "total_return_pct": -0.00371879030550204,
+        "trades": 7,
+        "max_drawdown_pct": -0.009356232107644025
+      },
+      {
+        "fold": 3,
+        "total_return_pct": -0.0005728391292496582,
+        "trades": 7,
+        "max_drawdown_pct": -0.006476156809750222
+      }
+    ],
+    "total_trades": 17,
+    "mean_fold_return_pct": -0.002248734061938318
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "bars": [
+        0,
+        62
+      ],
+      "metrics": {
+        "trades": 1,
+        "status": "ok",
+        "total_return_pct": -0.0040398328070360146,
+        "cagr": -0.016293987258162335,
+        "sharpe": -2.6497692419930354,
+        "sortino": -1.111229720694542,
+        "max_drawdown_pct": -0.00405929245613601,
+        "calmar": -4.013996881040786,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "avg_win_inr": null,
+        "avg_loss_inr": -403.9832807036034,
+        "expectancy_inr": -403.9832807036034,
+        "avg_holding_bars": 6.0,
+        "total_costs_inr": 24.58000854784257,
+        "total_pnl_inr": -403.9832807036034,
+        "turnover_notional_ratio": 0.0700940327215576,
+        "avg_exposure_pct": 0.005603698823691408,
+        "days": 62,
+        "start": "2025-12-11 03:45:00+00:00",
+        "end": "2026-03-11 03:45:00+00:00",
+        "exit_reasons": {
+          "STOP_LOSS_GAP": 1
+        },
+        "monthly_return_pct": {
+          "2025-12": 0.0,
+          "2026-01": 0.0,
+          "2026-02": -0.0012804610365328983,
+          "2026-03": -0.0027629095685530736
+        },
+        "yearly_return_pct": {
+          "2025": 0.0,
+          "2026": -0.0040398328070360146
+        },
+        "benchmark_total_return_pct": -0.07844845022548164,
+        "excess_return_pct": 0.07440861741844562,
+        "information_ratio_approx": 2.5242751342908045
+      },
+      "audit_counts": {
+        "SIGNAL": 2,
+        "ORDER_PENDING": 1,
+        "FILL": 1,
+        "RISK_REJECTION": 1,
+        "EXIT": 1
+      },
+      "kill_switch": {
+        "active": false,
+        "reason": null,
+        "triggered_at": null
+      },
+      "risk_rejections": [
+        {
+          "timestamp": "2026-02-25 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "ICICIBANK",
+          "reasons": [
+            "duplicate_open_position"
+          ]
+        }
+      ]
+    },
+    {
+      "fold": 1,
+      "bars": [
+        62,
+        124
+      ],
+      "metrics": {
+        "trades": 2,
+        "status": "ok",
+        "total_return_pct": -0.0006634740059655586,
+        "cagr": -0.0025484766568376616,
+        "sharpe": -0.7005083872406898,
+        "sortino": -1.2514453404512915,
+        "max_drawdown_pct": -0.0021748936193360935,
+        "calmar": -1.1717707175101317,
+        "win_rate": 0.5,
+        "profit_factor": 0.6528194113257426,
+        "avg_win_inr": 141.98127722711098,
+        "avg_loss_inr": -217.4893619336105,
+        "expectancy_inr": -37.75404235324976,
+        "avg_holding_bars": 3.5,
+        "total_costs_inr": 32.81712375679342,
+        "total_pnl_inr": -75.50808470649952,
+        "turnover_notional_ratio": 0.09136090863293456,
+        "avg_exposure_pct": 0.004455695665925726,
+        "days": 62,
+        "start": "2026-03-12 03:45:00+00:00",
+        "end": "2026-06-15 03:45:00+00:00",
+        "exit_reasons": {
+          "STOP_LOSS_GAP": 1,
+          "END_OF_DATA": 1
+        },
+        "monthly_return_pct": {
+          "2026-03": 0.0,
+          "2026-04": -0.0021748936193360935,
+          "2026-05": 0.0,
+          "2026-06": 0.0015147139550866218
+        },
+        "yearly_return_pct": {
+          "2026": -0.0006634740059655586
+        },
+        "benchmark_total_return_pct": 0.030357123121935947,
+        "excess_return_pct": -0.031020597127901506,
+        "information_ratio_approx": -0.7661521474825413
+      },
+      "audit_counts": {
+        "SIGNAL": 2,
+        "ORDER_PENDING": 2,
+        "FILL": 2,
+        "EXIT": 2
+      },
+      "kill_switch": {
+        "active": false,
+        "reason": null,
+        "triggered_at": null
+      },
+      "risk_rejections": []
+    },
+    {
+      "fold": 2,
+      "bars": [
+        124,
+        185
+      ],
+      "metrics": {
+        "trades": 7,
+        "status": "ok",
+        "total_return_pct": -0.00371879030550204,
+        "cagr": -0.015882174208848188,
+        "sharpe": -1.3025311154635484,
+        "sortino": -1.6909088365428293,
+        "max_drawdown_pct": -0.009356232107644025,
+        "calmar": -1.6974968156115409,
+        "win_rate": 0.2857142857142857,
+        "profit_factor": 0.6694335942030453,
+        "avg_win_inr": 387.7182942327501,
+        "avg_loss_inr": -231.66945763713892,
+        "expectancy_inr": -54.701528531456354,
+        "avg_holding_bars": 10.857142857142858,
+        "total_costs_inr": 138.0450716222262,
+        "total_pnl_inr": -382.9106997201945,
+        "turnover_notional_ratio": 0.38462204881018064,
+        "avg_exposure_pct": 0.059655541695134776,
+        "days": 61,
+        "start": "2026-06-16 03:45:00+00:00",
+        "end": "2026-09-09 03:45:00+00:00",
+        "exit_reasons": {
+          "STOP_LOSS": 4,
+          "TAKE_PROFIT": 1,
+          "TIMEOUT": 1,
+          "END_OF_DATA": 1
+        },
+        "monthly_return_pct": {
+          "2026-06": 0.0,
+          "2026-07": 0.004706686150039108,
+          "2026-08": -0.004753173516989118,
+          "2026-09": -0.003650182590743456
+        },
+        "yearly_return_pct": {
+          "2026": -0.00371879030550204
+        },
+        "benchmark_total_return_pct": -0.02716131314305903,
+        "excess_return_pct": 0.02344252283755699,
+        "information_ratio_approx": 1.0461690378245805
+      },
+      "audit_counts": {
+        "SIGNAL": 26,
+        "RISK_REJECTION": 19,
+        "ORDER_PENDING": 7,
+        "FILL": 7,
+        "EXIT": 7
+      },
+      "kill_switch": {
+        "active": false,
+        "reason": null,
+        "triggered_at": null
+      },
+      "risk_rejections": [
+        {
+          "timestamp": "2026-07-09 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "ICICIBANK",
+          "reasons": [
+            "duplicate_open_position"
+          ]
+        },
+        {
+          "timestamp": "2026-07-13 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "ICICIBANK",
+          "reasons": [
+            "duplicate_open_position"
+          ]
+        },
+        {
+          "timestamp": "2026-07-15 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "HDFCBANK",
+          "reasons": [
+            "duplicate_open_position",
+            "max_open_positions_reached"
+          ]
+        },
+        {
+          "timestamp": "2026-07-16 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "HDFCBANK",
+          "reasons": [
+            "duplicate_open_position",
+            "max_open_positions_reached"
+          ]
+        },
+        {
+          "timestamp": "2026-07-17 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "HDFCBANK",
+          "reasons": [
+            "duplicate_open_position",
+            "max_open_positions_reached"
+          ]
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "bars": [
+        185,
+        247
+      ],
+      "metrics": {
+        "trades": 7,
+        "status": "ok",
+        "total_return_pct": -0.0005728391292496582,
+        "cagr": -0.0022722996516897354,
+        "sharpe": -0.17529849065563152,
+        "sortino": -0.3483404420688923,
+        "max_drawdown_pct": -0.006476156809750222,
+        "calmar": -0.35087162316215986,
+        "win_rate": 0.42857142857142855,
+        "profit_factor": 0.9199196795207483,
+        "avg_win_inr": 236.83096393937436,
+        "avg_loss_inr": -193.08557791378848,
+        "expectancy_inr": -8.83563140529013,
+        "avg_holding_bars": 8.428571428571429,
+        "total_costs_inr": 101.94671458125691,
+        "total_pnl_inr": -61.84941983703091,
+        "turnover_notional_ratio": 0.2829859484239502,
+        "avg_exposure_pct": 0.033314817258159005,
+        "days": 62,
+        "start": "2026-09-10 03:45:00+00:00",
+        "end": "2026-12-11 03:45:00+00:00",
+        "exit_reasons": {
+          "STOP_LOSS": 3,
+          "TAKE_PROFIT_GAP": 1,
+          "TAKE_PROFIT": 1,
+          "STOP_LOSS_GAP": 1,
+          "END_OF_DATA": 1
+        },
+        "monthly_return_pct": {
+          "2026-09": -0.0023446389253400923,
+          "2026-10": 0.004838519006703068,
+          "2026-11": -0.0008986658137667414,
+          "2026-12": -0.002151075622565668
+        },
+        "yearly_return_pct": {
+          "2026": -0.0005728391292496582
+        },
+        "benchmark_total_return_pct": 0.10785923703238787,
+        "excess_return_pct": -0.10843207616163753,
+        "information_ratio_approx": -2.878456322037676
+      },
+      "audit_counts": {
+        "SIGNAL": 31,
+        "RISK_REJECTION": 23,
+        "ORDER_PENDING": 8,
+        "FILL": 7,
+        "EXIT": 7
+      },
+      "kill_switch": {
+        "active": false,
+        "reason": null,
+        "triggered_at": null
+      },
+      "risk_rejections": [
+        {
+          "timestamp": "2026-10-22 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "ICICIBANK",
+          "reasons": [
+            "duplicate_open_position",
+            "max_open_positions_reached"
+          ]
+        },
+        {
+          "timestamp": "2026-10-23 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "ICICIBANK",
+          "reasons": [
+            "duplicate_open_position"
+          ]
+        },
+        {
+          "timestamp": "2026-10-26 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "ICICIBANK",
+          "reasons": [
+            "duplicate_open_position",
+            "max_open_positions_reached"
+          ]
+        },
+        {
+          "timestamp": "2026-10-27 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "ICICIBANK",
+          "reasons": [
+            "duplicate_open_position",
+            "max_open_positions_reached"
+          ]
+        },
+        {
+          "timestamp": "2026-10-28 03:45:00+00:00",
+          "type": "RISK_REJECTION",
+          "symbol": "ICICIBANK",
+          "reasons": [
+            "duplicate_open_position",
+            "max_open_positions_reached"
+          ]
+        }
+      ]
+    }
+  ],
+  "vectorbt_path_a": {
+    "status": "unavailable",
+    "reason": "vectorbt not installed in shared env; Path B event engine is primary"
+  },
+  "costs_config": {
+    "slippage_bps": 5.0,
+    "half_spread_bps": 2.0,
+    "participation_pct": 0.05
+  },
+  "created_at": "2026-12-11T17:17:32.591097+00:00",
+  "trades": [
+    {
+      "symbol": "ICICIBANK",
+      "strategy_id": "swing",
+      "quantity": 5,
+      "direction": 1,
+      "entry_time": "2026-02-24 03:45:00+00:00",
+      "entry_price": 1401.8806544311522,
+      "exit_time": "2026-03-04 03:45:00+00:00",
+      "exit_price": 1326.0,
+      "exit_reason": "STOP_LOSS_GAP",
+      "holding_bars": 6,
+      "entry_costs_inr": 13.14295356784257,
+      "exit_costs_inr": 11.437054980000001,
+      "pnl_inr": -403.9832807036034,
+      "r_multiple": -1.7186738159059525
+    },
+    {
+      "symbol": "ICICIBANK",
+      "strategy_id": "swing",
+      "quantity": 3,
+      "direction": 1,
+      "entry_time": "2026-04-27 03:45:00+00:00",
+      "entry_price": 1328.8295544311522,
+      "exit_time": "2026-04-30 03:45:00+00:00",
+      "exit_price": 1261.0,
+      "exit_reason": "STOP_LOSS_GAP",
+      "holding_bars": 4,
+      "entry_costs_inr": 7.474849622153743,
+      "exit_costs_inr": 6.525849018000001,
+      "pnl_inr": -217.4893619336105,
+      "r_multiple": -1.0848743792146127
+    },
+    {
+      "symbol": "ICICIBANK",
+      "strategy_id": "swing",
+      "quantity": 4,
+      "direction": 1,
+      "entry_time": "2026-06-11 03:45:00+00:00",
+      "entry_price": 1287.4005499999998,
+      "exit_time": "2026-06-15 03:45:00+00:00",
+      "exit_price": 1327.5999755859375,
+      "exit_reason": "END_OF_DATA",
+      "holding_bars": 3,
+      "entry_costs_inr": 9.655741006701199,
+      "exit_costs_inr": 9.160684109938476,
+      "pnl_inr": 141.98127722711098,
+      "r_multiple": 17.823222290968346
+    },
+    {
+      "symbol": "HDFCBANK",
+      "strategy_id": "swing",
+      "quantity": 7,
+      "direction": 1,
+      "entry_time": "2026-07-15 03:45:00+00:00",
+      "entry_price": 811.5677,
+      "exit_time": "2026-07-20 03:45:00+00:00",
+      "exit_price": 777.863544962967,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 4,
+      "entry_costs_inr": 10.6520873872994,
+      "exit_costs_inr": 9.392952777489306,
+      "pnl_inr": -255.97412542401923,
+      "r_multiple": -1.084962140817712
+    },
+    {
+      "symbol": "TCS",
+      "strategy_id": "swing",
+      "quantity": 2,
+      "direction": 1,
+      "entry_time": "2026-07-24 03:45:00+00:00",
+      "entry_price": 2206.6436677246093,
+      "exit_time": "2026-07-30 03:45:00+00:00",
+      "exit_price": 2480.5072780332703,
+      "exit_reason": "TAKE_PROFIT",
+      "holding_bars": 5,
+      "entry_costs_inr": 8.275116765184716,
+      "exit_costs_inr": 8.557978315884363,
+      "pnl_inr": 530.8941255362529,
+      "r_multiple": 2.4097988132343504
+    },
+    {
+      "symbol": "ICICIBANK",
+      "strategy_id": "swing",
+      "quantity": 4,
+      "direction": 1,
+      "entry_time": "2026-07-09 03:45:00+00:00",
+      "entry_price": 1383.8680544311521,
+      "exit_time": "2026-08-05 03:45:00+00:00",
+      "exit_price": 1450.0999755859375,
+      "exit_reason": "TIMEOUT",
+      "holding_bars": 20,
+      "entry_costs_inr": 10.379265039955653,
+      "exit_costs_inr": 10.00595664993848,
+      "pnl_inr": 244.54246292924736,
+      "r_multiple": 2.1740793296424306
+    },
+    {
+      "symbol": "ICICIBANK",
+      "strategy_id": "swing",
+      "quantity": 5,
+      "direction": 1,
+      "entry_time": "2026-08-06 03:45:00+00:00",
+      "entry_price": 1461.022,
+      "exit_time": "2026-08-14 03:45:00+00:00",
+      "exit_price": 1401.485797214304,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 7,
+      "entry_costs_inr": 13.69741728506,
+      "exit_costs_inr": 12.08813734270673,
+      "pnl_inr": -323.4665685562461,
+      "r_multiple": -1.0866214283789088
+    },
+    {
+      "symbol": "RELIANCE",
+      "strategy_id": "swing",
+      "quantity": 5,
+      "direction": 1,
+      "entry_time": "2026-08-07 03:45:00+00:00",
+      "entry_price": 1320.924,
+      "exit_time": "2026-08-31 03:45:00+00:00",
+      "exit_price": 1276.577982866483,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 17,
+      "entry_costs_inr": 12.38396631252,
+      "exit_costs_inr": 11.010778715159475,
+      "pnl_inr": -245.12483069526485,
+      "r_multiple": -1.1055100166368605
+    },
+    {
+      "symbol": "TCS",
+      "strategy_id": "swing",
+      "quantity": 1,
+      "direction": 1,
+      "entry_time": "2026-08-17 03:45:00+00:00",
+      "entry_price": 2352.6457,
+      "exit_time": "2026-09-09 03:45:00+00:00",
+      "exit_price": 2225.5610793651013,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 18,
+      "entry_costs_inr": 4.4113189092022,
+      "exit_costs_inr": 3.83919523771445,
+      "pnl_inr": -135.33513478181544,
+      "r_multiple": -1.0649214209059925
+    },
+    {
+      "symbol": "RELIANCE",
+      "strategy_id": "swing",
+      "quantity": 5,
+      "direction": 1,
+      "entry_time": "2026-09-03 03:45:00+00:00",
+      "entry_price": 1314.0191455688475,
+      "exit_time": "2026-09-09 03:45:00+00:00",
+      "exit_price": 1279.0,
+      "exit_reason": "END_OF_DATA",
+      "holding_bars": 5,
+      "entry_costs_inr": 12.319231714111424,
+      "exit_costs_inr": 11.03166917,
+      "pnl_inr": -198.44662872834908,
+      "r_multiple": -0.9078234972984983
+    },
+    {
+      "symbol": "HDFCBANK",
+      "strategy_id": "swing",
+      "quantity": 9,
+      "direction": 1,
+      "entry_time": "2026-09-28 03:45:00+00:00",
+      "entry_price": 732.1120955688476,
+      "exit_time": "2026-09-29 03:45:00+00:00",
+      "exit_price": 708.6557595937704,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 2,
+      "entry_costs_inr": 12.354694707131872,
+      "exit_costs_inr": 11.002174051177759,
+      "pnl_inr": -234.46389253400437,
+      "r_multiple": -1.1106399414882886
+    },
+    {
+      "symbol": "TCS",
+      "strategy_id": "swing",
+      "quantity": 1,
+      "direction": 1,
+      "entry_time": "2026-10-14 03:45:00+00:00",
+      "entry_price": 2275.5917999999997,
+      "exit_time": "2026-10-23 03:45:00+00:00",
+      "exit_price": 2568.0,
+      "exit_reason": "TAKE_PROFIT_GAP",
+      "holding_bars": 7,
+      "entry_costs_inr": 4.2668393022228,
+      "exit_costs_inr": 4.429918128000001,
+      "pnl_inr": 283.7114425697775,
+      "r_multiple": 2.697476291650633
+    },
+    {
+      "symbol": "ICICIBANK",
+      "strategy_id": "swing",
+      "quantity": 4,
+      "direction": 1,
+      "entry_time": "2026-10-16 03:45:00+00:00",
+      "entry_price": 1395.9765,
+      "exit_time": "2026-11-05 03:45:00+00:00",
+      "exit_price": 1489.7514262468067,
+      "exit_reason": "TAKE_PROFIT",
+      "holding_bars": 14,
+      "entry_costs_inr": 10.470080609676,
+      "exit_costs_inr": 10.279558955365395,
+      "pnl_inr": 354.35006542218525,
+      "r_multiple": 1.5609536376449138
+    },
+    {
+      "symbol": "INFY",
+      "strategy_id": "swing",
+      "quantity": 3,
+      "direction": 1,
+      "entry_time": "2026-10-26 03:45:00+00:00",
+      "entry_price": 1115.7804999999998,
+      "exit_time": "2026-11-19 03:45:00+00:00",
+      "exit_price": 1096.300048828125,
+      "exit_reason": "STOP_LOSS_GAP",
+      "holding_bars": 18,
+      "entry_costs_inr": 6.276419290209,
+      "exit_costs_inr": 5.6735040420922855,
+      "pnl_inr": -70.39127684792584,
+      "r_multiple": -1.6042539901452872
+    },
+    {
+      "symbol": "TCS",
+      "strategy_id": "swing",
+      "quantity": 1,
+      "direction": 1,
+      "entry_time": "2026-11-11 03:45:00+00:00",
+      "entry_price": 2501.75,
+      "exit_time": "2026-11-19 03:45:00+00:00",
+      "exit_price": 2335.4271487622937,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 7,
+      "entry_costs_inr": 4.690896330499999,
+      "exit_costs_inr": 4.0287192612638,
+      "pnl_inr": -175.04246682947016,
+      "r_multiple": -1.0524258424316082
+    },
+    {
+      "symbol": "RELIANCE",
+      "strategy_id": "swing",
+      "quantity": 4,
+      "direction": 1,
+      "entry_time": "2026-12-03 03:45:00+00:00",
+      "entry_price": 1359.0506455688476,
+      "exit_time": "2026-12-10 03:45:00+00:00",
+      "exit_price": 1290.7143007262912,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 6,
+      "entry_costs_inr": 10.19312990708514,
+      "exit_costs_inr": 8.906166166442741,
+      "pnl_inr": -292.4446754437535,
+      "r_multiple": -1.0698723941027712
+    },
+    {
+      "symbol": "TCS",
+      "strategy_id": "swing",
+      "quantity": 1,
+      "direction": 1,
+      "entry_time": "2026-12-07 03:45:00+00:00",
+      "entry_price": 2564.7940999999996,
+      "exit_time": "2026-12-11 03:45:00+00:00",
+      "exit_price": 2646.60009765625,
+      "exit_reason": "END_OF_DATA",
+      "holding_bars": 5,
+      "entry_costs_inr": 4.8091069180286,
+      "exit_costs_inr": 4.565506912061523,
+      "pnl_inr": 72.43138382616026,
+      "r_multiple": 0.4247371772453235
+    }
+  ]
+}

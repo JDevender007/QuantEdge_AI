@@ -1,0 +1,20 @@
+# Label generation parameters v1 (Phase 4).
+# All thresholds are RESEARCH ASSUMPTIONS, not broker schedules or advice.
+# Transaction-cost assumption: 0.20% round-trip proxy for the direction
+# neutral band (delivery STT/fees make long-horizon equity costs non-trivial;
+# intraday uses a different schedule - revisit per strategy in Phase 9).
+version: v1
+horizons: [1, 3, 5, 10, 20]
+base_threshold_pct: 0.002
+vol_multiplier: 0.25
+vol_lookback: 20
+vol_horizon: 20
+triple_barrier:
+  take_profit_pct: 0.05
+  stop_loss_pct: 0.03
+  max_holding_bars: 20
+# Chronological split defaults (purged/embargoed; see labels/splits.py)
+split:
+  train_frac: 0.6
+  val_frac: 0.2
+  embargo_bars: 5

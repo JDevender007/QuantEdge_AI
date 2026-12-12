@@ -1,0 +1,10 @@
+# Regime detection parameters (Phase 7). Detectors are fitted on the
+# train segment only (Phase 4 splits); thresholds/centroids below are
+# structural choices, not tuned on test.
+vol_lookback: 20
+trend_window: 20
+vol_high_quantile: 0.75
+vol_low_quantile: 0.25
+n_clusters: 3
+hmm_components: 3
+random_state: 42

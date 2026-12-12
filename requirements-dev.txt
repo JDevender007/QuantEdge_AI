@@ -1,0 +1,4 @@
+# Phase 1 development dependencies only (shared user environment).
+pytest>=9.1
+pytest-cov>=6
+ruff>=0.17

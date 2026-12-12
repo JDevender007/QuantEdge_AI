@@ -1,0 +1,9 @@
+# Intraday strategy v1 (5-minute opening-range breakout; 15m uses same logic)
+enabled: true
+opening_range_minutes: 30
+entry_cutoff: "14:30"
+forced_exit: "15:15"
+relative_volume_min: 1.0
+stop_atr_mult: 1.5
+reward_risk: 2.0
+transaction_cost_per_side_pct: 0.0005

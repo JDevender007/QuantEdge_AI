@@ -1,0 +1,62 @@
+{
+  "run_timestamp": "2026-12-11T17:02:48.385135+00:00",
+  "provider": "yahoo_finance_chart",
+  "summary": {
+    "symbols_ok": 0,
+    "symbols_failed": 5,
+    "rows_raw_total": 0,
+    "rows_processed_total": 0
+  },
+  "results": [
+    {
+      "symbol": "RELIANCE",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Yahoo HTTP 422 for https://query2.finance.yahoo.com/v8/finance/chart/RELIANCE.NS: '{\"chart\":{\"result\":null,\"error\":{\"code\":\"Unprocessable Entity\",\"description\":\"5m data not available for startTime=1788973370 and endTime=1797008570. The requested range must be within the last 60 days'"
+    },
+    {
+      "symbol": "TCS",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Yahoo HTTP 422 for https://query2.finance.yahoo.com/v8/finance/chart/TCS.NS: '{\"chart\":{\"result\":null,\"error\":{\"code\":\"Unprocessable Entity\",\"description\":\"5m data not available for startTime=1788973371 and endTime=1797008571. The requested range must be within the last 60 days'"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Yahoo HTTP 422 for https://query2.finance.yahoo.com/v8/finance/chart/HDFCBANK.NS: '{\"chart\":{\"result\":null,\"error\":{\"code\":\"Unprocessable Entity\",\"description\":\"5m data not available for startTime=1788973372 and endTime=1797008572. The requested range must be within the last 60 days'"
+    },
+    {
+      "symbol": "INFY",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Yahoo HTTP 422 for https://query2.finance.yahoo.com/v8/finance/chart/INFY.NS: '{\"chart\":{\"result\":null,\"error\":{\"code\":\"Unprocessable Entity\",\"description\":\"5m data not available for startTime=1788973373 and endTime=1797008573. The requested range must be within the last 60 days'"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Yahoo HTTP 422 for https://query2.finance.yahoo.com/v8/finance/chart/ICICIBANK.NS: '{\"chart\":{\"result\":null,\"error\":{\"code\":\"Unprocessable Entity\",\"description\":\"5m data not available for startTime=1788973373 and endTime=1797008573. The requested range must be within the last 60 days'"
+    }
+  ]
+}

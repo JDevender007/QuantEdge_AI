@@ -1,0 +1,448 @@
+{
+  "strategy_id": "swing",
+  "run_id": "20261211T170525",
+  "status": "ok",
+  "research_override": false,
+  "frequency": "1d",
+  "symbols": [
+    "RELIANCE",
+    "TCS",
+    "HDFCBANK",
+    "INFY",
+    "ICICIBANK"
+  ],
+  "total_signals": 61,
+  "pooled": {
+    "trades": 20,
+    "win_rate": 0.45,
+    "profit_factor": 1.387488514076537,
+    "expectancy": 0.008716664777089001,
+    "total_net_return_sum_pct": 0.17433329554178004,
+    "avg_win_pct": 0.06935988964782373,
+    "avg_loss_pct": -0.040900519208057595,
+    "exit_reasons": {
+      "STOP_LOSS": 11,
+      "TAKE_PROFIT": 5,
+      "TIMEOUT": 4
+    }
+  },
+  "pooled_regime_filtered": {
+    "trades": 18,
+    "win_rate": 0.5,
+    "profit_factor": 1.3810438835187766,
+    "expectancy": 0.00792031990184195,
+    "total_net_return_sum_pct": 0.1425657582331551,
+    "avg_win_pct": 0.057412334006993,
+    "avg_loss_pct": -0.04157169420330909,
+    "exit_reasons": {
+      "STOP_LOSS": 9,
+      "TIMEOUT": 5,
+      "TAKE_PROFIT": 4
+    }
+  },
+  "benchmarks_mean_across_symbols": {
+    "buy_and_hold": -0.097520730442722,
+    "sma50_timing_net": 0.04211353450932202,
+    "momentum20_timing_net": -0.05916489778389529,
+    "cash": 0.0
+  },
+  "per_symbol": {
+    "RELIANCE": {
+      "bars": 247,
+      "signals": 10,
+      "rejected_rows": 188,
+      "trades": {
+        "trades": 4,
+        "win_rate": 0.25,
+        "profit_factor": 0.37585691595816206,
+        "expectancy": -0.01889713828337921,
+        "total_net_return_sum_pct": -0.07558855313351684,
+        "avg_win_pct": 0.04551917851676279,
+        "avg_loss_pct": -0.040369243883426546,
+        "exit_reasons": {
+          "STOP_LOSS": 3,
+          "TIMEOUT": 1
+        }
+      },
+      "benchmarks": {
+        "buy_and_hold": -0.16847899600525895,
+        "sma50_timing_net": -0.11312211838470465,
+        "momentum20_timing_net": -0.1684658553496251,
+        "cash": 0.0
+      }
+    },
+    "TCS": {
+      "bars": 247,
+      "signals": 10,
+      "rejected_rows": 188,
+      "trades": {
+        "trades": 5,
+        "win_rate": 0.8,
+        "profit_factor": 4.779281490783537,
+        "expectancy": 0.046910808829081226,
+        "total_net_return_sum_pct": 0.23455404414540612,
+        "avg_win_pct": 0.07415429391184046,
+        "avg_loss_pct": -0.06206313150195577,
+        "exit_reasons": {
+          "TAKE_PROFIT": 2,
+          "TIMEOUT": 2,
+          "STOP_LOSS": 1
+        }
+      },
+      "benchmarks": {
+        "buy_and_hold": -0.17083862945924366,
+        "sma50_timing_net": 0.03207690718348988,
+        "momentum20_timing_net": -0.14945468323490674,
+        "cash": 0.0
+      }
+    },
+    "HDFCBANK": {
+      "bars": 247,
+      "signals": 7,
+      "rejected_rows": 191,
+      "trades": {
+        "trades": 3,
+        "win_rate": 0.3333333333333333,
+        "profit_factor": 1.1097508394233173,
+        "expectancy": 0.0027884197044946296,
+        "total_net_return_sum_pct": 0.008365259113483889,
+        "avg_win_pct": 0.08458571589940837,
+        "avg_loss_pct": -0.03811022839296224,
+        "exit_reasons": {
+          "STOP_LOSS": 2,
+          "TAKE_PROFIT": 1
+        }
+      },
+      "benchmarks": {
+        "buy_and_hold": -0.13261018194309993,
+        "sma50_timing_net": 0.11245158487371842,
+        "momentum20_timing_net": 0.006393277993294699,
+        "cash": 0.0
+      }
+    },
+    "INFY": {
+      "bars": 247,
+      "signals": 10,
+      "rejected_rows": 188,
+      "trades": {
+        "trades": 2,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "expectancy": -0.030977398691669503,
+        "total_net_return_sum_pct": -0.061954797383339005,
+        "avg_win_pct": null,
+        "avg_loss_pct": -0.030977398691669503,
+        "exit_reasons": {
+          "STOP_LOSS": 2
+        }
+      },
+      "benchmarks": {
+        "buy_and_hold": -0.24655819774718402,
+        "sma50_timing_net": -0.02284897656357021,
+        "momentum20_timing_net": -0.16305786216559104,
+        "cash": 0.0
+      }
+    },
+    "ICICIBANK": {
+      "bars": 247,
+      "signals": 24,
+      "rejected_rows": 174,
+      "trades": {
+        "trades": 6,
+        "win_rate": 0.5,
+        "profit_factor": 1.5363842609628517,
+        "expectancy": 0.011492890466624302,
+        "total_net_return_sum_pct": 0.06895734279974582,
+        "avg_win_pct": 0.06583897892229351,
+        "avg_loss_pct": -0.042853197989044904,
+        "exit_reasons": {
+          "STOP_LOSS": 3,
+          "TAKE_PROFIT": 2,
+          "TIMEOUT": 1
+        }
+      },
+      "benchmarks": {
+        "buy_and_hold": 0.23088235294117654,
+        "sma50_timing_net": 0.2020102754376767,
+        "momentum20_timing_net": 0.17876063383735175,
+        "cash": 0.0
+      }
+    }
+  },
+  "config": {
+    "enabled": true,
+    "atr_stop_mult": 2.0,
+    "reward_risk": 2.0,
+    "max_holding_bars": 20,
+    "momentum_20_min": 0.02,
+    "rsi_min": 45.0,
+    "rsi_max": 75.0,
+    "atr_pct_max": 0.05,
+    "trailing_start_r": 1.0,
+    "trailing_atr_mult": 2.0,
+    "transaction_cost_per_side_pct": 0.001
+  },
+  "note": "Phase 9 prototype simulation (next-bar-open entries, stop-first ambiguity). Phase 10 event engine supersedes.",
+  "all_trades": [
+    {
+      "symbol": "RELIANCE",
+      "signal_time": "2026-08-06 03:45:00+00:00",
+      "entry_time": "2026-08-07 03:45:00+00:00",
+      "entry_price": 1320.0,
+      "exit_time": "2026-08-31 03:45:00+00:00",
+      "exit_price": 1276.577982866483,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 17,
+      "gross_return_pct": -0.03289546752539174,
+      "net_return_pct": -0.03489546752539174,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "RELIANCE",
+      "signal_time": "2026-09-02 03:45:00+00:00",
+      "entry_time": "2026-09-03 03:45:00+00:00",
+      "entry_price": 1313.0999755859375,
+      "exit_time": "2026-09-10 03:45:00+00:00",
+      "exit_price": 1270.2999359826479,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 6,
+      "gross_return_pct": -0.032594654176420344,
+      "net_return_pct": -0.034594654176420346,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "RELIANCE",
+      "signal_time": "2026-11-02 03:45:00+00:00",
+      "entry_time": "2026-11-03 03:45:00+00:00",
+      "entry_price": 1287.9000244140625,
+      "exit_time": "2026-12-02 03:45:00+00:00",
+      "exit_price": 1349.0999755859375,
+      "exit_reason": "TIMEOUT",
+      "holding_bars": 20,
+      "gross_return_pct": 0.047519178516762794,
+      "net_return_pct": 0.04551917851676279,
+      "r_multiple": 1.0710522769682043
+    },
+    {
+      "symbol": "RELIANCE",
+      "signal_time": "2026-12-02 03:45:00+00:00",
+      "entry_time": "2026-12-03 03:45:00+00:00",
+      "entry_price": 1358.0999755859375,
+      "exit_time": "2026-12-10 03:45:00+00:00",
+      "exit_price": 1290.7143007262912,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 6,
+      "gross_return_pct": -0.04961760994846753,
+      "net_return_pct": -0.05161760994846753,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "TCS",
+      "signal_time": "2026-07-23 03:45:00+00:00",
+      "entry_time": "2026-07-24 03:45:00+00:00",
+      "entry_price": 2205.10009765625,
+      "exit_time": "2026-07-30 03:45:00+00:00",
+      "exit_price": 2480.5072780332703,
+      "exit_reason": "TAKE_PROFIT",
+      "holding_bars": 5,
+      "gross_return_pct": 0.12489554586195166,
+      "net_return_pct": 0.12289554586195166,
+      "r_multiple": 3.3999256534695688
+    },
+    {
+      "symbol": "TCS",
+      "signal_time": "2026-08-12 03:45:00+00:00",
+      "entry_time": "2026-08-13 03:45:00+00:00",
+      "entry_price": 2349.699951171875,
+      "exit_time": "2026-09-09 03:45:00+00:00",
+      "exit_price": 2208.5696140144996,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 20,
+      "gross_return_pct": -0.06006313150195577,
+      "net_return_pct": -0.06206313150195577,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "TCS",
+      "signal_time": "2026-10-13 03:45:00+00:00",
+      "entry_time": "2026-10-14 03:45:00+00:00",
+      "entry_price": 2274.0,
+      "exit_time": "2026-10-23 03:45:00+00:00",
+      "exit_price": 2547.0540494699444,
+      "exit_reason": "TAKE_PROFIT",
+      "holding_bars": 7,
+      "gross_return_pct": 0.12007653890498875,
+      "net_return_pct": 0.11807653890498875,
+      "r_multiple": 1.901795842793517
+    },
+    {
+      "symbol": "TCS",
+      "signal_time": "2026-11-04 03:45:00+00:00",
+      "entry_time": "2026-11-05 03:45:00+00:00",
+      "entry_price": 2479.0,
+      "exit_time": "2026-12-04 03:45:00+00:00",
+      "exit_price": 2546.0,
+      "exit_reason": "TIMEOUT",
+      "holding_bars": 20,
+      "gross_return_pct": 0.02702702702702703,
+      "net_return_pct": 0.025027027027027027,
+      "r_multiple": 0.3658092915242296
+    },
+    {
+      "symbol": "TCS",
+      "signal_time": "2026-12-04 03:45:00+00:00",
+      "entry_time": "2026-12-07 03:45:00+00:00",
+      "entry_price": 2563.0,
+      "exit_time": "2026-12-11 03:45:00+00:00",
+      "exit_price": 2646.60009765625,
+      "exit_reason": "TIMEOUT",
+      "holding_bars": 5,
+      "gross_return_pct": 0.03261806385339446,
+      "net_return_pct": 0.03061806385339446,
+      "r_multiple": 0.49544279564843624
+    },
+    {
+      "symbol": "HDFCBANK",
+      "signal_time": "2026-07-14 03:45:00+00:00",
+      "entry_time": "2026-07-15 03:45:00+00:00",
+      "entry_price": 811.0,
+      "exit_time": "2026-07-20 03:45:00+00:00",
+      "exit_price": 777.863544962967,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 4,
+      "gross_return_pct": -0.04085876083481256,
+      "net_return_pct": -0.04285876083481256,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "HDFCBANK",
+      "signal_time": "2026-09-25 03:45:00+00:00",
+      "entry_time": "2026-09-28 03:45:00+00:00",
+      "entry_price": 731.5999755859375,
+      "exit_time": "2026-09-29 03:45:00+00:00",
+      "exit_price": 708.6557595937704,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 2,
+      "gross_return_pct": -0.03136169595111192,
+      "net_return_pct": -0.03336169595111192,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "HDFCBANK",
+      "signal_time": "2026-11-03 03:45:00+00:00",
+      "entry_time": "2026-11-04 03:45:00+00:00",
+      "entry_price": 722.7999877929688,
+      "exit_time": "2026-11-06 03:45:00+00:00",
+      "exit_price": 785.3841421881066,
+      "exit_reason": "TAKE_PROFIT",
+      "holding_bars": 3,
+      "gross_return_pct": 0.08658571589940837,
+      "net_return_pct": 0.08458571589940837,
+      "r_multiple": 2.2973356989897913
+    },
+    {
+      "symbol": "INFY",
+      "signal_time": "2026-08-25 03:45:00+00:00",
+      "entry_time": "2026-08-26 03:45:00+00:00",
+      "entry_price": 1142.0,
+      "exit_time": "2026-09-07 03:45:00+00:00",
+      "exit_price": 1089.9963553364153,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 9,
+      "gross_return_pct": -0.045537342087202046,
+      "net_return_pct": -0.04753734208720205,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "INFY",
+      "signal_time": "2026-10-23 03:45:00+00:00",
+      "entry_time": "2026-10-26 03:45:00+00:00",
+      "entry_price": 1115.0,
+      "exit_time": "2026-11-19 03:45:00+00:00",
+      "exit_price": 1101.1545373448073,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 18,
+      "gross_return_pct": -0.012417455296136954,
+      "net_return_pct": -0.014417455296136954,
+      "r_multiple": -0.3117896871168693
+    },
+    {
+      "symbol": "ICICIBANK",
+      "signal_time": "2026-02-23 03:45:00+00:00",
+      "entry_time": "2026-02-24 03:45:00+00:00",
+      "entry_price": 1400.9000244140625,
+      "exit_time": "2026-03-04 03:45:00+00:00",
+      "exit_price": 1354.8696070800113,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 6,
+      "gross_return_pct": -0.03285774611454075,
+      "net_return_pct": -0.034857746114540754,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "ICICIBANK",
+      "signal_time": "2026-04-24 03:45:00+00:00",
+      "entry_time": "2026-04-27 03:45:00+00:00",
+      "entry_price": 1327.9000244140625,
+      "exit_time": "2026-04-30 03:45:00+00:00",
+      "exit_price": 1262.0048092193117,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 4,
+      "gross_return_pct": -0.04962362676650084,
+      "net_return_pct": -0.05162362676650084,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "ICICIBANK",
+      "signal_time": "2026-06-10 03:45:00+00:00",
+      "entry_time": "2026-06-11 03:45:00+00:00",
+      "entry_price": 1286.5,
+      "exit_time": "2026-06-25 03:45:00+00:00",
+      "exit_price": 1398.4271316118516,
+      "exit_reason": "TAKE_PROFIT",
+      "holding_bars": 11,
+      "gross_return_pct": 0.08700126825639454,
+      "net_return_pct": 0.08500126825639454,
+      "r_multiple": 2.4457733739609617
+    },
+    {
+      "symbol": "ICICIBANK",
+      "signal_time": "2026-07-08 03:45:00+00:00",
+      "entry_time": "2026-07-09 03:45:00+00:00",
+      "entry_price": 1382.9000244140625,
+      "exit_time": "2026-08-05 03:45:00+00:00",
+      "exit_price": 1450.0999755859375,
+      "exit_reason": "TIMEOUT",
+      "holding_bars": 20,
+      "gross_return_pct": 0.04859349915793642,
+      "net_return_pct": 0.04659349915793642,
+      "r_multiple": 1.217695476240527
+    },
+    {
+      "symbol": "ICICIBANK",
+      "signal_time": "2026-08-05 03:45:00+00:00",
+      "entry_time": "2026-08-06 03:45:00+00:00",
+      "entry_price": 1460.0,
+      "exit_time": "2026-08-14 03:45:00+00:00",
+      "exit_price": 1401.485797214304,
+      "exit_reason": "STOP_LOSS",
+      "holding_bars": 7,
+      "gross_return_pct": -0.04007822108609311,
+      "net_return_pct": -0.04207822108609311,
+      "r_multiple": -1.0
+    },
+    {
+      "symbol": "ICICIBANK",
+      "signal_time": "2026-10-15 03:45:00+00:00",
+      "entry_time": "2026-10-16 03:45:00+00:00",
+      "entry_price": 1395.0,
+      "exit_time": "2026-11-05 03:45:00+00:00",
+      "exit_price": 1489.7514262468067,
+      "exit_reason": "TAKE_PROFIT",
+      "holding_bars": 14,
+      "gross_return_pct": 0.06792216935254958,
+      "net_return_pct": 0.06592216935254958,
+      "r_multiple": 1.6987947468980167
+    }
+  ]
+}

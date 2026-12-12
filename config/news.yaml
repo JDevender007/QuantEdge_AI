@@ -1,0 +1,10 @@
+# News ingestion sources (Phase 7). Only freely reachable endpoints are used;
+# terms/redistribution limits are recorded in docs/news_sources.md.
+nse_announcements_url: "https://www.nseindia.com/api/corporate-announcements?index=equities"
+rss_feeds:
+  - name: economic_times_top
+    url: "https://economictimes.indiatimes.com/rssfeedstopstories.cms"
+  - name: moneycontrol_latest
+    url: "https://www.moneycontrol.com/rss/latestnews.xml"
+yahoo_news_query: true
+request_timeout_seconds: 20

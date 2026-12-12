@@ -1,0 +1,12 @@
+# Positional strategy v1. DISABLED by default in risk config (research only
+# until daily data/validation mature). Momentum+trend only: no fundamentals
+# pipeline exists yet, so no quality claims are made.
+enabled: false
+atr_stop_mult: 3.0
+reward_risk: 3.0
+max_holding_bars: 60
+momentum_60_min: 0.05
+atr_pct_max: 0.04
+trailing_start_r: 1.0
+trailing_atr_mult: 3.0
+transaction_cost_per_side_pct: 0.001

@@ -1,0 +1,25 @@
+# Transaction cost assumptions for backtesting (Phase 10).
+# CONFIGURABLE RESEARCH ASSUMPTIONS - not a broker schedule and not statutory
+# rate advice. Verify current NSE/BSE/broker charges before any paper/live use.
+# Modes: delivery (swing/positional) and intraday.
+delivery:
+  brokerage_pct: 0.0005
+  brokerage_cap_inr: 20.0
+  stt_pct_per_side: 0.001      # delivery STT applies buy+sale
+  exchange_txn_pct: 0.0000297
+  sebi_pct: 0.0001
+  stamp_pct_buy_only: 0.00015
+  gst_pct_on_brokerage_and_exchange: 0.18
+intraday:
+  brokerage_pct: 0.0005
+  brokerage_cap_inr: 20.0
+  stt_pct_on_sell_only: 0.00025
+  exchange_txn_pct: 0.0000297
+  sebi_pct: 0.0001
+  stamp_pct_buy_only: 0.00003
+  gst_pct_on_brokerage_and_exchange: 0.18
+slippage:
+  slippage_bps_per_side: 5.0
+  half_spread_bps: 2.0
+liquidity:
+  max_participation_pct_of_bar_volume: 0.05

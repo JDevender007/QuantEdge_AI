@@ -1,0 +1,7 @@
+# Database configuration (Phase 3).
+# Precedence: QUANTEDGE_DATABASE_URL env var > --database-url CLI > this file.
+# sqlite path is resolved relative to the project root. For PostgreSQL:
+#   postgresql+psycopg://quantedge:<password>@127.0.0.1:5432/quantedge
+# See docker-compose.yml (PostgreSQL 17 service) and docs/database.md.
+url: "sqlite:///data/quantedge.db"
+echo: false

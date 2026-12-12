@@ -1,0 +1,32 @@
+# QuantEdge AI conservative initial research risk configuration (Phase 1).
+# These are configurable TESTING limits, not guarantees of safety or profit.
+# Validated at startup by quantedge.core.config; unsafe values are rejected.
+initial_equity_inr: 20000
+currency: INR
+
+risk:
+  risk_per_trade: 0.0025        # 0.25% -> Rs 50 on Rs 20,000
+  max_risk_per_trade: 0.005     # 0.50% -> Rs 100
+  max_daily_loss: 0.01          # 1%   -> Rs 200
+  max_weekly_loss: 0.02         # 2%   -> Rs 400
+  max_drawdown: 0.05            # 5%   -> Rs 1,000 shutdown threshold
+  max_open_positions: 2
+
+trading:
+  leverage_enabled: false
+  derivatives_enabled: false
+  live_trading_enabled: false
+  paper_trading_enabled: true
+  scalping_enabled: false
+
+strategies:
+  intraday_enabled: true
+  swing_enabled: true
+  positional_enabled: false
+  scalping_enabled: false
+
+execution:
+  broker: paper
+  require_risk_approval: true
+  require_valid_market_data: true
+  require_approved_model: true

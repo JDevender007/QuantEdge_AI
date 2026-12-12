@@ -1,0 +1,17 @@
+# Slim runtime for the Docker image (Phase 13): data/paper/backtest/cli.
+# Deep-learning deps (torch/transformers) are excluded from the slim image;
+# build with INSTALL_DL=true for the full image (see Dockerfile).
+pydantic>=2.11,<3
+pydantic-settings>=2.14,<3
+PyYAML>=6.0.3,<7
+pandas>=2.3,<3
+pyarrow>=21,<22
+requests>=2.32,<3
+SQLAlchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+scikit-learn>=1.9,<2
+xgboost>=3.4,<4
+lightgbm>=4.7,<5
+catboost>=1.2,<2
+joblib>=1.4,<2
+hmmlearn>=0.3,<0.4

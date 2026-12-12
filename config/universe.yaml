@@ -1,0 +1,36 @@
+# Controlled initial universe (Phase 2).
+# IMPORTANT point-in-time limitation: membership below is as of `as_of` (the
+# collection date). It must NOT be used to claim these were the constituents
+# in earlier years. Historical membership files are a later-phase task.
+as_of: "2026-12-11"
+symbols:
+  - symbol: "^NSEI"
+    exchange: NSE
+    yahoo_symbol: "^NSEI"
+    instrument_type: benchmark
+    name: NIFTY 50 index
+  - symbol: RELIANCE
+    exchange: NSE
+    yahoo_symbol: RELIANCE.NS
+    instrument_type: equity
+    name: Reliance Industries
+  - symbol: TCS
+    exchange: NSE
+    yahoo_symbol: TCS.NS
+    instrument_type: equity
+    name: Tata Consultancy Services
+  - symbol: HDFCBANK
+    exchange: NSE
+    yahoo_symbol: HDFCBANK.NS
+    instrument_type: equity
+    name: HDFC Bank
+  - symbol: INFY
+    exchange: NSE
+    yahoo_symbol: INFY.NS
+    instrument_type: equity
+    name: Infosys
+  - symbol: ICICIBANK
+    exchange: NSE
+    yahoo_symbol: ICICIBANK.NS
+    instrument_type: equity
+    name: ICICI Bank

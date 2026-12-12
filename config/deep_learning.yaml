@@ -1,0 +1,12 @@
+# Phase 6 deep-learning experiment defaults (pre-registered, not tuned on test).
+seq_len: 20
+hidden_size: 32
+batch_size: 32
+learning_rate: 0.001
+weight_decay: 0.0001
+max_epochs: 40
+early_stopping_patience: 6
+dropout: 0.2
+random_state: 42
+device: auto
+use_amp: true

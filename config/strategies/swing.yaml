@@ -1,0 +1,12 @@
+# Swing strategy v1 (daily rule-based baseline; see docs/strategy_documentation.md)
+enabled: true
+atr_stop_mult: 2.0
+reward_risk: 2.0
+max_holding_bars: 20
+momentum_20_min: 0.02
+rsi_min: 45.0
+rsi_max: 75.0
+atr_pct_max: 0.05
+trailing_start_r: 1.0
+trailing_atr_mult: 2.0
+transaction_cost_per_side_pct: 0.001

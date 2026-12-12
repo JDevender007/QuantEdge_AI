@@ -1,0 +1,60 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local virtual environments (policy: use shared env, but ignore if created)
+.venv/
+venv/
+
+# Data - never commit market datasets or model binaries
+data/raw/*
+data/interim/*
+data/processed/*
+data/features/*
+data/labels/*
+data/external/*
+data/news/*
+data/regimes/*
+reports/paper_trading/*.jsonl
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Experiments / reports with generated artifacts
+experiments/results/*
+reports/**/*.csv
+reports/**/*.parquet
+reports/**/*.html
+reports/**/*.png
+
+# Logs / models
+*.log
+logs/
+models/
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+
+# Local databases
+*.db
+local_pg/
+catboost_info/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

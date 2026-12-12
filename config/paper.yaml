@@ -1,0 +1,6 @@
+# Paper trading configuration (Phase 11). Paper only - no live broker here.
+capital_inr: 100000
+strategy: swing
+mode: delivery
+signal_source: rule
+live_cycles: 2

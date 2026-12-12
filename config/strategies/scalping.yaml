@@ -1,0 +1,4 @@
+# Scalping remains DISABLED until tick/depth data, spread/slippage/queue
+# modelling, latency measurement, and broker execution review exist.
+enabled: false
+reason: "no licensed tick/market-depth data; cannot simulate scalping on candles"

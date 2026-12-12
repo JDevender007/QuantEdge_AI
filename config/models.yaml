@@ -1,0 +1,11 @@
+# Phase 5 model experiment configuration.
+# These are fixed, pre-registered defaults - NOT tuned on validation/test.
+target: direction_5
+symbols: [RELIANCE, TCS, HDFCBANK, INFY, ICICIBANK]
+random_state: 42
+# Cost assumption for the Phase 5 signal simulation only (per side):
+transaction_cost_per_side_pct: 0.001
+# Approval gate (VALIDATION metrics only; test is never used for approval):
+approval_gate:
+  min_profit_factor: 1.2
+  require_beats_majority_balanced_accuracy: true

@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+data/
+models/
+experiments/
+reports/
+backups/
+.env
+catboost_info/
+.pytest_cache/
+.ruff_cache/
+htmlcov/

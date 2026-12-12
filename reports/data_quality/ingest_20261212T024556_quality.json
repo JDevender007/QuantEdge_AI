@@ -1,0 +1,643 @@
+{
+  "run_timestamp": "2026-12-12T02:45:56.723350+00:00",
+  "provider": "yahoo_finance_chart",
+  "summary": {
+    "symbols_ok": 6,
+    "symbols_failed": 0,
+    "rows_raw_total": 7416,
+    "rows_processed_total": 7410
+  },
+  "results": [
+    {
+      "symbol": "^NSEI",
+      "status": "ok",
+      "rows_raw": 1236,
+      "rows_processed": 1235,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\IDX_NSEI_1d_20261212T024552.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\IDX_NSEI_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "^NSEI",
+          "data_frequency": "1d",
+          "total_records": 1236,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 1,
+            "high": 1,
+            "low": 1,
+            "close": 1,
+            "volume": 1,
+            "adj_close": 1
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1236,
+          "rows_after": 1235,
+          "dropped_missing_ohlc": 1,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "^NSEI",
+          "data_frequency": "1d",
+          "total_records": 1235,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 71,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "5y",
+        "ingestion_timestamp": "2026-12-12T02:45:52.898475+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "RELIANCE",
+      "status": "ok",
+      "rows_raw": 1236,
+      "rows_processed": 1235,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\RELIANCE_1d_20261212T024554.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\RELIANCE_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "RELIANCE",
+          "data_frequency": "1d",
+          "total_records": 1236,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 1,
+            "volume": 0,
+            "adj_close": 1
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1236,
+          "rows_after": 1235,
+          "dropped_missing_ohlc": 1,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "RELIANCE",
+          "data_frequency": "1d",
+          "total_records": 1235,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-10 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "5y",
+        "ingestion_timestamp": "2026-12-12T02:45:54.783627+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "TCS",
+      "status": "ok",
+      "rows_raw": 1236,
+      "rows_processed": 1235,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\TCS_1d_20261212T024555.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\TCS_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "TCS",
+          "data_frequency": "1d",
+          "total_records": 1236,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 1,
+            "volume": 0,
+            "adj_close": 1
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1236,
+          "rows_after": 1235,
+          "dropped_missing_ohlc": 1,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "TCS",
+          "data_frequency": "1d",
+          "total_records": 1235,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-10 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "5y",
+        "ingestion_timestamp": "2026-12-12T02:45:55.176211+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "HDFCBANK",
+      "status": "ok",
+      "rows_raw": 1236,
+      "rows_processed": 1235,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\HDFCBANK_1d_20261212T024555.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\HDFCBANK_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "HDFCBANK",
+          "data_frequency": "1d",
+          "total_records": 1236,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 1,
+            "volume": 0,
+            "adj_close": 1
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1236,
+          "rows_after": 1235,
+          "dropped_missing_ohlc": 1,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "HDFCBANK",
+          "data_frequency": "1d",
+          "total_records": 1235,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-10 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "5y",
+        "ingestion_timestamp": "2026-12-12T02:45:55.575974+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "INFY",
+      "status": "ok",
+      "rows_raw": 1236,
+      "rows_processed": 1235,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\INFY_1d_20261212T024555.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\INFY_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "INFY",
+          "data_frequency": "1d",
+          "total_records": 1236,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 1,
+            "volume": 0,
+            "adj_close": 1
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1236,
+          "rows_after": 1235,
+          "dropped_missing_ohlc": 1,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "INFY",
+          "data_frequency": "1d",
+          "total_records": 1235,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-10 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "5y",
+        "ingestion_timestamp": "2026-12-12T02:45:55.938844+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ICICIBANK",
+      "status": "ok",
+      "rows_raw": 1236,
+      "rows_processed": 1235,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ICICIBANK_1d_20261212T024556.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ICICIBANK_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ICICIBANK",
+          "data_frequency": "1d",
+          "total_records": 1236,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 1,
+            "volume": 0,
+            "adj_close": 1
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-11 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1236,
+          "rows_after": 1235,
+          "dropped_missing_ohlc": 1,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ICICIBANK",
+          "data_frequency": "1d",
+          "total_records": 1235,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 70,
+          "missing_session_dates_sample": [
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15",
+            "2022-05-03",
+            "2022-08-09",
+            "2022-08-15",
+            "2022-08-31",
+            "2022-10-05"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-12-13 03:45:00+00:00",
+          "last_timestamp": "2026-12-10 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "5y",
+        "ingestion_timestamp": "2026-12-12T02:45:56.347274+00:00"
+      },
+      "error": null
+    }
+  ]
+}

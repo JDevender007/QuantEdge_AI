@@ -1,0 +1,43 @@
+{
+  "strategy_id": "swing",
+  "signal_source": "rule",
+  "mode": "delivery",
+  "capital_inr": 100000.0,
+  "equity_inr": 100000.0,
+  "cash_inr": 100000.0,
+  "total_return_pct": 0.0,
+  "closed_trades": 0,
+  "realized_pnl_inr": 0.0,
+  "open_positions": [],
+  "orders_by_status": {
+    "PENDING": 1
+  },
+  "risk_rejection_reasons": {},
+  "duplicate_orders_prevented": 0,
+  "by_date": {},
+  "eod_equity": {
+    "2026-12-11": 100000.0
+  },
+  "incidents": [],
+  "health": {
+    "broker_connected": true,
+    "kill_switch": {
+      "active": false,
+      "reason": null,
+      "triggered_at": null
+    },
+    "data_feed_ok": true,
+    "data_feed_error": null,
+    "open_positions": 0,
+    "pending_orders": 1,
+    "equity_inr": 100000.0,
+    "cash_inr": 100000.0
+  },
+  "reconciliation": {
+    "status": "ok",
+    "mismatches": [],
+    "ledger_issues": [],
+    "expected_positions": {},
+    "actual_positions": {}
+  }
+}

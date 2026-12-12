@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantedge-ai"
+version = "0.1.0"
+description = "QuantEdge AI - research-driven algorithmic trading platform for Indian equity markets (NSE/BSE). Research and paper trading only in Phase 1; live trading disabled."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "QuantEdge AI contributors" }]
+dependencies = [
+    "pydantic>=2.11,<3",
+    "pydantic-settings>=2.14,<3",
+    "PyYAML>=6.0.3,<7",
+    # Phase 2 (data collection). Installed into the shared user environment.
+    "pandas>=2.3,<3",
+    "pyarrow>=21,<22",
+    "requests>=2.32,<3",
+    # Phase 3 (database: PostgreSQL target, SQLite local default).
+    "SQLAlchemy>=2.0,<3",
+    "psycopg[binary]>=3.2,<4",
+    # Phase 5 (baseline/ML models).
+    "scikit-learn>=1.9,<2",
+    "xgboost>=3.4,<4",
+    "lightgbm>=4.7,<5",
+    "catboost>=1.2,<2",
+    "joblib>=1.4,<2",
+    # Phase 6 deep learning (CUDA wheel via PyTorch index; see docs/deep_learning.md).
+    "torch>=2.11,<3",
+    # Phase 7 (FinBERT sentiment + HMM regimes).
+    "transformers>=4.57,<5",
+    "hmmlearn>=0.3,<0.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.1",
+    "pytest-cov>=6",
+    "ruff>=0.17",
+]
+
+[project.scripts]
+quantedge = "quantedge.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
