@@ -176,6 +176,12 @@ built from 42 quarterly Wikipedia revision snapshots (93 intervals,
 member-on-date rows, backtester gates signals by membership.
 Positional PF 1.75 → 0.69 under PIT (survivorship artifact removed).
 
+Improvement cycle 3 (fundamentals): Screener quarterly/annual results
+with a conservative +60d announcement lag (`fundamentals/` package),
+11 PIT fundamental features merged into ML/deep panels, positional
+quality filter. Validation log-loss improves slightly; no tradable
+edge (docs/fundamentals.md).
+
 Improvement cycle 2 (10y / NIFTY-50 / VIX v2 / walk-forward)
 
 Data expanded to 10y × 51 instruments (current NIFTY-50 constituents;

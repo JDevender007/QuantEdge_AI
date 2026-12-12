@@ -31,6 +31,20 @@ class PositionalStrategy(BaseStrategy):
         close = df["close"].astype(float)
         df["momentum_60"] = close / close.shift(60) - 1.0
         df["ema_100"] = close.ewm(span=100, adjust=False, min_periods=100).mean()
+        # Preserve point-in-time fundamental columns if the caller merged them in.
+        fund_cols = [c for c in self.__class__.__dict__.get("_fund_cols", [])]
+        if not fund_cols:
+            from quantedge.fundamentals.features import FUNDAMENTAL_FEATURE_COLUMNS
+
+            fund_cols = [c for c in FUNDAMENTAL_FEATURE_COLUMNS if c in bars.columns]
+        if fund_cols:
+            df = df.merge(
+                bars.sort_values("timestamp", kind="stable")[
+                    ["timestamp"] + fund_cols
+                ].drop_duplicates(subset="timestamp"),
+                on="timestamp",
+                how="left",
+            )
         if self._benchmark is not None and not self._benchmark.empty:
             bench = self._benchmark.sort_values("timestamp").drop_duplicates("timestamp")
             bench_close = (
@@ -68,6 +82,14 @@ class PositionalStrategy(BaseStrategy):
                 reasons.append("relative_strength_60_nonpositive")
             if not float(row["atr_pct_14"]) < atr_pct_max:
                 reasons.append("atr_pct_too_high")
+            # Fundamental quality filter (only when PIT fund columns are present):
+            # avoid buying into loss-making / collapsing quarters.
+            net_margin_q = row.get("fund_net_margin_q")
+            if net_margin_q is not None and not pd.isna(net_margin_q) and float(net_margin_q) <= 0:
+                reasons.append("fund_net_margin_nonpositive")
+            sales_g_q = row.get("fund_sales_growth_yoy_q")
+            if sales_g_q is not None and not pd.isna(sales_g_q) and float(sales_g_q) < -0.20:
+                reasons.append("fund_sales_collapse")
             if reasons:
                 rejected.append(
                     RejectedSignal(

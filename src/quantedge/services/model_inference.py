@@ -69,6 +69,9 @@ class EnsembleSignalProvider:
         from quantedge.features.feature_pipeline import FEATURE_REGISTRY
 
         self.feature_columns = [s.name for s in FEATURE_REGISTRY if s.name in panel.columns]
+        from quantedge.fundamentals.features import FUNDAMENTAL_FEATURE_COLUMNS
+
+        self.feature_columns += [c for c in FUNDAMENTAL_FEATURE_COLUMNS if c in panel.columns]
         self.scaler_stats = _fit_scaler(panel, self.feature_columns)
 
         self.ml_models: dict[str, object] = {}
@@ -104,11 +107,32 @@ class EnsembleSignalProvider:
         """Feature frame WITH benchmark market features (matching training)."""
         from quantedge.features.feature_pipeline import build_features
 
-        return build_features(bars, benchmark=self._benchmark, frequency="1d", vix=self._vix)
+        built = build_features(bars, benchmark=self._benchmark, frequency="1d", vix=self._vix)
+        # Merge PIT fundamental features when available for this symbol.
+        sym = str(bars["symbol"].iloc[0]) if "symbol" in bars.columns and len(bars) else None
+        if sym:
+            fund_path = (
+                self.project_root
+                / "data"
+                / "features"
+                / f"{sym.replace('^', 'IDX_')}_1d_fundamentals_v1.parquet"
+            )
+            if fund_path.is_file():
+                fund = pd.read_parquet(fund_path, engine="pyarrow")
+                fund_cols = [c for c in fund.columns if c.startswith("fund_")]
+                built = built.merge(
+                    fund[["timestamp"] + fund_cols],
+                    on="timestamp",
+                    how="left",
+                    validate="one_to_one",
+                )
+        return built
 
     def _probabilities_for_row(self, symbol: str, row: pd.Series) -> np.ndarray | None:
         probs: dict[str, np.ndarray] = {}
-        x_frame = pd.DataFrame([row[self.feature_columns].to_dict()])
+        # reindex: missing columns (e.g. fundamentals not merged) become NaN
+        # and are handled by the pipelines' train-fitted imputers.
+        x_frame = pd.DataFrame([row.reindex(self.feature_columns).to_dict()])
         for name, model in self.ml_models.items():
             proba = model.predict_proba(x_frame)
             probs[name] = _align_proba(np.asarray(proba), model_classes(model))[0]
@@ -138,7 +162,7 @@ class EnsembleSignalProvider:
         row = features.iloc[bar_index]
         symbol = str(row["symbol"])
         window = self._history.setdefault(symbol, deque(maxlen=self.seq_len))
-        window.append(row[self.feature_columns].to_numpy(dtype=float))
+        window.append(row.reindex(self.feature_columns).to_numpy(dtype=float))
         if pd.isna(row.get("atr_14")) or pd.isna(row.get("close")):
             return []
         proba = self._probabilities_for_row(symbol, row)

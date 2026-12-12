@@ -1,7 +1,7 @@
 # Model Card — logistic_regression (direction_5)
 
-- **Stage:** paper_approved (gate reasons: [])
-- **Artifact:** `D:\Projects\QuantEdge-AI\models\logistic_regression_direction_5_20261212T151111.joblib` sha256 `362a4d33b711f051…`
+- **Stage:** experimental (gate reasons: ['validation profit factor 0.9323656347221917 does not exceed 1.2', 'validation cost-aware net return is not positive'])
+- **Artifact:** `D:\Projects\QuantEdge-AI\models\logistic_regression_direction_5_20261212T163241.joblib` sha256 `58894a0c3c7b2d80…`
 - **Train/val/test rows:** 67543/22666/23489 (chronological per symbol, purged+embargoed)
 - **Symbols:** ADANIENT, ADANIPORTS, APOLLOHOSP, ASIANPAINT, AXISBANK, BAJAJ-AUTO, BAJAJFINSV, BAJFINANCE, BEL, BHARTIARTL, BSE, CIPLA, COALINDIA, DRREDDY, EICHERMOT, ETERNAL, GRASIM, HCLTECH, HDFCBANK, HDFCLIFE, HINDALCO, HINDUNILVR, ICICIBANK, INDIGO, INFY, ITC, JIOFIN, JSWSTEEL, KOTAKBANK, LT, M&M, MARUTI, MAXHEALTH, NESTLEIND, NTPC, ONGC, POWERGRID, RELIANCE, SBILIFE, SBIN, SHRIRAMFIN, SUNPHARMA, TATACONSUM, TATASTEEL, TCS, TECHM, TITAN, TMPV, TRENT, ULTRACEMCO
 - **Feature version:** v1 | **Labels:** v1
@@ -10,9 +10,9 @@
 
 | Split | Accuracy | Balanced acc | Macro F1 | Log loss | Sim net return | Sim profit factor |
 |---|---|---|---|---|---|---|
-| train | 0.3832 | 0.3885 | 0.3526 | 1.0887 | 0.2181 | 1.0782693344452916 |
-| val | 0.3610 | 0.3667 | 0.3184 | 1.0977 | 0.3368 | 1.2235055319159835 |
-| test | 0.3801 | 0.3660 | 0.3289 | 1.0859 | -0.0458 | 0.9424549645498134 |
+| train | 0.3841 | 0.3896 | 0.3535 | 1.0882 | 1.1115 | 1.281181668606843 |
+| val | 0.3716 | 0.3626 | 0.3240 | 1.0921 | -0.1044 | 0.9323656347221917 |
+| test | 0.4000 | 0.3585 | 0.3346 | 1.1047 | 0.0283 | 1.0457819773331514 |
 
 ## Limitations
 

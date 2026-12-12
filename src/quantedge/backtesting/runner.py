@@ -139,6 +139,15 @@ def run_event_backtest(
         if not path.is_file():
             continue
         bars = pd.read_parquet(path, engine="pyarrow")
+        # Merge PIT fundamental features when available (positional filter etc.)
+        fund_path = (
+            Path(data_dir)
+            / "features"
+            / f"{symbol.replace('^', 'IDX_')}_{freq}_fundamentals_v1.parquet"
+        )
+        if fund_path.is_file():
+            fund = pd.read_parquet(fund_path, engine="pyarrow")
+            bars = bars.merge(fund, on=["timestamp", "symbol"], how="left")
         features = strategy.generate_features(bars)
         signals, _rej = strategy.generate_signal(features)
         if pit_index:

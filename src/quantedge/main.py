@@ -449,8 +449,19 @@ def _cmd_models_compare(args) -> int:
     if not candidates:
         print("MODEL ERROR: no experiment results under experiments/results/", file=sys.stderr)
         return 2
-    latest = candidates[-1]
-    payload = json.loads(latest.read_text(encoding="utf-8"))
+    latest = None
+    payload = None
+    for cand in reversed(candidates):
+        try:
+            loaded = json.loads(cand.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if any(r.get("model") == "majority" for r in loaded.get("results", [])):
+            latest, payload = cand, loaded
+            break
+    if latest is None or payload is None:
+        print("MODEL ERROR: no Phase 5 style experiment results found", file=sys.stderr)
+        return 2
     rows = []
     for r in payload["results"]:
         rows.append(
@@ -1129,6 +1140,58 @@ def _cmd_models_walkforward(args) -> int:
     return 0
 
 
+def _cmd_fundamentals_fetch(args) -> int:
+    setup_logging("INFO")
+    root = _project_root()
+    config_dir = _resolve_config_dir(args)
+    data_dir = args.data_dir or (root / "data")
+    try:
+        from quantedge.data.universe_history import load_membership_index
+        from quantedge.fundamentals.pipeline import fetch_fundamentals
+
+        pit_path = config_dir / "universe_history.csv"
+        if pit_path.is_file():
+            symbols = sorted(load_membership_index(pit_path).keys())
+        else:
+            from quantedge.models.config import load_models_config
+
+            symbols = load_models_config(config_dir).symbols
+        if args.symbols:
+            symbols = [s.strip() for s in args.symbols.split(",") if s.strip()]
+        report = fetch_fundamentals(symbols, data_dir, delay_seconds=args.delay)
+    except Exception as exc:
+        print(f"FUNDAMENTALS ERROR: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, indent=2, default=str))
+    return 0
+
+
+def _cmd_fundamentals_build(args) -> int:
+    setup_logging("INFO")
+    root = _project_root()
+    config_dir = _resolve_config_dir(args)
+    data_dir = args.data_dir or (root / "data")
+    try:
+        from quantedge.data.universe_history import load_membership_index
+        from quantedge.fundamentals.pipeline import build_fundamental_feature_files
+
+        pit_path = config_dir / "universe_history.csv"
+        if pit_path.is_file():
+            symbols = sorted(load_membership_index(pit_path).keys())
+        else:
+            from quantedge.models.config import load_models_config
+
+            symbols = load_models_config(config_dir).symbols
+        if args.symbols:
+            symbols = [s.strip() for s in args.symbols.split(",") if s.strip()]
+        results = build_fundamental_feature_files(data_dir, symbols, frequency=args.frequency)
+    except Exception as exc:
+        print(f"FUNDAMENTALS ERROR: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps({"results": results}, indent=2, default=str))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="quantedge", description="QuantEdge AI (Phase 1 foundation)"
@@ -1275,6 +1338,19 @@ def build_parser() -> argparse.ArgumentParser:
     risk_sub = risk_parser.add_subparsers(dest="risk_command", required=True)
     risk_sub.add_parser("test", help="exercise risk gates on synthetic contexts")
 
+    fund_parser = sub.add_parser("fundamentals", help="point-in-time fundamentals (cycle 3)")
+    fund_sub = fund_parser.add_subparsers(dest="fundamentals_command", required=True)
+    ff = fund_sub.add_parser(
+        "fetch", help="fetch Screener quarterly/annual results for membership symbols"
+    )
+    ff.add_argument("--symbols", default=None)
+    ff.add_argument("--delay", type=float, default=0.4)
+    ff.add_argument("--data-dir", type=Path, default=None)
+    fb2 = fund_sub.add_parser("build-features", help="build PIT fundamental feature files")
+    fb2.add_argument("--symbols", default=None)
+    fb2.add_argument("--frequency", default="1d")
+    fb2.add_argument("--data-dir", type=Path, default=None)
+
     mon_parser = sub.add_parser("monitoring", help="system monitoring (Phase 13)")
     mon_sub = mon_parser.add_subparsers(dest="monitoring_command", required=True)
     mh = mon_sub.add_parser("health", help="run health checks (config/db/data/disk)")
@@ -1418,6 +1494,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "risk":
         if args.risk_command == "test":
             return _cmd_risk_test(args)
+        parser.print_help(sys.stderr)
+        return 2
+
+    if args.command == "fundamentals":
+        if args.fundamentals_command == "fetch":
+            return _cmd_fundamentals_fetch(args)
+        if args.fundamentals_command == "build-features":
+            return _cmd_fundamentals_build(args)
         parser.print_help(sys.stderr)
         return 2
 

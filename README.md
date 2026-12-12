@@ -4,14 +4,13 @@ Research-driven algorithmic trading research platform for Indian equity
 markets (NSE / BSE), base currency INR. Initial research capital ₹20,000
 (max ₹25,000 in Phase 1 config validation).
 
-> **Status: Phases 1–13 + improvement cycles 1–2 + point-in-time universe (157 tests pass).**
+> **Status: Phases 1–13 + improvement cycles 1–3 complete (160 tests pass).**
 > Full stack: data (10y, NIFTY-50) → features v2 (+VIX) → labels → ML/deep/
 > ensemble/walk-forward → strategies → risk engine → event backtester →
 > paper broker/service → Kite adapter (non-live) → Docker deployment.
-> **Still no validated edge** — PIT reruns confirm it (positional PF 1.75→0.69
-> once survivorship bias is removed; docs/improvement_cycle_2.md addendum).
-> Open by design: scalping tick data, live compliance items, 8–12wk paper
-> clock, point-in-time fundamentals.
+> **Still no validated edge** — PIT + fundamentals reruns confirm it
+> (docs/fundamentals.md). Open by design: scalping tick data, live
+> compliance items, 8–12wk paper clock.
 > **Cannot place real orders.**
 
 ## Design principles (non-negotiable)
@@ -246,21 +245,22 @@ src/quantedge/ __init__.py, __main__.py, main.py
                backtesting/{cost_model,slippage_model,execution_simulator,portfolio_simulator,engine,reports,walk_forward,vectorbt_adapter,runner}.py
                execution/{base_broker,paper_broker,order_manager,reconciliation,broker_factory}.py
                services/{paper_trading_service,model_inference}.py
+               fundamentals/{screener,features,pipeline}.py
 config/        news.yaml, regimes.yaml, costs.yaml, paper.yaml, strategies/{swing,intraday,positional,scalping}.yaml
 scripts/       check_environment.py, download_data.py, validate_data.py
                sync_database.py, build_features.py, generate_labels.py
                train_models.py, evaluate_models.py, train_deep_models.py
                collect_news.py, evaluate_regimes.py, train_ensemble.py, backtest_strategies.py
-               run_backtest.py, test_risk.py, run_paper_trading.py, run_walkforward.py, build_universe_history.py
+               run_backtest.py, test_risk.py, run_paper_trading.py, run_walkforward.py, build_universe_history.py, fetch_fundamentals.py
 tests/unit/    test_config.py, test_exceptions_and_logging.py, test_main_and_hardware.py
                test_data_providers.py, test_data_validation_pipeline.py
                test_db.py, test_features.py, test_labels.py, test_label_splits.py, test_models.py, test_deep_learning.py
                test_news.py, test_regimes.py, test_ensemble.py, test_strategies.py
-               test_risk_and_costs.py, test_backtest_engine.py, test_paper_broker.py, test_paper_service.py, test_walkforward.py, test_universe_history.py
+               test_risk_and_costs.py, test_backtest_engine.py, test_paper_broker.py, test_paper_service.py, test_walkforward.py, test_universe_history.py, test_fundamentals.py
 tests/stress/  test_stress.py
 tests/leakage/ test_feature_no_lookahead.py, test_label_no_lookahead.py
 tests/integration/ test_postgres_smoke.py          # gated by QUANTEDGE_TEST_PG_URL
-docs/          architecture.md, data_sources.md, data_dictionary.md, database.md, label_generation.md, model_documentation.md, deep_learning.md, news_and_regimes.md, strategy_documentation.md, backtesting_methodology.md, risk_policy.md, paper_trading.md
+docs/          architecture.md, data_sources.md, data_dictionary.md, database.md, label_generation.md, model_documentation.md, deep_learning.md, news_and_regimes.md, strategy_documentation.md, backtesting_methodology.md, risk_policy.md, paper_trading.md, fundamentals.md, improvement_cycle_2.md, final_acceptance.md
 docker-compose.yml  (PostgreSQL 17 service)
 data/          raw/, processed/bars/, features/, labels/, news/, regimes/ (git-ignored), quantedge.db (git-ignored)
 models/        <model>_direction_5_<run>.joblib artifacts (git-ignored)
@@ -287,8 +287,10 @@ reports/       data_quality/, model_evaluation/, strategies/<id>_backtest_<run>.
 
 ## Next phase
 
-All 13 phases + improvement cycles 1–2 + point-in-time universe are
-implemented — see docs/final_acceptance.md + docs/improvement_cycle_2.md.
-Next levers, in order: point-in-time fundamentals, Optuna restricted to
-train/validation, and starting the 8–12 week paper clock — each must
-beat current baselines on untouched test data before any approval claim.
+All 13 phases + improvement cycles 1–2 + point-in-time universe +
+fundamentals are implemented — see docs/final_acceptance.md,
+docs/improvement_cycle_2.md and docs/fundamentals.md.
+Next levers, in order: start the 8–12 week paper clock (deployment
+scheduler), Optuna restricted to train/validation, and longer/deeper
+fundamental history — each must beat current baselines on untouched
+test data before any approval claim.

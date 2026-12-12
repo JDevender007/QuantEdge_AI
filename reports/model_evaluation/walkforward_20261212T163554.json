@@ -1,0 +1,258 @@
+{
+  "chosen_hyperparams": {
+    "logistic_regression": {
+      "params": {
+        "C": 0.01
+      },
+      "inner_val_log_loss": 1.078157908226308,
+      "inner_train_rows": 67345,
+      "inner_val_rows": 14112
+    },
+    "lightgbm": {
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 31
+      },
+      "inner_val_log_loss": 0.8445273551760906,
+      "inner_train_rows": 67345,
+      "inner_val_rows": 14112
+    }
+  },
+  "status": "ok",
+  "target": "direction_5",
+  "n_folds": 4,
+  "results": {
+    "logistic_regression": {
+      "params": {
+        "C": 0.01
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "start": "2022-12-16 03:45:00+00:00",
+          "end": "2023-12-13 03:45:00+00:00",
+          "n_train": 67345,
+          "n_test": 11712,
+          "balanced_accuracy": 0.36924653611357994,
+          "macro_f1": 0.32068095513683675,
+          "sim_net_return_pct": -0.0774193704281213,
+          "sim_profit_factor": 0.7780424688280565,
+          "benchmark_total_return_pct": 0.1866390270704752
+        },
+        {
+          "fold": 1,
+          "start": "2023-12-13 03:45:00+00:00",
+          "end": "2024-12-12 03:45:00+00:00",
+          "n_train": 79153,
+          "n_test": 11810,
+          "balanced_accuracy": 0.3721349150367131,
+          "macro_f1": 0.3163809589428626,
+          "sim_net_return_pct": -0.12657609100954026,
+          "sim_profit_factor": 0.7078523163584178,
+          "benchmark_total_return_pct": 0.14493902127664549
+        },
+        {
+          "fold": 2,
+          "start": "2024-12-12 03:45:00+00:00",
+          "end": "2025-12-08 03:45:00+00:00",
+          "n_train": 90941,
+          "n_test": 11945,
+          "balanced_accuracy": 0.3684248336038958,
+          "macro_f1": 0.34189212836651944,
+          "sim_net_return_pct": -0.1485006215745519,
+          "sim_profit_factor": 0.6104601465405235,
+          "benchmark_total_return_pct": 0.04715125879153237
+        },
+        {
+          "fold": 3,
+          "start": "2025-12-08 03:45:00+00:00",
+          "end": "2026-12-05 03:45:00+00:00",
+          "n_train": 102837,
+          "n_test": 12234,
+          "balanced_accuracy": 0.36815466619771403,
+          "macro_f1": 0.33337902032848826,
+          "sim_net_return_pct": 0.04465650829299306,
+          "sim_profit_factor": 1.1570180682684255,
+          "benchmark_total_return_pct": -0.005815939877128029
+        }
+      ],
+      "pooled_oof": {
+        "classification": {
+          "accuracy": 0.3638288505482065,
+          "balanced_accuracy": 0.3667437578594755,
+          "macro_f1": 0.32922724890133453,
+          "weighted_f1": 0.37476590288645095,
+          "confusion_matrix": [
+            [
+              9689,
+              5447,
+              5164
+            ],
+            [
+              2008,
+              1720,
+              1048
+            ],
+            [
+              10630,
+              6049,
+              5946
+            ]
+          ],
+          "n": 47701,
+          "per_class": {
+            "-1": {
+              "precision": 0.4339588838625879,
+              "recall": 0.4772906403940887,
+              "f1": 0.4545945058296385,
+              "support": 20300
+            },
+            "0": {
+              "precision": 0.1301452784503632,
+              "recall": 0.3601340033500838,
+              "f1": 0.19119608714984437,
+              "support": 4776
+            },
+            "1": {
+              "precision": 0.4890607007731535,
+              "recall": 0.2628066298342541,
+              "f1": 0.3418911537245206,
+              "support": 22625
+            }
+          },
+          "log_loss": 1.0933765313538406
+        },
+        "simulation": {
+          "days": 979,
+          "total_net_return_pct": -0.2828516958734161,
+          "total_gross_return_pct": 0.004369128470279593,
+          "benchmark_total_return_pct": 0.41441612734328603,
+          "total_cost_pct": 0.3367002210884354,
+          "profit_factor_daily": 0.7842744519629559,
+          "win_rate_active_days": 0.46884576098059244,
+          "max_drawdown_pct": -0.35581395675641936,
+          "position_changes": 10954,
+          "cost_per_side_pct": 0.001
+        },
+        "n": 47701
+      }
+    },
+    "lightgbm": {
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 31
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "start": "2022-12-16 03:45:00+00:00",
+          "end": "2023-12-13 03:45:00+00:00",
+          "n_train": 67345,
+          "n_test": 11712,
+          "balanced_accuracy": 0.3615805017809815,
+          "macro_f1": 0.3601945153391466,
+          "sim_net_return_pct": -0.05078805852900947,
+          "sim_profit_factor": 0.8829106147220167,
+          "benchmark_total_return_pct": 0.1866390270704752
+        },
+        {
+          "fold": 1,
+          "start": "2023-12-13 03:45:00+00:00",
+          "end": "2024-12-12 03:45:00+00:00",
+          "n_train": 79153,
+          "n_test": 11810,
+          "balanced_accuracy": 0.3609654416269545,
+          "macro_f1": 0.3340281506848519,
+          "sim_net_return_pct": -0.10468544914130462,
+          "sim_profit_factor": 0.7770780538597651,
+          "benchmark_total_return_pct": 0.14493902127664549
+        },
+        {
+          "fold": 2,
+          "start": "2024-12-12 03:45:00+00:00",
+          "end": "2025-12-08 03:45:00+00:00",
+          "n_train": 90941,
+          "n_test": 11945,
+          "balanced_accuracy": 0.3672621702815307,
+          "macro_f1": 0.36374667638973585,
+          "sim_net_return_pct": -0.06331270398018685,
+          "sim_profit_factor": 0.8592661507763883,
+          "benchmark_total_return_pct": 0.04715125879153237
+        },
+        {
+          "fold": 3,
+          "start": "2025-12-08 03:45:00+00:00",
+          "end": "2026-12-05 03:45:00+00:00",
+          "n_train": 102837,
+          "n_test": 12234,
+          "balanced_accuracy": 0.3555661947844988,
+          "macro_f1": 0.34719343217559356,
+          "sim_net_return_pct": -0.10977714114679271,
+          "sim_profit_factor": 0.8076865626239098,
+          "benchmark_total_return_pct": -0.005815939877128029
+        }
+      ],
+      "pooled_oof": {
+        "classification": {
+          "accuracy": 0.41791576696505317,
+          "balanced_accuracy": 0.3615904984951915,
+          "macro_f1": 0.35625719742497464,
+          "weighted_f1": 0.4256641832229728,
+          "confusion_matrix": [
+            [
+              9234,
+              3024,
+              8042
+            ],
+            [
+              1998,
+              950,
+              1828
+            ],
+            [
+              9657,
+              3217,
+              9751
+            ]
+          ],
+          "n": 47701,
+          "per_class": {
+            "-1": {
+              "precision": 0.44205084015510554,
+              "recall": 0.4548768472906404,
+              "f1": 0.4483721381922358,
+              "support": 20300
+            },
+            "0": {
+              "precision": 0.13210958142122098,
+              "recall": 0.19891122278056952,
+              "f1": 0.15876995069775215,
+              "support": 4776
+            },
+            "1": {
+              "precision": 0.49696753478415984,
+              "recall": 0.43098342541436463,
+              "f1": 0.46162950338493586,
+              "support": 22625
+            }
+          },
+          "log_loss": 1.0655822535556605
+        },
+        "simulation": {
+          "days": 979,
+          "total_net_return_pct": -0.29071526372730183,
+          "total_gross_return_pct": 0.22240984526831675,
+          "benchmark_total_return_pct": 0.41441612734328603,
+          "total_cost_pct": 0.5441945068027211,
+          "profit_factor_daily": 0.8289176029025996,
+          "win_rate_active_days": 0.4463738508682329,
+          "max_drawdown_pct": -0.33823302163016533,
+          "position_changes": 16624,
+          "cost_per_side_pct": 0.001
+        },
+        "n": 47701
+      }
+    }
+  },
+  "protocol": "global calendar folds, 35d purge buffer, inner-split hyperparams"
+}
