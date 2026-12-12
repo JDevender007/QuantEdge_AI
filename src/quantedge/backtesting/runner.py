@@ -31,6 +31,16 @@ from quantedge.strategies.runner import _instantiate
 log = get_logger(__name__)
 
 
+def filter_signals_point_in_time(signals, symbol: str, pit_index: dict) -> tuple[list, int]:
+    """Keep only signals dated while `symbol` was an index member.
+
+    Returns (kept_signals, dropped_count)."""
+    from quantedge.data.universe_history import is_member
+
+    kept = [s for s in signals if is_member(pit_index, symbol, pd.Timestamp(s.timestamp).date())]
+    return kept, int(len(signals) - len(kept))
+
+
 def _benchmark_curve(data_dir: Path, initial_equity: float) -> pd.DataFrame | None:
     path = Path(data_dir) / "processed" / "bars" / "IDX_NSEI_1d.parquet"
     if not path.is_file():
@@ -116,7 +126,7 @@ def run_event_backtest(
     pit_index = None
     pit_path = Path(config_dir) / "universe_history.csv"
     if pit_path.is_file():
-        from quantedge.data.universe_history import is_member, load_membership_index
+        from quantedge.data.universe_history import load_membership_index
 
         pit_index = load_membership_index(pit_path)
     pit_filtered_counts: dict[str, int] = {}
@@ -132,11 +142,8 @@ def run_event_backtest(
         features = strategy.generate_features(bars)
         signals, _rej = strategy.generate_signal(features)
         if pit_index:
-            kept = [
-                s for s in signals if is_member(pit_index, symbol, pd.Timestamp(s.timestamp).date())
-            ]
-            pit_filtered_counts[symbol] = int(len(signals) - len(kept))
-            signals = kept
+            signals, dropped = filter_signals_point_in_time(signals, symbol, pit_index)
+            pit_filtered_counts[symbol] = int(dropped)
         features_by_symbol[symbol] = features
         signals_by_symbol[symbol] = signals
 

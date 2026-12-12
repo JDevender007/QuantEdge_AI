@@ -130,6 +130,34 @@ def test_engine_partial_fill_liquidity():
     assert order["fills"][0]["quantity"] == 5
 
 
+def test_pit_signal_gating():
+    from datetime import date
+
+    from quantedge.backtesting.runner import filter_signals_point_in_time
+
+    index = {"TEST": [(date(2026, 1, 5), date(2026, 1, 8))]}
+    sigs = [
+        _sig(bar_index=0),
+        Signal(
+            strategy_id="swing",
+            symbol="TEST",
+            timestamp=TS0 + timedelta(days=10),
+            direction=1,
+            entry_ref=100.0,
+            stop_ref=96.0,
+            target_ref=108.0,
+            expected_holding_bars=10,
+            estimated_risk_pct=0.04,
+            expected_return_pct=0.08,
+            confidence=0.7,
+            bar_index=10,
+        ),
+    ]
+    kept, dropped = filter_signals_point_in_time(sigs, "TEST", index)
+    assert len(kept) == 1 and dropped == 1
+    assert kept[0].bar_index == 0
+
+
 def test_metrics_on_simple_curve():
     eq = pd.DataFrame(
         {

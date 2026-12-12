@@ -4,13 +4,14 @@ Research-driven algorithmic trading research platform for Indian equity
 markets (NSE / BSE), base currency INR. Initial research capital ₹20,000
 (max ₹25,000 in Phase 1 config validation).
 
-> **Status: Phases 1–13 + improvement cycles 1–2 complete (152 tests pass).**
+> **Status: Phases 1–13 + improvement cycles 1–2 + point-in-time universe (157 tests pass).**
 > Full stack: data (10y, NIFTY-50) → features v2 (+VIX) → labels → ML/deep/
 > ensemble/walk-forward → strategies → risk engine → event backtester →
 > paper broker/service → Kite adapter (non-live) → Docker deployment.
-> **Still no validated edge** — 10y/50-stock reruns confirm it at scale
-> (docs/improvement_cycle_2.md). Open by design: scalping tick data, live
-> compliance items, 8–12wk paper clock, point-in-time universe/fundamentals.
+> **Still no validated edge** — PIT reruns confirm it (positional PF 1.75→0.69
+> once survivorship bias is removed; docs/improvement_cycle_2.md addendum).
+> Open by design: scalping tick data, live compliance items, 8–12wk paper
+> clock, point-in-time fundamentals.
 > **Cannot place real orders.**
 
 ## Design principles (non-negotiable)
@@ -229,7 +230,7 @@ scripts/{backup_database,restore_database,health_check}.py
 config/        app.yaml, risk.yaml, data_sources.yaml, universe.yaml, database.yaml
 src/quantedge/ __init__.py, __main__.py, main.py
                core/{config,constants,exceptions,logging,hardware}.py
-               data/{schemas,universe,trading_calendar,validators,cleaning,storage,pipeline}.py
+               data/{schemas,universe,universe_history,trading_calendar,validators,cleaning,storage,pipeline}.py
                data/providers/{base,yahoo,csv_provider}.py
                db/{models,session,repository}.py
                features/{price,technical,volume,volatility,statistical,market}_features.py
@@ -250,12 +251,12 @@ scripts/       check_environment.py, download_data.py, validate_data.py
                sync_database.py, build_features.py, generate_labels.py
                train_models.py, evaluate_models.py, train_deep_models.py
                collect_news.py, evaluate_regimes.py, train_ensemble.py, backtest_strategies.py
-               run_backtest.py, test_risk.py, run_paper_trading.py, run_walkforward.py
+               run_backtest.py, test_risk.py, run_paper_trading.py, run_walkforward.py, build_universe_history.py
 tests/unit/    test_config.py, test_exceptions_and_logging.py, test_main_and_hardware.py
                test_data_providers.py, test_data_validation_pipeline.py
                test_db.py, test_features.py, test_labels.py, test_label_splits.py, test_models.py, test_deep_learning.py
                test_news.py, test_regimes.py, test_ensemble.py, test_strategies.py
-               test_risk_and_costs.py, test_backtest_engine.py, test_paper_broker.py, test_paper_service.py, test_walkforward.py
+               test_risk_and_costs.py, test_backtest_engine.py, test_paper_broker.py, test_paper_service.py, test_walkforward.py, test_universe_history.py
 tests/stress/  test_stress.py
 tests/leakage/ test_feature_no_lookahead.py, test_label_no_lookahead.py
 tests/integration/ test_postgres_smoke.py          # gated by QUANTEDGE_TEST_PG_URL
@@ -286,10 +287,8 @@ reports/       data_quality/, model_evaluation/, strategies/<id>_backtest_<run>.
 
 ## Next phase
 
-All 13 phases + improvement cycles 1–2 (10y data, NIFTY-50 universe,
-VIX features v2, walk-forward ML) are implemented — see
-docs/final_acceptance.md + docs/improvement_cycle_2.md.
-Next levers, in order: point-in-time constituent history, point-in-time
-fundamentals, Optuna restricted to train/validation, and starting the
-8–12 week paper clock — each must beat current baselines on untouched
-test data before any approval claim.
+All 13 phases + improvement cycles 1–2 + point-in-time universe are
+implemented — see docs/final_acceptance.md + docs/improvement_cycle_2.md.
+Next levers, in order: point-in-time fundamentals, Optuna restricted to
+train/validation, and starting the 8–12 week paper clock — each must
+beat current baselines on untouched test data before any approval claim.

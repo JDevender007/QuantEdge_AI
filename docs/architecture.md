@@ -170,7 +170,13 @@ re-run. Validation fit improved; untouched-test performance did not
 (all models ≈chance or below, all strategies negative vs buy-hold).
 See docs/final_acceptance.md for the complete audit and open items.
 
-## Improvement cycle 2 (10y / NIFTY-50 / VIX v2 / walk-forward)
+## Improvement cycle 2b (point-in-time universe): membership history
+built from 42 quarterly Wikipedia revision snapshots (93 intervals,
+85 symbols; `data/universe_history.py`), ML panel auto-filters to
+member-on-date rows, backtester gates signals by membership.
+Positional PF 1.75 → 0.69 under PIT (survivorship artifact removed).
+
+Improvement cycle 2 (10y / NIFTY-50 / VIX v2 / walk-forward)
 
 Data expanded to 10y × 51 instruments (current NIFTY-50 constituents;
 survivorship caveat in `config/universe.yaml`), features v2 adds

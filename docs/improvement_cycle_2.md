@@ -77,3 +77,35 @@ accuracy OOF) exists in places, but no candidate converts it into
 net-of-cost profit vs baselines. Next levers, in order: point-in-time
 constituent history, point-in-time fundamentals, longer paper
 accumulation, and only then larger model searches.
+
+---
+
+## Addendum — Point-in-time universe cycle (2026-12-12, commit after 3372a33)
+
+Membership history built from Wikipedia NIFTY 50 revision snapshots
+(quarterly, 2016-09-30…2026-12-31; 42 snapshots, 93 intervals,
+85 unique symbols; `config/universe_history.csv`). Quarterly
+granularity approximates official effective dates (documented in the
+module). Historical-only symbols downloaded 10y: 25/35 ok; 10 delisted/
+renamed tickers (CAIRN, HDFC, HPCL, LTIM, ZOMATO, ULTRATECH, …) have no
+Yahoo data and contribute no rows — a stated gap.
+
+PIT integration: ML panel auto-filters to member-on-date rows over all
+ever-member symbols with data (74 symbols, ~117k rows); backtester
+gates signals by membership on the signal date (swing PIT run dropped
+6,453 non-member signals).
+
+| Evaluation (PIT) | Result |
+|---|---|
+| ML single-split | Test bal-acc 0.34–0.37; LogReg val-gate approved, test sim −4.58%; all ML sims negative (majority +5.86%) |
+| Deep (all arch) | Test bal-acc 0.354–0.372; GRU test sim +14.90% (PF 1.24) and TCN +5.32%, but both **fail the validation gate** (val PF 0.95/0.85); LSTM/Transformer negative. Best epochs 0–2 everywhere. |
+| Ensemble (9 eligible) | Gate **rejected on validation** (PF 0.87); test: equal +5.88%, weighted −5.35%, stacking −4.49%, regime-aware −7.99% |
+| Swing event (PIT-gated) | 105 trades, PF 0.79, −3.01% |
+| Positional event (PIT-gated) | 63 trades, **PF 0.69, −3.03%** — the pre-PIT PF 1.75 was survivorship bias, as suspected. Stays disabled. |
+
+Updated verdict: point-in-time correctness **removes** the one
+positive-looking strategy result and leaves classification at
+~0.35–0.37 balanced accuracy with no net-of-cost tradable edge in
+any family. Remaining levers: point-in-time fundamentals, longer
+paper accumulation (clock not yet started), and — only with those
+in place — larger model searches.
