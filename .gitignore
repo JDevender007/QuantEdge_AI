@@ -28,6 +28,7 @@ data/external/*
 data/news/*
 data/regimes/*
 reports/paper_trading/*.jsonl
+reports/paper_trading/clock_state.json
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
