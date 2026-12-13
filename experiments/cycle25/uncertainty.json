@@ -1,0 +1,134 @@
+{
+  "mode": "uncertainty",
+  "cost_bps_per_side": 25.0,
+  "target": "barrier_label",
+  "model": "logistic_regression",
+  "random_state": 42,
+  "splits": {
+    "val": {
+      "raw_argmax_signals": 2269,
+      "signals_after_filter": 34,
+      "trades": 11,
+      "win_rate": 0.36363636363636365,
+      "profit_factor": 0.6842247472088436,
+      "expectancy": -0.007837941071820703,
+      "total_net_return_sum_pct": -0.08621735179002774,
+      "avg_win_pct": 0.04670413942520308,
+      "avg_loss_pct": -0.039004844212977154,
+      "exit_reasons": {
+        "STOP_LOSS": 6,
+        "TAKE_PROFIT": 5
+      }
+    },
+    "test": {
+      "raw_argmax_signals": 2363,
+      "signals_after_filter": 387,
+      "trades": 114,
+      "win_rate": 0.32456140350877194,
+      "profit_factor": 0.548802555760168,
+      "expectancy": -0.010271557616704046,
+      "total_net_return_sum_pct": -1.1709575683042612,
+      "avg_win_pct": 0.03849363536578672,
+      "avg_loss_pct": -0.03370418281608273,
+      "exit_reasons": {
+        "STOP_LOSS": 74,
+        "TAKE_PROFIT": 39,
+        "TIMEOUT": 1
+      }
+    }
+  },
+  "breakdowns": {
+    "by_regime_pooled": {
+      "BEAR_TREND": {
+        "trades": 32,
+        "win_rate": 0.25,
+        "profit_factor": 0.4700978000637368,
+        "expectancy": -0.012359714875908156,
+        "total_net_return_sum_pct": -0.395510876029061,
+        "avg_win_pct": 0.04385922363242369,
+        "avg_loss_pct": -0.031099361045352103,
+        "exit_reasons": {
+          "STOP_LOSS": 23,
+          "TAKE_PROFIT": 9
+        }
+      },
+      "BULL_TREND": {
+        "trades": 9,
+        "win_rate": 0.1111111111111111,
+        "profit_factor": 0.14358071757600385,
+        "expectancy": -0.028860576141969116,
+        "total_net_return_sum_pct": -0.25974518527772206,
+        "avg_win_pct": 0.04354689444115492,
+        "avg_loss_pct": -0.03791150996485962,
+        "exit_reasons": {
+          "STOP_LOSS": 8,
+          "TAKE_PROFIT": 1
+        }
+      },
+      "HIGH_VOLATILITY": {
+        "trades": 29,
+        "win_rate": 0.4482758620689655,
+        "profit_factor": 0.7900751574039796,
+        "expectancy": -0.0038993262874609438,
+        "total_net_return_sum_pct": -0.11308046233636737,
+        "avg_win_pct": 0.03273774738941293,
+        "avg_loss_pct": -0.033666948649920966,
+        "exit_reasons": {
+          "STOP_LOSS": 15,
+          "TAKE_PROFIT": 14
+        }
+      },
+      "LOW_VOLATILITY": {
+        "trades": 28,
+        "win_rate": 0.39285714285714285,
+        "profit_factor": 0.8110021987087925,
+        "expectancy": -0.0038927070061695957,
+        "total_net_return_sum_pct": -0.10899579617274868,
+        "avg_win_pct": 0.042518931553799814,
+        "avg_loss_pct": -0.033923767250855684,
+        "exit_reasons": {
+          "STOP_LOSS": 15,
+          "TAKE_PROFIT": 12,
+          "TIMEOUT": 1
+        }
+      },
+      "SIDEWAYS": {
+        "trades": 27,
+        "win_rate": 0.2962962962962963,
+        "profit_factor": 0.45984011815693493,
+        "expectancy": -0.014068244454755177,
+        "total_net_return_sum_pct": -0.3798426002783898,
+        "avg_win_pct": 0.04042017744752629,
+        "avg_loss_pct": -0.037010737887294747,
+        "exit_reasons": {
+          "STOP_LOSS": 19,
+          "TAKE_PROFIT": 8
+        }
+      }
+    },
+    "per_symbol_min15_worst5": [
+      {
+        "symbol": "ADANIENT",
+        "trades": 58,
+        "profit_factor": 0.57400673992882
+      },
+      {
+        "symbol": "ETERNAL",
+        "trades": 43,
+        "profit_factor": 0.8028623840835231
+      }
+    ],
+    "per_symbol_min15_best5": [
+      {
+        "symbol": "ETERNAL",
+        "trades": 43,
+        "profit_factor": 0.8028623840835231
+      },
+      {
+        "symbol": "ADANIENT",
+        "trades": 58,
+        "profit_factor": 0.57400673992882
+      }
+    ]
+  }
+}

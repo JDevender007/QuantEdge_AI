@@ -4,7 +4,7 @@ Research-driven algorithmic trading research platform for Indian equity
 markets (NSE / BSE), base currency INR. Initial research capital ₹20,000
 (max ₹25,000 in Phase 1 config validation).
 
-> **Status: Phases 1–13 + improvement cycles 1–10 complete (180 tests pass); paper clock running in Docker.**
+> **Status: Phases 1–13 + improvement cycles 1–25 complete (184 tests pass); paper clock running in Docker.**
 > Full stack: data (10y PIT, NIFTY-50) → features v4 (adjusted, +VIX, +fundamentals) → labels → ML/deep/
 > ensemble/walk-forward → strategies → risk engine → event backtester →
 > paper broker/service → Kite adapter (non-live) → Docker deployment.
@@ -290,7 +290,7 @@ reports/       data_quality/, model_evaluation/, strategies/<id>_backtest_<run>.
 
 ## Next phase
 
-All 13 phases + improvement cycles 1–24 + point-in-time universe +
+All 13 phases + improvement cycles 1–25 + point-in-time universe +
 fundamentals are implemented — see docs/final_acceptance.md,
 docs/improvement_cycle_19.md, docs/improvement_cycle_20.md and
 docs/fundamentals.md.

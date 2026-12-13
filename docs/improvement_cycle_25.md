@@ -77,3 +77,71 @@ with gross sensitivity, vs the cycle-15 argmax baseline
 
 Adoption rule (unchanged): validation PF > 1.2 and val net > 0, with
 test merely reported. Anything else is a negative result, recorded.
+
+# Part 2 — Experiment results (2026-12-13)
+
+Harness: `scripts/cycle25_experiments.py` (barrier LogReg retrained
+per invocation, seed 42; baseline mode reproduces cycle 15 exactly:
+val 561 trades PF 0.8696, test 622 PF 0.8699). Filters live in
+`src/quantedge/research/filters.py` with unit tests. All net at
+25 bps/side. Artifacts in `experiments/cycle25/*.json`.
+
+| Exp | Filter | Val trades | Val PF | Val exp. | Test trades | Test PF | Test exp. |
+|---|---|---|---|---|---|---|---|
+| E0 baseline | argmax | 561 | 0.870 | −26 bps | 622 | 0.870 | −25 bps |
+| E1 regime | ≠ HIGH_VOLATILITY | 513 | 0.777 | −47 bps | 497 | 0.838 | −32 bps |
+| E2 breadth | breadth ≥ 0.50 | 418 | **0.902** | −19 bps | 360 | 0.801 | −41 bps |
+| E3 liquidity | top-half turnover | 317 | 0.807 | −40 bps | 375 | 0.881 | −23 bps |
+| E4 cost-EV | EV > cost | 561 | 0.870 | −26 bps | 622 | 0.870 | −25 bps |
+| E6 uncertainty | margin ≥ 0.25 | 11 | 0.684 | −78 bps | 114 | 0.549 | −103 bps |
+
+E5 (news): not run — 106 scored articles total (data-starved).
+E2 sector component: blocked — no sector metadata in repo.
+
+## Findings
+
+- **E4 is vacuous:** every argmax signal passes the model-proba EV
+  gate (filt == raw). Model-implied EV > 0 while realized EV < 0 is
+  direct evidence for RC2 miscalibration: probabilities overstate
+  take-profit likelihood relative to outcomes (precision 40% vs
+  breakeven 50% net).
+- **E6/cycle-16 pattern repeats:** confidence anti-predicts outcomes.
+- **E2 breadth** is the only val improvement (0.902) but reverses on
+  test (0.801) — classic divergence; gate fails regardless.
+- **Baseline regime breakdown (pooled):** HIGH_VOLATILITY PF **1.35**
+  (+54 bps/trade, 189 trades) is the only profitable regime;
+  BULL_TREND −62 bps, LOW_VOLATILITY −55 bps, SIDEWAYS −42 bps,
+  BEAR_TREND −4 bps. Barrier payoffs concentrate in high-volatility
+  states (larger excursions reach +5% before −3%).
+- **Per-symbol dispersion (≥15 trades, pooled):** PF 0.39 (JIOFIN)
+  to 1.74 (HINDALCO) — wide, but selecting symbols/regimes from these
+  pooled numbers would be test-informed; recorded as hypotheses only.
+
+## Ranking (by validation PF, gate unchanged)
+
+1. E2 breadth 0.902 — fails gate, test-worse
+2. E0/E4 baseline 0.870 — fails gate
+3. E3 liquidity 0.807 — fails gate
+4. E1 regime-exclusion 0.777 — fails gate (excluded the best regime)
+5. E6 uncertainty 0.684 — fails gate, fewest trades
+
+## Recommendations for Cycle 26
+
+1. **HIGH_VOLATILITY-only barrier hypothesis** — the single
+   positive breakdown cell (PF 1.35 pooled). Must be validated on
+   *future* paper data (test set is now thoroughly observed);
+   candidate for the live paper clock as a shadow signal.
+2. **Probability calibration** (isotonic/Platt on train folds) before
+   any EV/threshold logic — E4's vacuity proves raw probas unusable
+   for sizing/gating.
+3. **Breadth-conditioned sizing** rather than binary filtering, if
+   E2's val signal is pursued — with forward-paper validation.
+4. **News/event data procurement decision** — 106 articles cannot
+   support E5; NSE announcement-count features are the feasible
+   variant if pursued.
+5. Sector metadata acquisition (public NIFTY sector map) before any
+   sector-RS work.
+
+**Verdict:** no experiment passes the gate; nothing adopted. The
+barrier signal's losses are concentrated outside high-volatility
+regimes — the one actionable, forward-testable lead.

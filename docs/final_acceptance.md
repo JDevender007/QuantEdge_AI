@@ -85,7 +85,7 @@ Status key: **Done** = implemented + tested with evidence ·
 | Regulatory compliance review | Done (review) | `docs/compliance_checklist.md` — live stays OFF while items open |
 | Docker deployment | Done | Slim image built (2.12 GB), compose stack smoked on PG17 |
 | Complete documentation | Done | README + docs/ (architecture, data, models, strategies, risk, backtesting, broker, compliance, deployment, paper, final acceptance) |
-| Automated test suite | Done | **180 passed, 1 skipped** (PG-gated; PG verified separately) |
+| Automated test suite | Done | **184 passed, 1 skipped** (PG-gated; PG verified separately) |
 | Reproducible final research reports | Done | `reports/{data_quality,model_evaluation,strategies,backtests,paper_trading}` + `experiments/results/` (git-ignored artifacts) |
 
 ## Improvement cycle (post-Phase 13): 1y → 5y data
@@ -161,7 +161,7 @@ are −28%/−29%. See docs/improvement_cycle_2.md correction note.
 - **Cycle 20:** futures-execution scoping — Yahoo exposes no Indian
   futures tickers (all 404); data-blocked, deferred on evidence.
 - **Cycle 21 (this refresh):** acceptance audit updated; full suite
-  re-verified (**180 passed, 1 skipped**, ruff clean); paper clock
+  re-verified (**184 passed, 1 skipped** after cycle 25, ruff clean); paper clock
   running continuously since 2026-12-13 with 0 feed errors, awaiting
   the next completed trading bar for first fills.
 

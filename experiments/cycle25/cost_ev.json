@@ -1,0 +1,181 @@
+{
+  "mode": "cost_ev",
+  "cost_bps_per_side": 25.0,
+  "target": "barrier_label",
+  "model": "logistic_regression",
+  "random_state": 42,
+  "splits": {
+    "val": {
+      "raw_argmax_signals": 2269,
+      "signals_after_filter": 2269,
+      "trades": 561,
+      "win_rate": 0.45098039215686275,
+      "profit_factor": 0.8695561750017917,
+      "expectancy": -0.0026054353439395007,
+      "total_net_return_sum_pct": -1.46164922795006,
+      "avg_win_pct": 0.03851206081405174,
+      "avg_loss_pct": -0.03638052147371803,
+      "exit_reasons": {
+        "STOP_LOSS": 299,
+        "TAKE_PROFIT": 243,
+        "TIMEOUT": 19
+      }
+    },
+    "test": {
+      "raw_argmax_signals": 2363,
+      "signals_after_filter": 2363,
+      "trades": 622,
+      "win_rate": 0.4212218649517685,
+      "profit_factor": 0.8698556864780522,
+      "expectancy": -0.0025440338408305695,
+      "total_net_return_sum_pct": -1.5823890489966141,
+      "avg_win_pct": 0.04036769829874118,
+      "avg_loss_pct": -0.03377423889796334,
+      "exit_reasons": {
+        "STOP_LOSS": 340,
+        "TAKE_PROFIT": 265,
+        "TIMEOUT": 17
+      }
+    }
+  },
+  "breakdowns": {
+    "by_regime_pooled": {
+      "BEAR_TREND": {
+        "trades": 222,
+        "win_rate": 0.45495495495495497,
+        "profit_factor": 0.980808759183789,
+        "expectancy": -0.00037168351915997915,
+        "total_net_return_sum_pct": -0.08251374125351538,
+        "avg_win_pct": 0.04175285581125452,
+        "avg_loss_pct": -0.03553348907595223,
+        "exit_reasons": {
+          "STOP_LOSS": 120,
+          "TAKE_PROFIT": 98,
+          "TIMEOUT": 4
+        }
+      },
+      "BULL_TREND": {
+        "trades": 176,
+        "win_rate": 0.3977272727272727,
+        "profit_factor": 0.7148248794410481,
+        "expectancy": -0.006168053929796109,
+        "total_net_return_sum_pct": -1.0855774916441152,
+        "avg_win_pct": 0.03887324683,
+        "avg_loss_pct": -0.035912309148529394,
+        "exit_reasons": {
+          "STOP_LOSS": 104,
+          "TAKE_PROFIT": 69,
+          "TIMEOUT": 3
+        }
+      },
+      "HIGH_VOLATILITY": {
+        "trades": 189,
+        "win_rate": 0.5555555555555556,
+        "profit_factor": 1.3492158281044329,
+        "expectancy": 0.005380184779536749,
+        "total_net_return_sum_pct": 1.0168549233324455,
+        "avg_win_pct": 0.03741598685186774,
+        "avg_loss_pct": -0.034664567810877,
+        "exit_reasons": {
+          "TAKE_PROFIT": 105,
+          "STOP_LOSS": 78,
+          "TIMEOUT": 6
+        }
+      },
+      "LOW_VOLATILITY": {
+        "trades": 233,
+        "win_rate": 0.3948497854077253,
+        "profit_factor": 0.7431372122385287,
+        "expectancy": -0.005448731008906992,
+        "total_net_return_sum_pct": -1.2695543250753292,
+        "avg_win_pct": 0.03992374557434918,
+        "avg_loss_pct": -0.03505346750294648,
+        "exit_reasons": {
+          "STOP_LOSS": 132,
+          "TAKE_PROFIT": 93,
+          "TIMEOUT": 8
+        }
+      },
+      "SIDEWAYS": {
+        "trades": 359,
+        "win_rate": 0.40947075208913647,
+        "profit_factor": 0.7949657721522838,
+        "expectancy": -0.004152558800439013,
+        "total_net_return_sum_pct": -1.4907686093576056,
+        "avg_win_pct": 0.039320132060560134,
+        "avg_loss_pct": -0.034296358595565776,
+        "exit_reasons": {
+          "STOP_LOSS": 201,
+          "TAKE_PROFIT": 143,
+          "TIMEOUT": 15
+        }
+      },
+      "nan": {
+        "trades": 4,
+        "win_rate": 0.0,
+        "profit_factor": 0.0,
+        "expectancy": -0.033119758237138516,
+        "total_net_return_sum_pct": -0.13247903294855407,
+        "avg_win_pct": null,
+        "avg_loss_pct": -0.033119758237138516,
+        "exit_reasons": {
+          "STOP_LOSS": 4
+        }
+      }
+    },
+    "per_symbol_min15_worst5": [
+      {
+        "symbol": "JIOFIN",
+        "trades": 47,
+        "profit_factor": 0.38706650160071804
+      },
+      {
+        "symbol": "COALINDIA",
+        "trades": 39,
+        "profit_factor": 0.42092314212525184
+      },
+      {
+        "symbol": "ONGC",
+        "trades": 44,
+        "profit_factor": 0.4968972051768581
+      },
+      {
+        "symbol": "MARUTI",
+        "trades": 19,
+        "profit_factor": 0.5408710520690212
+      },
+      {
+        "symbol": "TMPV",
+        "trades": 37,
+        "profit_factor": 0.5587893998148997
+      }
+    ],
+    "per_symbol_min15_best5": [
+      {
+        "symbol": "HINDALCO",
+        "trades": 34,
+        "profit_factor": 1.7375232690627742
+      },
+      {
+        "symbol": "ASIANPAINT",
+        "trades": 18,
+        "profit_factor": 1.6429693946829442
+      },
+      {
+        "symbol": "AXISBANK",
+        "trades": 30,
+        "profit_factor": 1.5412247520697107
+      },
+      {
+        "symbol": "ICICIBANK",
+        "trades": 26,
+        "profit_factor": 1.4683549225075627
+      },
+      {
+        "symbol": "INFY",
+        "trades": 16,
+        "profit_factor": 1.3939376586719825
+      }
+    ]
+  }
+}
