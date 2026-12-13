@@ -1,0 +1,39 @@
+{
+  "cost_per_side_pct": 0.0,
+  "splits": {
+    "val": {
+      "raw_signals": 2269,
+      "trades_executed": 561,
+      "signal_label_precision_pct": 0.4041,
+      "trades": 561,
+      "win_rate": 0.45454545454545453,
+      "profit_factor": 1.1389566890893834,
+      "expectancy": 0.0023945646560604977,
+      "total_net_return_sum_pct": 1.3433507720499391,
+      "avg_win_pct": 0.043179439512912914,
+      "avg_loss_pct": -0.031592831057983176,
+      "exit_reasons": {
+        "STOP_LOSS": 299,
+        "TAKE_PROFIT": 243,
+        "TIMEOUT": 19
+      }
+    },
+    "test": {
+      "raw_signals": 2363,
+      "trades_executed": 622,
+      "signal_label_precision_pct": 0.3974,
+      "trades": 622,
+      "win_rate": 0.4292604501607717,
+      "profit_factor": 1.1473023751825917,
+      "expectancy": 0.0024559661591694293,
+      "total_net_return_sum_pct": 1.527610951003385,
+      "avg_win_pct": 0.04456251000065992,
+      "avg_loss_pct": -0.02921289920893751,
+      "exit_reasons": {
+        "STOP_LOSS": 340,
+        "TAKE_PROFIT": 265,
+        "TIMEOUT": 17
+      }
+    }
+  }
+}
