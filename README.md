@@ -290,13 +290,13 @@ reports/       data_quality/, model_evaluation/, strategies/<id>_backtest_<run>.
 
 ## Next phase
 
-All 13 phases + improvement cycles 1–10 + point-in-time universe +
+All 13 phases + improvement cycles 1–11 + point-in-time universe +
 fundamentals are implemented — see docs/final_acceptance.md,
-docs/improvement_cycle_9.md, docs/improvement_cycle_10.md and
+docs/improvement_cycle_10.md, docs/improvement_cycle_11.md and
 docs/fundamentals.md.
 Next levers, in order: let the paper clock accumulate forward evidence
 (it is running in Docker now) — each must beat current baselines on
 untouched test data before any approval claim. Optuna (train/val only),
 adjusted-level features (v4) and exact NSE announcement dates are
 implemented; none produced a tradable edge
-(docs/improvement_cycle_4.md … docs/improvement_cycle_10.md).
+(docs/improvement_cycle_4.md … docs/improvement_cycle_11.md).

@@ -53,7 +53,11 @@ reruns were materially unchanged (positional PF 1.06, still disabled).
 ## Limitations
 
 - Screener history depth (13 quarters visible) caps quarterly features;
-  annual features carry the long history.
+  annual features carry the long history. Recovering pre-2023 quarters
+  from original NSE filing PDFs was probed in cycle 11
+  (docs/improvement_cycle_11.md): attachments are multi-MB ZIPs with
+  layout-dependent, partly OCR-corrupted table text — deferred as not
+  integration-grade, given fundamentals show no edge on clean data.
 - Renamed/delisted tickers (LTIM, TATAMOTORS→TMPV, ZOMATO→ETERNAL)
   have gaps; TMPV/ETERNAL pages cover recent economics only.
 - Values are as-displayed consolidated figures (Rs crores); restatements
