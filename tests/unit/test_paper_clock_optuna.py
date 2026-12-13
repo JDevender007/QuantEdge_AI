@@ -13,7 +13,7 @@ from quantedge.core.config import default_config_dir
 from quantedge.models.dataset import ExperimentData
 from quantedge.models.optuna_search import search_hyperparams
 from quantedge.services.paper_clock import PaperClockRunner, _handle_sigterm
-from quantedge.services.paper_trading_service import PaperTradingService
+from quantedge.services.paper_trading_service import PaperTradingService, bar_is_complete
 
 ROOT = Path(__file__).resolve().parents[2]
 CFG = default_config_dir()
@@ -179,6 +179,47 @@ def test_sigterm_handler_raises_keyboard_interrupt():
     # finalize path (snapshot + reports), not abrupt termination.
     with pytest.raises(KeyboardInterrupt):
         _handle_sigterm(15, None)
+
+
+def test_bar_is_complete_session_boundary():
+    # Daily bars stamp session open (09:15 IST = 03:45 UTC); the session
+    # ends 6h15m later (15:30 IST). Before that the bar is partial.
+    open_ts = pd.Timestamp("2026-12-14 03:45", tz="UTC")
+    assert bar_is_complete(open_ts, open_ts + pd.Timedelta(hours=6, minutes=14)) is False
+    assert bar_is_complete(open_ts, open_ts + pd.Timedelta(hours=6, minutes=15)) is True
+    assert bar_is_complete(open_ts - pd.Timedelta(days=3), open_ts) is True
+
+
+def test_clock_skips_incomplete_current_bar_then_processes_after_close(tmp_path):
+    # Regression (cycle 10): hourly polling must not process today's
+    # in-progress daily bar mid-session (partial close) nor advance
+    # processed_ts past it; after close the completed bar processes once.
+    service = _service(tmp_path)
+    frame = _bars(n=160)
+    frame["timestamp"] = pd.date_range(end="2026-12-14 03:45", periods=160, freq="D", tz="UTC")
+    holder = {"now": pd.Timestamp("2026-12-14 05:00", tz="UTC")}  # mid-session
+
+    def advance(_secs):
+        holder["now"] = pd.Timestamp("2026-12-14 11:00", tz="UTC")  # after close
+
+    runner = PaperClockRunner(
+        service,
+        lambda _s: {"TEST": frame},
+        interval_seconds=0,
+        max_cycles=2,
+        sleep_fn=advance,
+        output_dir=tmp_path / "reports",
+        now_fn=lambda: holder["now"],
+    )
+    summary = runner.run()
+    assert summary["status"] == "completed"
+    # Cycle 0 (mid-session prime): latest COMPLETE bar is Dec 13, not Dec 14.
+    assert summary["cycle_reports"][0]["bars_processed"] == 1
+    assert str(service.equity_rows[0]["timestamp"]).startswith("2026-12-13")
+    # Cycle 1 (after close): the completed Dec 14 bar processes exactly once.
+    assert summary["cycle_reports"][1]["bars_processed"] == 1
+    assert str(service.equity_rows[1]["timestamp"]).startswith("2026-12-14")
+    assert str(runner.processed_ts["TEST"]).startswith("2026-12-14")
 
 
 def test_clock_feed_failure_aborts_after_limit(tmp_path):

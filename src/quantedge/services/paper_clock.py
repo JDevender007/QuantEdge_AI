@@ -25,7 +25,7 @@ import pandas as pd
 
 from quantedge.core.logging import get_logger
 from quantedge.monitoring.alerts import evaluate_alerts
-from quantedge.services.paper_trading_service import PaperTradingService
+from quantedge.services.paper_trading_service import PaperTradingService, bar_is_complete
 
 log = get_logger(__name__)
 
@@ -49,6 +49,7 @@ class PaperClockRunner:
         max_consecutive_failures: int = 5,
         sleep_fn=time.sleep,
         output_dir: Path | str | None = None,
+        now_fn=None,
     ):
         self.service = service
         self.fetcher = fetcher
@@ -62,6 +63,7 @@ class PaperClockRunner:
             Path(output_dir) if output_dir else service.project_root / "reports" / "paper_trading"
         )
         self.processed_ts: dict[str, pd.Timestamp] = {}
+        self._now_fn = now_fn or (lambda: datetime.now(UTC))
 
     # -- snapshot persistence --
     def _save_snapshot(self) -> None:
@@ -109,24 +111,37 @@ class PaperClockRunner:
         """
         events: list[tuple] = []
         features_cache: dict[str, pd.DataFrame] = {}
+        now = self._now_fn()
         for symbol, bars in fetched.items():
             frame = bars.sort_values("timestamp", kind="stable").reset_index(drop=True)
             feats = self.service._build_features(frame)
             features_cache[symbol] = feats
             if not len(feats):
                 continue
+            # Only COMPLETE daily bars are processed (cycle 10): today's
+            # in-progress bar is skipped until session close, and
+            # processed_ts never advances past an incomplete bar.
+            complete_idx = [
+                i for i, ts in enumerate(feats["timestamp"]) if bar_is_complete(ts, now)
+            ]
+            if not complete_idx:
+                continue
             if symbol not in self.processed_ts:
                 if self.service.ensemble_provider is not None:
-                    for j in range(len(feats) - 1):
+                    last_idx = complete_idx[-1]
+                    for j in range(last_idx):
                         self.service.ensemble_provider.signals_at(feats, j)  # history only
-                last_idx = len(feats) - 1
+                last_idx = complete_idx[-1]
                 events.append((pd.Timestamp(feats["timestamp"].iloc[last_idx]), symbol, last_idx))
             else:
                 last_ts = self.processed_ts[symbol]
-                for idx, ts in enumerate(feats["timestamp"]):
-                    if pd.Timestamp(ts) > last_ts:
-                        events.append((pd.Timestamp(ts), symbol, idx))
-            self.processed_ts[symbol] = pd.Timestamp(feats["timestamp"].iloc[-1])
+                for idx in complete_idx:
+                    ts = pd.Timestamp(feats["timestamp"].iloc[idx])
+                    if ts > last_ts:
+                        events.append((ts, symbol, idx))
+            latest_complete = pd.Timestamp(feats["timestamp"].iloc[complete_idx[-1]])
+            if symbol not in self.processed_ts or latest_complete > self.processed_ts[symbol]:
+                self.processed_ts[symbol] = latest_complete
         return sorted(events), features_cache
 
     def run(self) -> dict:

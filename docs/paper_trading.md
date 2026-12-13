@@ -55,6 +55,9 @@ Reports + JSONL journals: `reports/paper_trading/paper_<run>_report.{json,md}`.
   (the Phase 10 event engine remains the authoritative backtester).
 - Live mode uses delayed Yahoo bars (research source), not a licensed
   real-time feed. Latency is fetch-cycle granularity, not measured ms.
+- Daily-bar completeness guard (cycle 10): live drivers never process
+  the current session's in-progress bar (partial close); a bar counts
+  only after session close (open + 6h15m), matching backtest semantics.
 - Costs/slippage are the Phase 10 configurable assumptions.
 
 ## Live clock status (2026-12-13)

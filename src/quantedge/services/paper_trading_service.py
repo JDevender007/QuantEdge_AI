@@ -33,6 +33,25 @@ from quantedge.strategies.runner import _instantiate
 IST = ZoneInfo("Asia/Kolkata")
 log = get_logger(__name__)
 
+# Canonical daily bars are timestamped at session open (09:15 IST = 03:45 UTC)
+# and the session runs 6h15m (to 15:30 IST). A bar whose session has not
+# ended yet is INCOMPLETE: its close is a partial-day value. Live drivers
+# must never process it (backtests only see completed bars) — doing so
+# would generate signals on partial data and, by advancing processed_ts,
+# never re-evaluate the completed bar. (Cycle 10.)
+SESSION_LENGTH = timedelta(hours=6, minutes=15)
+
+
+def bar_is_complete(ts, now) -> bool:
+    """True when the daily bar stamped `ts` (session open) has ended by `now`."""
+    ts = pd.Timestamp(ts)
+    now = pd.Timestamp(now)
+    if ts.tzinfo is None:
+        ts = ts.tz_localize("UTC")
+    if now.tzinfo is None:
+        now = now.tz_localize("UTC")
+    return bool(now >= ts + SESSION_LENGTH)
+
 
 class PaperTradingService:
     def __init__(
@@ -264,8 +283,13 @@ class PaperTradingService:
             self._process_bar(symbol, features_by_symbol[symbol], idx)
         return self.generate_report()
 
-    def run_live_cycles(self, fetcher, cycles: int = 1) -> list[dict]:
-        """fetcher(symbols) -> {symbol: raw bars DataFrame}. Stateful across cycles."""
+    def run_live_cycles(self, fetcher, cycles: int = 1, now_fn=None) -> list[dict]:
+        """fetcher(symbols) -> {symbol: raw bars DataFrame}. Stateful across cycles.
+
+        Only COMPLETE daily bars are processed (see bar_is_complete): the
+        in-progress bar of the current session is skipped until close.
+        """
+        now_fn = now_fn or (lambda: datetime.now(UTC))
         cycle_reports = []
         processed_ts: dict[str, object] = {}
         primed = False
@@ -287,28 +311,37 @@ class PaperTradingService:
 
             new_events: list[tuple] = []
             features_cache: dict[str, pd.DataFrame] = {}
+            now = now_fn()
             for symbol, bars in fetched.items():
                 frame = bars.sort_values("timestamp", kind="stable").reset_index(drop=True)
                 feats = self._build_features(frame)
                 features_cache[symbol] = feats
+                complete_idx = [
+                    i for i, ts in enumerate(feats["timestamp"]) if bar_is_complete(ts, now)
+                ]
                 if not primed:
-                    # prime ensemble history / skip history: process only the last bar
-                    start_idx = max(len(feats) - 1, 0)
+                    # prime ensemble history / skip history: process only the
+                    # latest COMPLETE bar (never today's partial bar)
+                    if not complete_idx:
+                        continue
+                    start_idx = complete_idx[-1]
                     if self.ensemble_provider is not None:
                         for j in range(len(feats)):
                             if j < start_idx:
                                 self.ensemble_provider.signals_at(
                                     feats, j
                                 )  # history only, discarded
-                    for idx in range(start_idx, len(feats)):
-                        new_events.append((pd.Timestamp(feats["timestamp"].iloc[idx]), symbol, idx))
+                    new_events.append(
+                        (pd.Timestamp(feats["timestamp"].iloc[start_idx]), symbol, start_idx)
+                    )
                 else:
                     last_ts = processed_ts.get(symbol)
-                    for idx, ts in enumerate(feats["timestamp"]):
-                        if last_ts is None or pd.Timestamp(ts) > last_ts:
-                            new_events.append((pd.Timestamp(ts), symbol, idx))
-                if len(feats):
-                    processed_ts[symbol] = pd.Timestamp(feats["timestamp"].iloc[-1])
+                    for idx in complete_idx:
+                        ts = pd.Timestamp(feats["timestamp"].iloc[idx])
+                        if last_ts is None or ts > last_ts:
+                            new_events.append((ts, symbol, idx))
+                if complete_idx:
+                    processed_ts[symbol] = pd.Timestamp(feats["timestamp"].iloc[complete_idx[-1]])
             primed = True
             for _ts, symbol, idx in sorted(new_events):
                 self._process_bar(symbol, features_cache[symbol], idx)
