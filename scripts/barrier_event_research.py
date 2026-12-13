@@ -36,7 +36,7 @@ MAX_HOLD = 20
 
 
 def _signals_for_split(
-    model, panel: pd.DataFrame, data, split_name: str
+    model, panel: pd.DataFrame, data, split_name: str, min_proba: float = 0.0
 ) -> dict[str, list[Signal]]:
     frame = data.splits[split_name]
     _x, _y = xy(frame, data, TARGET)
@@ -56,7 +56,7 @@ def _signals_for_split(
     frame["pred"] = pred_dec
     frame["proba_pos"] = proba_pos
     for row in frame.itertuples():
-        if int(row.pred) != 1:
+        if int(row.pred) != 1 or float(row.proba_pos) < min_proba:
             continue
         idx = by_symbol_pos.get(row.symbol, {}).get(pd.Timestamp(row.timestamp))
         if idx is None:
@@ -82,7 +82,7 @@ def _signals_for_split(
     return signals
 
 
-def run(data_dir: Path, config_dir: Path, cost_per_side: float) -> dict:
+def run(data_dir: Path, config_dir: Path, cost_per_side: float, min_proba: float = 0.0) -> dict:
     symbols = sorted(load_membership_index(config_dir / "universe_history.csv").keys())
     panel, _ = load_panel(data_dir, symbols)
     feature_columns = [s.name for s in FEATURE_REGISTRY if s.name in panel.columns]
@@ -99,9 +99,13 @@ def run(data_dir: Path, config_dir: Path, cost_per_side: float) -> dict:
         for symbol, grp in panel_sorted.groupby("symbol", sort=False)
     }
 
-    out: dict = {"cost_per_side_pct": cost_per_side, "splits": {}}
+    out: dict = {
+        "cost_per_side_pct": cost_per_side,
+        "min_proba": min_proba,
+        "splits": {},
+    }
     for split_name in ("val", "test"):
-        signals_by_symbol = _signals_for_split(model, panel, data, split_name)
+        signals_by_symbol = _signals_for_split(model, panel, data, split_name, min_proba)
         all_trades: list[dict] = []
         n_signals = 0
         for symbol, sigs in signals_by_symbol.items():
@@ -138,10 +142,16 @@ def main() -> int:
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--config-dir", type=Path, default=None)
     parser.add_argument("--cost-bps", type=float, default=25.0, help="per side")
+    parser.add_argument(
+        "--min-proba",
+        type=float,
+        default=0.0,
+        help="minimum P(take-profit) to fire a signal (0 = argmax only)",
+    )
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
     config_dir = args.config_dir or default_config_dir()
-    result = run(args.data_dir, config_dir, args.cost_bps / 10_000.0)
+    result = run(args.data_dir, config_dir, args.cost_bps / 10_000.0, min_proba=args.min_proba)
     print(json.dumps(result, indent=2, default=str))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
