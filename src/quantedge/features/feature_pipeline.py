@@ -208,12 +208,30 @@ def build_features(
     passthrough OHLCV columns + registered features (market features only
     when a benchmark frame is supplied). Rows are never dropped here;
     warmup NaNs are the downstream dropna decision (Phase 4 labels).
+    Indicators are computed on adjusted OHLC (v4); passthrough OHLC are raw.
     """
     required = {"timestamp", "exchange", "symbol", "open", "high", "low", "close", "volume"}
     missing = required - set(bars.columns)
     if missing:
         raise DataQualityError(f"build_features missing columns: {sorted(missing)}")
     work = bars.sort_values("timestamp", kind="stable").reset_index(drop=True).copy()
+
+    # Corporate-action adjustment (v4): compute indicators on split/dividend
+    # adjusted OHLC (scaled by adj_close/close per bar) so levels, ranges and
+    # ATR are continuous across splits. Passthrough OHLC in the OUTPUT remain
+    # RAW prices for execution; strategies must convert ATR-based stops back
+    # to raw scale (factor = raw_close/adj_close at the signal bar).
+    raw_ohlc = (
+        work[["open", "high", "low", "close"]].copy()
+        if {"open", "high", "low", "close"} <= set(work.columns)
+        else None
+    )
+    if raw_ohlc is not None and "adj_close" in work.columns:
+        _close = work["close"].astype(float)
+        _adj = work["adj_close"].astype(float)
+        _factor = (_adj / _close).where((_close > 0) & _adj.notna(), 1.0).fillna(1.0)
+        for _col in ("open", "high", "low", "close"):
+            work[_col] = work[_col].astype(float) * _factor
 
     work = add_price_features(work)
     work = add_technical_features(work)
@@ -235,6 +253,11 @@ def build_features(
     # (missing) so downstream scalers/models never see infinities.
     for col in feature_cols:
         work[col] = work[col].replace([np.inf, -np.inf], np.nan)
+    # Restore RAW passthrough prices for execution-facing columns.
+    if raw_ohlc is not None:
+        for _col in ("open", "high", "low", "close"):
+            if _col in work.columns:
+                work[_col] = raw_ohlc[_col].to_numpy()
     # Stable, documented column order: ids, passthrough, then registry order.
     ordered_features = [s.name for s in FEATURE_REGISTRY if s.name in feature_cols]
     columns = ID_COLUMNS + [c for c in PASSTHROUGH_COLUMNS if c in work.columns] + ordered_features

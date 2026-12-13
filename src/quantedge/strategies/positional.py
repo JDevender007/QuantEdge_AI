@@ -112,7 +112,13 @@ class PositionalStrategy(BaseStrategy):
                 )
                 continue
             entry = close
-            stop = entry - atr_mult * float(row["atr_14"])
+            # ATR from adjusted series -> convert to raw scale for the stop.
+            atr_raw = (
+                float(row["atr_14"]) * (close / close_cmp)
+                if close_cmp > 0
+                else float(row["atr_14"])
+            )
+            stop = entry - atr_mult * atr_raw
             target = entry + rr * (entry - stop)
             signals.append(
                 self._signal_with_estimates(

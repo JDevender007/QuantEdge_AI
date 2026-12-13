@@ -13,12 +13,12 @@ WORKDIR /app
 
 COPY requirements-runtime.txt ./
 RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install --timeout=600 --retries=10 -r requirements-runtime.txt
+    pip install --timeout=600 --retries=10 -r requirements-runtime.txt setuptools wheel
 
 COPY pyproject.toml README.md ./
 COPY src ./src
 COPY config ./config
-RUN pip install --no-cache-dir --no-deps .
+RUN pip install --no-cache-dir --no-deps --no-build-isolation .
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     if [ "$INSTALL_DL" = "true" ]; then \

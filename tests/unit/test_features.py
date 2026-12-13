@@ -153,7 +153,21 @@ def test_adj_log_ret_split_safe():
     # adjusted return equals the original (pre-split) series' return that day
     expected_adj = float(np.log(df["adj_close"].iloc[2] / df["adj_close"].iloc[1]))
     assert out["adj_log_ret_1"].iloc[2] == pytest.approx(expected_adj, abs=1e-9)
-    assert out["log_ret_1"].iloc[2] < -0.5  # raw return shows the split drop
+    # v4: indicators/returns are computed on the adjusted series, so the
+    # plain log_ret is split-safe too; passthrough close stays RAW (halved).
+    assert out["log_ret_1"].iloc[2] == pytest.approx(expected_adj, abs=1e-9)
+    assert out["close"].iloc[2] == pytest.approx(df["close"].iloc[2])
+
+
+def test_v4_indicators_on_adjusted_series_passthrough_raw():
+    df = _series(80)
+    adj_original = df["adj_close"].copy()
+    df.loc[40:, ["open", "high", "low", "close"]] /= 2  # 2:1 split at bar 40
+    out = build_features(df)
+    # passthrough close is RAW (halved), sma_20 is on ADJUSTED series
+    assert out["close"].iloc[50] == pytest.approx(df["close"].iloc[50])
+    expected_sma = adj_original.iloc[31:51].mean()
+    assert out["sma_20"].iloc[50] == pytest.approx(expected_sma)
 
 
 def test_benchmark_features_values():

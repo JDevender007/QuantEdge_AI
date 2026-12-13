@@ -272,7 +272,7 @@ def _cmd_features_build(args) -> int:
         bars = pd.read_parquet(path, engine="pyarrow")
         bench_arg = None if symbol == "^NSEI" else benchmark
         features = build_features(bars, benchmark=bench_arg, frequency=freq, vix=vix)
-        out_path, meta_path = save_feature_dataset(features, symbol, freq, data_dir, version="v3")
+        out_path, meta_path = save_feature_dataset(features, symbol, freq, data_dir, version="v4")
         results.append(
             {
                 "symbol": symbol,
@@ -294,7 +294,7 @@ def _cmd_features_build(args) -> int:
         init_db(engine)
         session = session_factory(engine)()
         try:
-            registered = register_feature_metadata(session, FEATURE_REGISTRY, version="v3")
+            registered = register_feature_metadata(session, FEATURE_REGISTRY, version="v4")
             session.commit()
         finally:
             session.close()

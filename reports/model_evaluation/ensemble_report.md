@@ -1,18 +1,18 @@
 # Phase 8 Ensemble Report
 
 - Eligible models (val bal-acc > majority 0.3333): logistic_regression, random_forest, xgboost, lightgbm, catboost, deep_lstm, deep_gru, deep_tcn, deep_transformer
-- Gate (primary weighted_calibrated, validation only): {'approved_for_paper': False, 'reasons': ['validation profit factor 0.9625082040905558 does not exceed 1.2', 'validation cost-aware net return is not positive'], 'based_on': 'validation only (primary candidate = weighted_calibrated)'}
-- Disagreement (test): {'n_models': 9, 'prediction_agreement_rate': 0.07088596790713554, 'mean_pairwise_kl': 0.0570746167501516, 'mean_prob_std': 0.06531047688375419}
+- Gate (primary weighted_calibrated, validation only): {'approved_for_paper': False, 'reasons': ['validation profit factor 0.9531946047380552 does not exceed 1.2', 'validation cost-aware net return is not positive'], 'based_on': 'validation only (primary candidate = weighted_calibrated)'}
+- Disagreement (test): {'n_models': 9, 'prediction_agreement_rate': 0.05799761010583817, 'mean_pairwise_kl': 0.05811529152139921, 'mean_prob_std': 0.06627725279657093}
 
 ## Candidates (test is reporting only; selection used validation)
 
 | Candidate | Val bal-acc | Val LL* | Test bal-acc | Test F1 | Test net | PF |
 |---|---|---|---|---|---|---|
-| equal_weight | 0.3594 | 1.021575573302916 | 0.3508 | 0.3405 | 0.0715 | 1.0874338241907158 |
-| weighted_calibrated | 0.3480 | 0.9475043479819247 | 0.3439 | 0.3236 | 0.0486 | 1.0529949320979244 |
-| stacking_calibrated | 0.3862 | 1.087830823837249 | 0.3643 | 0.3430 | 0.0102 | 1.0218600852211068 |
-| regime_aware_calibrated | 0.3735 | 1.0641121457005949 | 0.3514 | 0.3454 | -0.0968 | 0.8836815351816191 |
-| weighted_calibrated_rejected | 0.3480 | 0.9475043479819247 | 0.3439 | 0.3236 | 0.0486 | 1.0529949320979244 |
+| equal_weight | 0.3564 | 1.0224496019633968 | 0.3509 | 0.3430 | 0.0772 | 1.0924492941691049 |
+| weighted_calibrated | 0.3445 | 0.9484043463876993 | 0.3402 | 0.3199 | -0.0018 | 1.0086739544463377 |
+| stacking_calibrated | 0.3917 | 1.0883099754999106 | 0.3637 | 0.3304 | -0.0277 | 0.9661710876463288 |
+| regime_aware_calibrated | 0.3739 | 1.0734756587208447 | 0.3509 | 0.3430 | -0.0615 | 0.9276479668622715 |
+| weighted_calibrated_rejected | 0.3445 | 0.9484043463876993 | 0.3402 | 0.3199 | -0.0018 | 1.0086739544463377 |
 
 *Stacking val metrics are in-sample for the meta-learner.
 
@@ -20,20 +20,20 @@
 
 - majority: bal-acc 0.3333, F1 0.2067, net 0.0598
 - neutral: bal-acc 0.3333, F1 0.0621, net 0.0000
-- logistic_regression: bal-acc 0.3585, F1 0.3353, net 0.0249
-- random_forest: bal-acc 0.3386, F1 0.3202, net -0.1289
-- xgboost: bal-acc 0.3439, F1 0.3236, net 0.0486
-- lightgbm: bal-acc 0.3539, F1 0.3529, net 0.0251
-- catboost: bal-acc 0.3548, F1 0.3469, net -0.0613
-- deep_lstm: bal-acc 0.3550, F1 0.3528, net -0.0306
-- deep_gru: bal-acc 0.3552, F1 0.3496, net -0.0436
-- deep_tcn: bal-acc 0.3529, F1 0.3454, net -0.1000
-- deep_transformer: bal-acc 0.3475, F1 0.3051, net 0.1368
+- logistic_regression: bal-acc 0.3582, F1 0.3358, net 0.0243
+- random_forest: bal-acc 0.3400, F1 0.3216, net -0.1255
+- xgboost: bal-acc 0.3402, F1 0.3199, net -0.0018
+- lightgbm: bal-acc 0.3479, F1 0.3469, net -0.0510
+- catboost: bal-acc 0.3517, F1 0.3443, net -0.0440
+- deep_lstm: bal-acc 0.3582, F1 0.3554, net -0.0623
+- deep_gru: bal-acc 0.3554, F1 0.3501, net -0.0092
+- deep_tcn: bal-acc 0.3531, F1 0.3435, net -0.1028
+- deep_transformer: bal-acc 0.3561, F1 0.3495, net 0.0532
 
 ## Stability (primary candidate, test halves)
 
-- test_first_half: bal-acc 0.3437, sim net -0.0345
-- test_second_half: bal-acc 0.3412, sim net 0.0856
+- test_first_half: bal-acc 0.3388, sim net -0.0308
+- test_second_half: bal-acc 0.3390, sim net 0.0296
 
 Interpretation: with all base models at chance level in Phases 5-6, any
 ensemble gain here must be read skeptically (val n=120). Test results are

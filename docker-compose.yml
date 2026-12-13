@@ -35,7 +35,9 @@ services:
     environment:
       QUANTEDGE_DATABASE_URL: postgresql+psycopg://${QUANTEDGE_PG_USER:-quantedge}:${QUANTEDGE_PG_PASSWORD}@postgres:5432/${QUANTEDGE_PG_DB:-quantedge}
       QUANTEDGE_CONFIG_DIR: /app/config
+      PYTHONPATH: /app/src
     volumes:
+      - ./src:/app/src:ro
       - ./data:/app/data
       - ./reports:/app/reports
     command: ["python", "-m", "quantedge", "system", "health"]
@@ -57,7 +59,9 @@ services:
     environment:
       QUANTEDGE_DATABASE_URL: postgresql+psycopg://${QUANTEDGE_PG_USER:-quantedge}:${QUANTEDGE_PG_PASSWORD}@postgres:5432/${QUANTEDGE_PG_DB:-quantedge}
       QUANTEDGE_CONFIG_DIR: /app/config
+      PYTHONPATH: /app/src
     volumes:
+      - ./src:/app/src:ro
       - ./data:/app/data
       - ./reports:/app/reports
     command: ["python", "-m", "quantedge", "paper", "clock", "--strategy", "swing",

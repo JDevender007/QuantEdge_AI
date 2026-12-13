@@ -65,12 +65,27 @@ class SwingStrategy(BaseStrategy):
                 if mom20 is not None and not pd.isna(mom20)
                 else float(row["momentum_20"])
             )
+            # v4: indicators are on adjusted series; compare adjusted levels,
+            # convert ATR back to raw scale for the executable stop.
+            adj_close = row.get("adj_close")
+            has_adj = adj_close is not None and not pd.isna(adj_close) and float(adj_close) > 0
+            close_cmp = float(adj_close) if has_adj else close
+            low_cmp = (
+                float(row["low"]) * (close_cmp / close)
+                if has_adj and close > 0
+                else float(row["low"])
+            )
+            atr_raw = (
+                float(row["atr_14"]) * (close / close_cmp)
+                if has_adj and close_cmp > 0
+                else float(row["atr_14"])
+            )
             reasons = []
-            if not close > ema50:
+            if not close_cmp > ema50:
                 reasons.append("close_not_above_ema50")
             if not mom20 > mom_min:
                 reasons.append("momentum_20_below_min")
-            if not (float(row["low"]) <= ema20 * 1.01 and close > ema20):
+            if not (low_cmp <= ema20 * 1.01 and close_cmp > ema20):
                 reasons.append("no_pullback_to_ema20")
             if not (rsi_min <= float(row["rsi_14"]) <= rsi_max):
                 reasons.append("rsi_out_of_band")
@@ -84,7 +99,7 @@ class SwingStrategy(BaseStrategy):
                 )
                 continue
             entry = close
-            stop = entry - atr_mult * float(row["atr_14"])
+            stop = entry - atr_mult * atr_raw
             target = entry + rr * (entry - stop)
             # confidence: heuristic rule-component score (never a guarantee)
             conf = 0.6
