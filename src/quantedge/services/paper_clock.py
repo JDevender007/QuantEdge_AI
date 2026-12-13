@@ -1,10 +1,15 @@
 """Paper clock runner (Phase 13 deployment): bounded or continuous polling.
 
 Each cycle: fetch bars (Yahoo in production CLI, injected fake in tests)
--> process only new bars through the paper service -> health snapshot ->
-optional state snapshot save. Feed failures are incidents; the clock
-aborts after max_consecutive_failures in a row. Ctrl-C (KeyboardInterrupt)
-stops gracefully and still writes reports + state.
+-> process only NEW bars per symbol through the paper service -> health
+snapshot -> optional state snapshot save. A symbol with no processed
+timestamp yet is PRIMED (ensemble history fed, only its latest bar
+processed) - never replayed from bar zero. This matters after a resume
+where only some symbols have processed timestamps.
+
+Feed/processing failures are incidents; the clock aborts after
+max_consecutive_failures in a row. Ctrl-C stops gracefully and still
+writes reports + state.
 """
 
 from __future__ import annotations
@@ -49,8 +54,8 @@ class PaperClockRunner:
             Path(output_dir) if output_dir else service.project_root / "reports" / "paper_trading"
         )
         self.processed_ts: dict[str, pd.Timestamp] = {}
-        self.primed = False
 
+    # -- snapshot persistence --
     def _save_snapshot(self) -> None:
         if not self.snapshot_path:
             return
@@ -58,7 +63,6 @@ class PaperClockRunner:
             "saved_at": datetime.now(UTC).isoformat(),
             "service": self.service.snapshot_state(),
             "processed_ts": {s: str(t) for s, t in self.processed_ts.items()},
-            "primed": self.primed,
         }
         self.snapshot_path.parent.mkdir(parents=True, exist_ok=True)
         self.snapshot_path.write_text(json.dumps(state, indent=2, default=str), encoding="utf-8")
@@ -71,8 +75,37 @@ class PaperClockRunner:
         self.processed_ts = {
             s: pd.Timestamp(t) for s, t in (state.get("processed_ts") or {}).items()
         }
-        self.primed = bool(state.get("primed", False))
         return True
+
+    # -- per-cycle processing --
+    def _collect_events(self, fetched: dict) -> tuple[list[tuple], dict[str, pd.DataFrame]]:
+        """Prime unseen symbols (latest bar only) + collect new bars for seen ones.
+
+        Returns (events[(ts, symbol, idx)], features_cache). Ensemble
+        providers are fed all prior bars (history only, signals discarded)
+        for unseen symbols so their sequence state is warm.
+        """
+        events: list[tuple] = []
+        features_cache: dict[str, pd.DataFrame] = {}
+        for symbol, bars in fetched.items():
+            frame = bars.sort_values("timestamp", kind="stable").reset_index(drop=True)
+            feats = self.service._build_features(frame)
+            features_cache[symbol] = feats
+            if not len(feats):
+                continue
+            if symbol not in self.processed_ts:
+                if self.service.ensemble_provider is not None:
+                    for j in range(len(feats) - 1):
+                        self.service.ensemble_provider.signals_at(feats, j)  # history only
+                last_idx = len(feats) - 1
+                events.append((pd.Timestamp(feats["timestamp"].iloc[last_idx]), symbol, last_idx))
+            else:
+                last_ts = self.processed_ts[symbol]
+                for idx, ts in enumerate(feats["timestamp"]):
+                    if pd.Timestamp(ts) > last_ts:
+                        events.append((pd.Timestamp(ts), symbol, idx))
+            self.processed_ts[symbol] = pd.Timestamp(feats["timestamp"].iloc[-1])
+        return sorted(events), features_cache
 
     def run(self) -> dict:
         run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")
@@ -86,20 +119,20 @@ class PaperClockRunner:
                     fetched = self.fetcher(self.service.symbols)
                     self.service._last_fetch_ok = True
                     self.service._last_fetch_error = None
-                except Exception as exc:  # feed interruption: incident, no crash
+                    events, features_cache = self._collect_events(fetched)
+                    for _ts, symbol, idx in events:
+                        self.service._process_bar(symbol, features_cache[symbol], idx)
+                    bars_processed = len(events)
+                except Exception as exc:  # feed or processing failure: incident, no crash
                     consecutive_failures += 1
                     self.service._last_fetch_ok = False
                     self.service._last_fetch_error = f"{type(exc).__name__}: {exc}"
                     self.service.record_incident(
-                        "feed_interruption",
+                        "clock_cycle_error",
                         {"cycle": cycle, "error": self.service._last_fetch_error},
                     )
                     cycle_reports.append(
-                        {
-                            "cycle": cycle,
-                            "status": "feed_interruption",
-                            "health": self.service.health(),
-                        }
+                        {"cycle": cycle, "status": "cycle_error", "health": self.service.health()}
                     )
                     if consecutive_failures >= self.max_consecutive_failures:
                         status = "aborted_feed_failures"
@@ -111,32 +144,6 @@ class PaperClockRunner:
                     continue
 
                 consecutive_failures = 0
-                if not self.primed:
-                    # Delegate first cycle to the service's priming path.
-                    self.service.run_live_cycles(lambda _s, f=fetched: f, cycles=1)
-                    self.primed = True
-                    for symbol, frame in fetched.items():
-                        if len(frame):
-                            self.processed_ts[symbol] = pd.Timestamp(frame["timestamp"].max())
-                    bars_processed = 1
-                else:
-                    bars_processed = 0
-                    events: list[tuple] = []
-                    features_cache: dict[str, pd.DataFrame] = {}
-                    for symbol, bars in fetched.items():
-                        frame = bars.sort_values("timestamp", kind="stable").reset_index(drop=True)
-                        feats = self.service._build_features(frame)
-                        features_cache[symbol] = feats
-                        last_ts = self.processed_ts.get(symbol)
-                        for idx, ts in enumerate(feats["timestamp"]):
-                            if last_ts is None or pd.Timestamp(ts) > last_ts:
-                                events.append((pd.Timestamp(ts), symbol, idx))
-                        if len(feats):
-                            self.processed_ts[symbol] = pd.Timestamp(feats["timestamp"].iloc[-1])
-                    for _ts, symbol, idx in sorted(events):
-                        self.service._process_bar(symbol, features_cache[symbol], idx)
-                        bars_processed += 1
-
                 health = self.service.health()
                 alerts = evaluate_alerts(
                     {"status": "fail" if health["kill_switch"]["active"] else "ok", "checks": []}

@@ -104,6 +104,27 @@ def pytest_approx(a):
     return _pytest.approx(a)
 
 
+def test_clock_primes_per_symbol_not_full_replay(tmp_path):
+    # Regression (2026-12-13 live crash): a resumed clock with processed_ts
+    # for only some symbols replayed full history for the rest and tripped
+    # the drawdown kill switch. Priming must process ONE bar per new symbol.
+    service = _service(tmp_path)
+    frames = {"TEST": _bars()}
+    runner = PaperClockRunner(
+        service,
+        lambda _s: frames,
+        interval_seconds=0,
+        max_cycles=1,
+        sleep_fn=lambda _s: None,
+        output_dir=tmp_path / "reports",
+    )
+    summary = runner.run()
+    assert summary["status"] == "completed"
+    # exactly one bar processed for the single symbol (the latest), not 160
+    assert summary["cycle_reports"][0]["bars_processed"] == 1
+    assert len(service.equity_rows) == 1
+
+
 def test_clock_feed_failure_aborts_after_limit(tmp_path):
     service = _service(tmp_path)
 
@@ -121,7 +142,7 @@ def test_clock_feed_failure_aborts_after_limit(tmp_path):
     )
     summary = runner.run()
     assert summary["status"] == "aborted_feed_failures"
-    assert any(i["type"] == "feed_interruption" for i in service.incidents)
+    assert any(i["type"] in ("feed_interruption", "clock_cycle_error") for i in service.incidents)
 
 
 def test_optuna_tiny_search():

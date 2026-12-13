@@ -167,6 +167,28 @@ def test_bracket_timeout_force_exit():
     assert broker.closed_trades and broker.closed_trades[0]["pnl_inr"] is not None
 
 
+def test_manager_survives_externally_cancelled_stop():
+    # Regression (live paper-clock crash 2026-12-13): kill switch cancelled
+    # protective orders; trailing-stop modify on a CANCELLED order raised.
+    broker = _broker()
+    manager = OrderManager(broker, RiskEngine(), trailing_start_r=1.0, trailing_atr_mult=2.0)
+    manager.submit_signal(_signal(), _ctx(broker))
+    broker.on_bar("TEST", _bar(0, o=100.0, h=101.0, lo=99.0, c=100.0))
+    manager.on_bar("TEST", _bar(0, o=100.0, h=101.0, lo=99.0, c=100.0))
+    bracket = next(iter(manager.brackets.values()))
+    assert bracket.status == "OPEN"
+    broker.cancel_order(bracket.stop_order_id)  # e.g. kill-switch cancellation
+    # next bar: trailing logic must not touch the cancelled order
+    broker.on_bar("TEST", _bar(1, o=104.0, h=105.0, lo=103.0, c=104.0))
+    events = manager.on_bar(
+        "TEST",
+        _bar(1, o=104.0, h=105.0, lo=103.0, c=104.0),
+        feature_row={"atr_14": 2.0},
+    )
+    assert bracket.status == "CANCELLED"
+    assert any(e["type"] == "BRACKET_CANCELLED" for e in events)
+
+
 def test_reconciliation_ok_and_tamper_detected():
     broker = _broker()
     broker.place_order("c1", "TEST", "buy", 10, "MARKET", timestamp=TS)

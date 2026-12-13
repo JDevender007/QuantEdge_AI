@@ -57,6 +57,18 @@ Reports + JSONL journals: `reports/paper_trading/paper_<run>_report.{json,md}`.
   real-time feed. Latency is fetch-cycle granularity, not measured ms.
 - Costs/slippage are the Phase 10 configurable assumptions.
 
+## Live clock status (2026-12-13)
+
+The paper clock is **running** in Docker (`quantedge-paper`, compose
+`paper` profile, hourly interval, `--cycles 0` continuous, `--resume`
+from the bind-mounted state snapshot). First live start exposed two bugs, both fixed + regression
+tested: (1) resume priming treated missing per-symbol timestamps as
+"process all history", replaying full history and legitimately tripping
+the drawdown kill switch — priming is now per-symbol (latest bar only
+for unseen symbols); (2) trailing-stop modification crashed on orders
+cancelled by the kill switch — bracket handling now guards cancelled
+orders. Container health is `healthy`, monitoring `ok`.
+
 ## Operational protocol (8–12 weeks)
 
 The system above is the machinery; the calendar evaluation cannot be

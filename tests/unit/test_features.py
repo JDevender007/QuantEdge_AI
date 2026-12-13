@@ -141,6 +141,21 @@ def test_registry_matches_output_columns():
     assert produced_wo == registry_names - MARKET_FEATURES
 
 
+def test_adj_log_ret_split_safe():
+    # 2:1 split on day 3: raw close halves, adjusted close is flat.
+    df = _series(30)
+    df.loc[2:, "close"] = df.loc[2:, "close"] / 2
+    df.loc[2:, "open"] = df.loc[2:, "open"] / 2
+    df.loc[2:, "high"] = df.loc[2:, "high"] / 2
+    df.loc[2:, "low"] = df.loc[2:, "low"] / 2
+    # adj_close stays as the original (pre-split) series in _series
+    out = build_features(df)
+    # adjusted return equals the original (pre-split) series' return that day
+    expected_adj = float(np.log(df["adj_close"].iloc[2] / df["adj_close"].iloc[1]))
+    assert out["adj_log_ret_1"].iloc[2] == pytest.approx(expected_adj, abs=1e-9)
+    assert out["log_ret_1"].iloc[2] < -0.5  # raw return shows the split drop
+
+
 def test_benchmark_features_values():
     df = _series(120, "up")
     bench = _series(120, "up")

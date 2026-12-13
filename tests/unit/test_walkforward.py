@@ -59,7 +59,7 @@ def test_walk_forward_runs_on_synthetic_panel(tmp_path):
     store = ParquetStore(tmp_path)
     store.save_processed(frame, "TEST", "1d", "fixture", datetime(2025, 1, 1, tzinfo=UTC))
     features = build_features(frame, benchmark=None, frequency="1d")
-    save_feature_dataset(features, "TEST", "1d", tmp_path, version="v2")
+    save_feature_dataset(features, "TEST", "1d", tmp_path, version="v3")
     cfg = LabelConfig()
     generate_and_save(frame, tmp_path, cfg)
 

@@ -135,7 +135,7 @@ class OrderManager:
                     {"type": "ORDER_CANCELLED", "order_id": order.order_id, "reason": reason}
                 )
         for bracket in self.brackets.values():
-            if bracket.status == "PENDING_ENTRY":
+            if bracket.status in ("PENDING_ENTRY", "OPEN"):
                 bracket.status = "CANCELLED"
         return count
 
@@ -205,6 +205,18 @@ class OrderManager:
                 bracket.status = "CLOSED"
                 events.append(
                     {"type": "BRACKET_CLOSED", "client_order_id": client_id, "exit": "TAKE_PROFIT"}
+                )
+                continue
+            if stop_order.status == "CANCELLED" or target_order.status == "CANCELLED":
+                # externally cancelled (e.g. kill switch): never modify dead orders
+                bracket.status = "CANCELLED"
+                events.append(
+                    {
+                        "type": "BRACKET_CANCELLED",
+                        "client_order_id": client_id,
+                        "stop_status": stop_order.status,
+                        "target_status": target_order.status,
+                    }
                 )
                 continue
             bracket.holding_bars += 1

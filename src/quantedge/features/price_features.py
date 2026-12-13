@@ -15,6 +15,13 @@ def add_price_features(df: pd.DataFrame) -> pd.DataFrame:
 
     for n in (1, 3, 5, 10, 20):
         out[f"log_ret_{n}"] = np.log(close / close.shift(n))
+    # Split/dividend-adjusted returns (v3): adj_close removes corporate-action
+    # jumps. The adjustment factor between consecutive bars is known at the
+    # later bar (ex-date), so adj returns are causal. Falls back to raw close
+    # per-row where adj_close is missing.
+    adj_src = out["adj_close"].astype(float).fillna(close) if "adj_close" in out.columns else close
+    for n in (1, 3, 5, 10, 20):
+        out[f"adj_log_ret_{n}"] = np.log(adj_src / adj_src.shift(n))
     out["gap_1"] = open_ / close.shift(1) - 1.0
     price_range = high - low
     out["hl_range_pct"] = price_range / close

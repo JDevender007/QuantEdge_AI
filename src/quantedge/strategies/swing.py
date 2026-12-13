@@ -58,10 +58,17 @@ class SwingStrategy(BaseStrategy):
             if any(pd.isna(row.get(c)) for c in needed):
                 continue  # warmup: no signal, no rejection record spam
             close, ema50, ema20 = float(row["close"]), float(row["ema_50"]), float(row["ema_20"])
+            # Split-safe momentum when adjusted returns are available (v3+).
+            mom20 = row.get("adj_log_ret_20")
+            mom20 = (
+                float(mom20)
+                if mom20 is not None and not pd.isna(mom20)
+                else float(row["momentum_20"])
+            )
             reasons = []
             if not close > ema50:
                 reasons.append("close_not_above_ema50")
-            if not float(row["momentum_20"]) > mom_min:
+            if not mom20 > mom_min:
                 reasons.append("momentum_20_below_min")
             if not (float(row["low"]) <= ema20 * 1.01 and close > ema20):
                 reasons.append("no_pullback_to_ema20")
@@ -81,7 +88,7 @@ class SwingStrategy(BaseStrategy):
             target = entry + rr * (entry - stop)
             # confidence: heuristic rule-component score (never a guarantee)
             conf = 0.6
-            if float(row["momentum_20"]) > 2 * mom_min:
+            if mom20 > 2 * mom_min:
                 conf += 0.1
             if rsi_min + 5 <= float(row["rsi_14"]) <= rsi_max - 5:
                 conf += 0.1

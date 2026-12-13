@@ -4,7 +4,7 @@ Research-driven algorithmic trading research platform for Indian equity
 markets (NSE / BSE), base currency INR. Initial research capital ₹20,000
 (max ₹25,000 in Phase 1 config validation).
 
-> **Status: Phases 1–13 + improvement cycles 1–3 complete (163 tests pass).**
+> **Status: Phases 1–13 + improvement cycles 1–3 complete (166 tests pass); paper clock running in Docker.**
 > Full stack: data (10y, NIFTY-50) → features v2 (+VIX) → labels → ML/deep/
 > ensemble/walk-forward → strategies → risk engine → event backtester →
 > paper broker/service → Kite adapter (non-live) → Docker deployment.

@@ -29,8 +29,14 @@ class PositionalStrategy(BaseStrategy):
         if not {"ema_100", "momentum_60"} <= set(df.columns):
             df = build_features(df, benchmark=self._benchmark, frequency="1d")
         close = df["close"].astype(float)
-        df["momentum_60"] = close / close.shift(60) - 1.0
-        df["ema_100"] = close.ewm(span=100, adjust=False, min_periods=100).mean()
+        # Split-safe trend/momentum from adjusted close when available;
+        # execution prices themselves stay raw (entry_ref) in signals.
+        adj_series = (
+            df["adj_close"].astype(float).fillna(close) if "adj_close" in df.columns else close
+        )
+        df["adj_close_cmp"] = adj_series
+        df["momentum_60"] = adj_series / adj_series.shift(60) - 1.0
+        df["ema_100"] = adj_series.ewm(span=100, adjust=False, min_periods=100).mean()
         # Preserve point-in-time fundamental columns if the caller merged them in.
         fund_cols = [c for c in self.__class__.__dict__.get("_fund_cols", [])]
         if not fund_cols:
@@ -72,8 +78,12 @@ class PositionalStrategy(BaseStrategy):
             if any(pd.isna(row.get(c)) for c in needed):
                 continue
             close = float(row["close"])
+            close_cmp = row.get("adj_close_cmp")
+            close_cmp = (
+                float(close_cmp) if close_cmp is not None and not pd.isna(close_cmp) else close
+            )
             reasons = []
-            if not close > float(row["ema_100"]):
+            if not close_cmp > float(row["ema_100"]):
                 reasons.append("close_not_above_ema100")
             if not float(row["momentum_60"]) > mom_min:
                 reasons.append("momentum_60_below_min")

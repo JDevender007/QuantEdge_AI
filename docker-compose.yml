@@ -61,7 +61,7 @@ services:
       - ./data:/app/data
       - ./reports:/app/reports
     command: ["python", "-m", "quantedge", "paper", "clock", "--strategy", "swing",
-              "--capital", "100000", "--interval-seconds", "300", "--resume"]
+              "--capital", "100000", "--cycles", "0", "--interval-seconds", "3600", "--resume"]
 
 volumes:
   quantedge_pgdata:

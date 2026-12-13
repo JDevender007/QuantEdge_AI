@@ -79,6 +79,17 @@ FEATURE_REGISTRY: list[FeatureSpec] = [
     _spec("momentum_10", "price", "close_t/close_t-10 - 1", "10 bars"),
     _spec("momentum_20", "price", "close_t/close_t-20 - 1", "20 bars"),
     _spec("price_accel_5", "price", "log_ret_5 - log_ret_5.shift(5)", "10 bars"),
+    # split/dividend-adjusted returns (v3; causal - factor known at ex-date bars)
+    *[
+        _spec(
+            f"adj_log_ret_{n}",
+            "price",
+            f"log(adj_close_t/adj_close_t-{n}) split-safe (v3)",
+            f"{n} bars",
+            "approx (-0.3,0.3) daily",
+        )
+        for n in (1, 3, 5, 10, 20)
+    ],
     # technical
     *[_spec(f"sma_{w}", "technical", f"mean(close, {w})", f"{w} bars") for w in (20, 50, 200)],
     *[
