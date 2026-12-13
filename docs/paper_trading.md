@@ -67,7 +67,11 @@ tested: (1) resume priming treated missing per-symbol timestamps as
 the drawdown kill switch — priming is now per-symbol (latest bar only
 for unseen symbols); (2) trailing-stop modification crashed on orders
 cancelled by the kill switch — bracket handling now guards cancelled
-orders. Container health is `healthy`, monitoring `ok`.
+orders. Container health is `healthy`, monitoring `ok`. Since cycle 8
+the clock also persists incidents/journal/equity rows across restarts,
+appends a per-cycle journal (`paper_clock_<run_id>_cycles.jsonl`) during
+continuous runs, and finalizes snapshot + reports on SIGTERM
+(docs/improvement_cycle_8.md).
 
 ## Operational protocol (8–12 weeks)
 

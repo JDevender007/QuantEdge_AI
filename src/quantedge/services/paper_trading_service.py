@@ -330,6 +330,11 @@ class PaperTradingService:
             "last_closes": dict(self.last_closes),
             "day_start_equity": float(self._day_start_equity),
             "week_start_equity": float(self._week_start_equity),
+            # Audit trail must survive container restarts (8-12wk protocol):
+            # incidents, journal events and equity rows are part of state.
+            "incidents": list(self.incidents),
+            "journal": list(self.journal),
+            "equity_rows": [dict(r) for r in self.equity_rows],
         }
 
     def restore_state(self, state: dict) -> None:
@@ -338,6 +343,9 @@ class PaperTradingService:
         self.last_closes = {str(k): float(v) for k, v in (state.get("last_closes") or {}).items()}
         self._day_start_equity = float(state.get("day_start_equity", self._capital))
         self._week_start_equity = float(state.get("week_start_equity", self._capital))
+        self.incidents = list(state.get("incidents") or [])
+        self.journal = list(state.get("journal") or [])
+        self.equity_rows = list(state.get("equity_rows") or [])
         self.record_incident("state_restored", {"orders": len(self.broker.get_orders())})
 
     def generate_report(self) -> dict:

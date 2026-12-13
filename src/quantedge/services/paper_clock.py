@@ -14,7 +14,9 @@ writes reports + state.
 
 from __future__ import annotations
 
+import contextlib
 import json
+import signal
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -26,6 +28,12 @@ from quantedge.monitoring.alerts import evaluate_alerts
 from quantedge.services.paper_trading_service import PaperTradingService
 
 log = get_logger(__name__)
+
+
+def _handle_sigterm(_signum, _frame) -> None:
+    # Docker stop / supervisor termination: convert to KeyboardInterrupt so
+    # the runner finalizes (snapshot + reports) instead of dying abruptly.
+    raise KeyboardInterrupt
 
 
 class PaperClockRunner:
@@ -77,6 +85,20 @@ class PaperClockRunner:
         }
         return True
 
+    def _append_cycle_line(self, run_id: str, entry: dict) -> None:
+        """Durable per-cycle evidence during continuous runs (the session
+        report is only written when the run ends, which may be weeks)."""
+        try:
+            self.output_dir.mkdir(parents=True, exist_ok=True)
+            path = self.output_dir / f"paper_clock_{run_id}_cycles.jsonl"
+            with path.open("a", encoding="utf-8") as fh:
+                fh.write(
+                    json.dumps({"timestamp": datetime.now(UTC).isoformat(), **entry}, default=str)
+                    + "\n"
+                )
+        except OSError as exc:  # never crash the clock on journal IO
+            log.warning("cycle journal append failed: %s", exc)
+
     # -- per-cycle processing --
     def _collect_events(self, fetched: dict) -> tuple[list[tuple], dict[str, pd.DataFrame]]:
         """Prime unseen symbols (latest bar only) + collect new bars for seen ones.
@@ -113,6 +135,11 @@ class PaperClockRunner:
         consecutive_failures = 0
         status = "completed"
         cycle = 0
+        previous_sigterm = None
+        try:
+            previous_sigterm = signal.signal(signal.SIGTERM, _handle_sigterm)
+        except (ValueError, OSError, AttributeError):
+            previous_sigterm = None
         try:
             while self.max_cycles is None or cycle < self.max_cycles:
                 try:
@@ -131,9 +158,13 @@ class PaperClockRunner:
                         "clock_cycle_error",
                         {"cycle": cycle, "error": self.service._last_fetch_error},
                     )
-                    cycle_reports.append(
-                        {"cycle": cycle, "status": "cycle_error", "health": self.service.health()}
-                    )
+                    error_entry = {
+                        "cycle": cycle,
+                        "status": "cycle_error",
+                        "health": self.service.health(),
+                    }
+                    cycle_reports.append(error_entry)
+                    self._append_cycle_line(run_id, error_entry)
                     if consecutive_failures >= self.max_consecutive_failures:
                         status = "aborted_feed_failures"
                         break
@@ -148,16 +179,16 @@ class PaperClockRunner:
                 alerts = evaluate_alerts(
                     {"status": "fail" if health["kill_switch"]["active"] else "ok", "checks": []}
                 )
-                cycle_reports.append(
-                    {
-                        "cycle": cycle,
-                        "status": "ok",
-                        "bars_processed": int(bars_processed),
-                        "health": health,
-                        "alerts": alerts,
-                        "kill_switch_active": bool(health["kill_switch"]["active"]),
-                    }
-                )
+                ok_entry = {
+                    "cycle": cycle,
+                    "status": "ok",
+                    "bars_processed": int(bars_processed),
+                    "health": health,
+                    "alerts": alerts,
+                    "kill_switch_active": bool(health["kill_switch"]["active"]),
+                }
+                cycle_reports.append(ok_entry)
+                self._append_cycle_line(run_id, ok_entry)
                 if (cycle + 1) % self.save_every == 0:
                     self._save_snapshot()
                 cycle += 1
@@ -168,8 +199,14 @@ class PaperClockRunner:
             status = "stopped_by_user"
             self.service.record_incident("clock_stopped_by_user", {"cycles_completed": cycle})
 
+        if previous_sigterm is not None:
+            with contextlib.suppress(ValueError, OSError, AttributeError):
+                signal.signal(signal.SIGTERM, previous_sigterm)
         self._save_snapshot()
         outputs = self.service.write_outputs(self.output_dir, f"clock_{run_id}")
+        cycles_path = self.output_dir / f"paper_clock_{run_id}_cycles.jsonl"
+        if cycles_path.is_file():
+            outputs["cycles_journal"] = str(cycles_path)
         self.service.record_incident("clock_sessions_finished", {"status": status, "cycles": cycle})
         return {
             "run_id": run_id,

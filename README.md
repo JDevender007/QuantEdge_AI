@@ -4,7 +4,7 @@ Research-driven algorithmic trading research platform for Indian equity
 markets (NSE / BSE), base currency INR. Initial research capital ₹20,000
 (max ₹25,000 in Phase 1 config validation).
 
-> **Status: Phases 1–13 + improvement cycles 1–7 complete (173 tests pass); paper clock running in Docker.**
+> **Status: Phases 1–13 + improvement cycles 1–8 complete (175 tests pass); paper clock running in Docker.**
 > Full stack: data (10y PIT, NIFTY-50) → features v4 (adjusted, +VIX, +fundamentals) → labels → ML/deep/
 > ensemble/walk-forward → strategies → risk engine → event backtester →
 > paper broker/service → Kite adapter (non-live) → Docker deployment.
@@ -290,13 +290,13 @@ reports/       data_quality/, model_evaluation/, strategies/<id>_backtest_<run>.
 
 ## Next phase
 
-All 13 phases + improvement cycles 1–7 + point-in-time universe +
+All 13 phases + improvement cycles 1–8 + point-in-time universe +
 fundamentals are implemented — see docs/final_acceptance.md,
-docs/improvement_cycle_6.md, docs/improvement_cycle_7.md and
+docs/improvement_cycle_7.md, docs/improvement_cycle_8.md and
 docs/fundamentals.md.
 Next levers, in order: let the paper clock accumulate forward evidence
 (it is running in Docker now) — each must beat current baselines on
 untouched test data before any approval claim. Optuna (train/val only),
 adjusted-level features (v4) and exact NSE announcement dates are
 implemented; none produced a tradable edge
-(docs/improvement_cycle_4.md … docs/improvement_cycle_7.md).
+(docs/improvement_cycle_4.md … docs/improvement_cycle_8.md).

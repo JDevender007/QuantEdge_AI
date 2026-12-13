@@ -7,11 +7,12 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from quantedge.core.config import default_config_dir
 from quantedge.models.dataset import ExperimentData
 from quantedge.models.optuna_search import search_hyperparams
-from quantedge.services.paper_clock import PaperClockRunner
+from quantedge.services.paper_clock import PaperClockRunner, _handle_sigterm
 from quantedge.services.paper_trading_service import PaperTradingService
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -123,6 +124,61 @@ def test_clock_primes_per_symbol_not_full_replay(tmp_path):
     # exactly one bar processed for the single symbol (the latest), not 160
     assert summary["cycle_reports"][0]["bars_processed"] == 1
     assert len(service.equity_rows) == 1
+
+
+def test_clock_cycles_journal_and_incident_persistence(tmp_path):
+    # Continuous runs may last weeks: per-cycle evidence must hit disk every
+    # cycle (not only at session end), and incidents/journal/equity rows
+    # must survive snapshot restore across container restarts.
+    import json as _json
+
+    service = _service(tmp_path)
+    service.record_incident("review_marker", {"note": "cycle8"})
+    frames = {"TEST": _bars()}
+    snap = tmp_path / "clock_state.json"
+    out_dir = tmp_path / "reports"
+    runner = PaperClockRunner(
+        service,
+        lambda _s: frames,
+        interval_seconds=0,
+        max_cycles=2,
+        snapshot_path=snap,
+        sleep_fn=lambda _s: None,
+        output_dir=out_dir,
+    )
+    summary = runner.run()
+    cycles_files = sorted(out_dir.glob("paper_clock_*_cycles.jsonl"))
+    assert len(cycles_files) == 1
+    lines = cycles_files[0].read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 2
+    assert _json.loads(lines[0])["status"] == "ok"
+    assert summary["outputs"].get("cycles_journal") == str(cycles_files[0])
+
+    state = _json.loads(snap.read_text(encoding="utf-8"))
+    assert any(i.get("type") == "review_marker" for i in state["service"]["incidents"])
+    assert state["service"]["equity_rows"]
+
+    service2 = _service(tmp_path)
+    runner2 = PaperClockRunner(
+        service2,
+        lambda _s: frames,
+        interval_seconds=0,
+        max_cycles=1,
+        snapshot_path=snap,
+        sleep_fn=lambda _s: None,
+        output_dir=tmp_path / "reports2",
+    )
+    assert runner2.restore_snapshot_if_exists() is True
+    assert any(i.get("type") == "review_marker" for i in service2.incidents)
+    assert any(i.get("type") == "state_restored" for i in service2.incidents)
+    assert len(service2.equity_rows) >= 1
+
+
+def test_sigterm_handler_raises_keyboard_interrupt():
+    # docker stop sends SIGTERM; the handler must route into the graceful
+    # finalize path (snapshot + reports), not abrupt termination.
+    with pytest.raises(KeyboardInterrupt):
+        _handle_sigterm(15, None)
 
 
 def test_clock_feed_failure_aborts_after_limit(tmp_path):
