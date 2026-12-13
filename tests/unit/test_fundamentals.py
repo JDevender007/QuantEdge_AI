@@ -8,6 +8,7 @@ import pandas as pd
 import pytest
 
 from quantedge.fundamentals.features import build_fundamental_features
+from quantedge.fundamentals.nse_filings import parse_result_announcements
 from quantedge.fundamentals.screener import parse_screener_tables
 from quantedge.strategies.positional import PositionalStrategy
 
@@ -128,6 +129,105 @@ def test_pit_announcement_lag():
     # Mar 5 2025: Dec 2024 quarter announced ~Mar 1 2025 -> YoY vs Dec 2023 = +32%
     assert feats["fund_sales_growth_yoy_q"].iloc[2] == pytest.approx(0.32)
     assert feats["fund_eps_growth_yoy_q"].iloc[2] == pytest.approx(0.32)
+
+
+def test_parse_result_announcements_exact_dates():
+    payload = [
+        {
+            "desc": "Financial Result Updates",
+            "attchmntText": (
+                "Reliance Industries Limited has submitted to the Exchange, "
+                "the financial results for the period ended December 31, 2024."
+            ),
+            "sort_date": "2025-01-16 19:25:42",
+        },
+        {
+            "desc": "Financial Result Updates",
+            "attchmntText": ("financial results for the period ended December 31, 2024"),
+            "sort_date": "2025-01-17 10:00:00",
+        },
+        {
+            "desc": "Board Meeting Intimation",
+            "attchmntText": "period ended September 30, 2024",
+            "sort_date": "2024-10-01 09:00:00",
+        },
+        {
+            "desc": "Financial Result Updates",
+            "attchmntText": "financial results for period ended 30 June 2024",
+            "an_dt": "19-Jul-2024 19:16:04",
+        },
+        {
+            "desc": "Outcome of Board Meeting",
+            "attchmntText": (
+                "Please find attached unaudited financial results for the "
+                "quarter ended September 30, 2025."
+            ),
+            "sort_date": "2025-10-17 18:30:00",
+        },
+        {
+            "desc": "Intimation of Board Meeting",
+            "attchmntText": (
+                "A meeting of the Board of Directors is scheduled to be held "
+                "on October 17, 2025, inter alia, to consider and approve the "
+                "unaudited financial results for the quarter ended September 30, 2025."
+            ),
+            "sort_date": "2025-10-10 09:00:00",
+        },
+    ]
+    found = parse_result_announcements(payload)
+    assert found[date(2024, 12, 31)] == datetime(2025, 1, 16, 13, 55, 42, tzinfo=UTC)
+    assert found[date(2024, 6, 30)] == datetime(2024, 7, 19, 13, 46, 4, tzinfo=UTC)
+    assert found[date(2025, 9, 30)] == datetime(2025, 10, 17, 13, 0, 0, tzinfo=UTC)
+    assert date(2024, 9, 30) not in found
+
+
+def test_actual_announcement_date_overrides_sixty_day_lag():
+    quarterly = pd.DataFrame(
+        [
+            {
+                "symbol": "TEST",
+                "period_end": pd.Timestamp("2023-12-31"),
+                "sales": 100.0,
+                "operating_profit": 20.0,
+                "net_profit": 10.0,
+                "eps": 5.0,
+            },
+            {
+                "symbol": "TEST",
+                "period_end": pd.Timestamp("2024-03-31"),
+                "sales": 100.0,
+                "operating_profit": 30.0,
+                "net_profit": 15.0,
+                "eps": 7.5,
+            },
+        ]
+    )
+    annual = pd.DataFrame(
+        columns=["symbol", "period_end", "sales", "operating_profit", "net_profit", "eps"]
+    )
+    bars = pd.Series(pd.to_datetime(["2024-05-01", "2024-05-15"], utc=True))
+    announcement_dates = {date(2024, 3, 31): datetime(2024, 5, 10, tzinfo=UTC)}
+    feats = build_fundamental_features(
+        bars, quarterly, annual, announcement_dates=announcement_dates
+    )
+    # Before the actual filing: Dec quarter (op margin 0.20).
+    assert feats["fund_op_margin_q"].iloc[0] == pytest.approx(0.20)
+    # After the actual filing (but before period_end + 60d = May 30): Mar quarter.
+    assert feats["fund_op_margin_q"].iloc[1] == pytest.approx(0.30)
+
+
+def test_announcement_before_period_end_falls_back():
+    # A parsed "announcement" dated before period_end is impossible
+    # (comparative-period mention) and must not leak: +60d fallback applies.
+    quarterly = _quarterly().iloc[:2].copy()
+    annual = pd.DataFrame(
+        columns=["symbol", "period_end", "sales", "operating_profit", "net_profit", "eps"]
+    )
+    bars = pd.Series(pd.to_datetime(["2024-05-15"], utc=True))
+    bad_dates = {date(2024, 3, 31): datetime(2024, 3, 1, tzinfo=UTC)}
+    feats = build_fundamental_features(bars, quarterly, annual, announcement_dates=bad_dates)
+    # Mar-2024 quarter only usable from May 30 (+60d): bar still sees Dec (0.20).
+    assert feats["fund_op_margin_q"].iloc[0] == pytest.approx(0.20)
 
 
 def test_positional_fundamental_filter():

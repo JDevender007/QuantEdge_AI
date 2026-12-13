@@ -24,7 +24,9 @@ def fetch_fundamentals(
         session_get = requests.get
     quarterly_parts: list[pd.DataFrame] = []
     annual_parts: list[pd.DataFrame] = []
+    date_rows: list[dict] = []
     failures: dict[str, str] = {}
+    nse_failures: dict[str, str] = {}
     for symbol in symbols:
         try:
             q, a = fetch_screener_company(symbol, session_get)
@@ -35,6 +37,18 @@ def fetch_fundamentals(
         except ProviderError as exc:
             failures[symbol] = str(exc)
             log.warning("fundamentals fetch failed for %s: %s", symbol, exc)
+        # Exact NSE filing announcement dates (falls back to +60d lag in features)
+        try:
+            from quantedge.fundamentals.nse_filings import fetch_result_dates
+
+            dates = fetch_result_dates(symbol, session_get=session_get)
+            for period_end, announced in sorted(dates.items()):
+                date_rows.append(
+                    {"symbol": symbol, "period_end": period_end, "announced_at": announced}
+                )
+        except Exception as exc:  # recorded per symbol, never silent
+            nse_failures[symbol] = f"{type(exc).__name__}: {exc}"
+            log.warning("NSE result-date fetch failed for %s: %s", symbol, exc)
         if delay_seconds:
             time.sleep(delay_seconds)
     external = Path(data_dir) / "external"
@@ -57,14 +71,23 @@ def fetch_fundamentals(
     )
     q_df.to_parquet(q_path, engine="pyarrow", index=False)
     a_df.to_parquet(a_path, engine="pyarrow", index=False)
+    dates_path = external / "fundamentals_announcement_dates.parquet"
+    dates_df = pd.DataFrame(date_rows, columns=["symbol", "period_end", "announced_at"])
+    dates_df.to_parquet(dates_path, engine="pyarrow", index=False)
     return {
         "symbols_requested": len(symbols),
         "symbols_failed": failures,
+        "nse_date_failures": nse_failures,
+        "announcement_date_rows": int(len(dates_df)),
+        "announcement_dates_path": str(dates_path),
         "quarterly_rows": int(len(q_df)),
         "annual_rows": int(len(a_df)),
         "quarterly_path": str(q_path),
         "annual_path": str(a_path),
-        "note": "announcement lag +60d after period_end (conservative)",
+        "note": (
+            "actual NSE result-filing dates where parsed; "
+            "missing periods fall back to period_end + 60d"
+        ),
     }
 
 
@@ -94,6 +117,12 @@ def build_fundamental_feature_files(
 ) -> list[dict]:
     base = Path(data_dir)
     quarterly, annual = load_fundamentals(base)
+    dates_path = base / "external" / "fundamentals_announcement_dates.parquet"
+    all_dates = (
+        pd.read_parquet(dates_path, engine="pyarrow")
+        if dates_path.is_file()
+        else pd.DataFrame(columns=["symbol", "period_end", "announced_at"])
+    )
     results = []
     for symbol in symbols:
         bars_path = (
@@ -105,7 +134,14 @@ def build_fundamental_feature_files(
         bars = pd.read_parquet(bars_path, engine="pyarrow")[["timestamp"]]
         q = quarterly[quarterly["symbol"] == symbol] if not quarterly.empty else quarterly
         a = annual[annual["symbol"] == symbol] if not annual.empty else annual
-        feats = build_fundamental_features(bars["timestamp"], q, a)
+        ann_dates = None
+        if not all_dates.empty:
+            sub = all_dates[all_dates["symbol"] == symbol]
+            ann_dates = {
+                pd.Timestamp(r.period_end).date(): pd.Timestamp(r.announced_at)
+                for r in sub.itertuples()
+            } or None
+        feats = build_fundamental_features(bars["timestamp"], q, a, announcement_dates=ann_dates)
         out = pd.DataFrame(
             {"timestamp": bars["timestamp"].reset_index(drop=True), "symbol": symbol}
         )

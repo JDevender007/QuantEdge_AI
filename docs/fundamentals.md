@@ -8,11 +8,17 @@
   failures are renamed/delisted slugs (HPCL, LTIM, TATAMOTORS, ZOMATO,
   INFRATEL, IBULHSGFIN, ULTRATECH, HINDUNILVR.NCBBS) recorded in the fetch
   report — those symbols simply have no fundamental features.
-- **Availability (anti-leakage):** results become usable **period_end + 60
-  days** for both quarterly and annual filings (`fundamentals/features.py`).
-  Actual filings are usually earlier; 60d is the conservative outer bound
-  (quarterly due ≤45d, annual ≤60d under LODR timelines). Late filings
-  beyond 60d would still leak — a stated approximation, recorded here.
+- **Availability (anti-leakage):** since cycle 6, results become usable at
+  the **actual NSE filing timestamp** parsed from official
+  financial-result announcements (`fundamentals/nse_filings.py`;
+  4,325 dates, 77 symbols, zero fetch failures; 87.8% of quarterly and
+  83.8% of annual Screener periods matched, median lags 31d/46d).
+  Board-meeting intimations are excluded and announcements dated before
+  period_end are rejected. Unmatched periods fall back to the
+  conservative **period_end + 60 days** (quarterly due ≤45d, annual ≤60d
+  under LODR timelines) — late filings beyond 60d would leak under the
+  fallback, which is why actual dates matter (42 annual periods,
+  mostly COVID-era, were filed >60d after period end).
 - **Coverage:** quarterly table visible from Sep 2023 (13 quarters), so
   quarterly features exist only from ~Nov 2023 announcements; annual
   table spans Mar 2015–2026, giving long history from 2017 announcements.
@@ -39,6 +45,10 @@ but remain below the always-long majority baseline in a bull test
 window, and walk-forward pooled sims got no better. **Fundamentals
 add a small validation-log-loss gain and no tradable edge.**
 
+Cycle 6 replaced the +60d availability lag with actual NSE filing
+dates where parsed (see docs/improvement_cycle_6.md): ML/WF/positional
+reruns were materially unchanged (positional PF 1.06, still disabled).
+
 ## Limitations
 
 - Screener history depth (13 quarters visible) caps quarterly features;
@@ -47,4 +57,5 @@ add a small validation-log-loss gain and no tradable edge.**
   have gaps; TMPV/ETERNAL pages cover recent economics only.
 - Values are as-displayed consolidated figures (Rs crores); restatements
   are not tracked (Screener shows restated history — a mild
-  lookahead channel vs original filings, bounded by the 60d lag).
+  lookahead channel vs original filings, bounded by the announcement
+  date now applied).
