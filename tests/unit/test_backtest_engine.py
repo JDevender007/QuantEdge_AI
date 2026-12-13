@@ -158,6 +158,35 @@ def test_pit_signal_gating():
     assert kept[0].bar_index == 0
 
 
+def test_engine_trailing_stop_uses_raw_scale_atr():
+    # adj_close = 2x raw close (adjustment factor 0.5); atr_14 is on the
+    # adjusted scale (4.0) -> raw ATR = 2.0. Trailing stop must be
+    # close - 2*2.0 = 101 (not 105 - 2*4.0 = 97).
+    bars = _bars(
+        [
+            (100, 101, 99, 100, 100_000),
+            (100, 106, 99, 105, 100_000),
+            (104, 105, 100, 102, 100_000),
+            (102, 103, 101, 102, 100_000),
+        ]
+    )
+    bars["adj_close"] = bars["close"] * 2
+    bars["atr_14"] = 4.0
+    bt = EventDrivenBacktester(
+        bars_by_symbol={"TEST": bars},
+        signals_by_symbol={"TEST": [_sig()]},
+        risk_engine=RiskEngine(),
+        portfolio=Portfolio(100_000.0),
+        cost_config=CostConfig(),
+        mode="delivery",
+        trailing_start_r=1.0,
+        trailing_atr_mult=2.0,
+    )
+    out = bt.run()
+    assert out["trades"][0]["exit_reason"] == "STOP_LOSS"
+    assert out["trades"][0]["exit_price"] == pytest.approx(101.0)
+
+
 def test_metrics_on_simple_curve():
     eq = pd.DataFrame(
         {

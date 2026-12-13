@@ -105,6 +105,11 @@ def simulate_daily_trades(
                 break
             if trailing_start_r is not None and atr_col in df.columns:
                 atr_val = float(df[atr_col].iloc[k]) if not pd.isna(df[atr_col].iloc[k]) else 0.0
+                # Convert adjusted-scale ATR to raw scale when adj_close present.
+                if atr_val > 0 and "adj_close" in df.columns:
+                    _adj = df["adj_close"].iloc[k]
+                    if _adj is not None and not pd.isna(_adj) and float(_adj) > 0 and close > 0:
+                        atr_val = atr_val * (close / float(_adj))
                 if atr_val > 0:
                     if sig.direction == 1 and (close - entry_price) >= trailing_start_r * risk:
                         dynamic_stop = max(dynamic_stop, close - trailing_atr_mult * atr_val)

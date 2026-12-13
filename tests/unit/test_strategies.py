@@ -202,6 +202,26 @@ def test_intraday_orb_signal_and_forced_exit():
     assert trades and trades[0]["entry_price"] == 104  # next bar open
 
 
+def test_prototype_trailing_stop_uses_raw_scale_atr():
+    # adj_close = 2x raw; atr_14=4 (adjusted scale) -> raw ATR 2.0.
+    # After bar1 close 105 (>= entry100 + 1R on risk 4), stop trails to
+    # max(96, 105 - 2*2.0) = 101; bar2 low 100 triggers it.
+    bars = _daily_bars([100, 100, 102, 100])
+    bars["close"].iloc[1] = 105
+    bars["high"].iloc[1] = 106
+    bars["adj_close"] = bars["close"] * 2
+    bars["atr_14"] = 4.0
+    trades = simulate_daily_trades(
+        bars,
+        [_sig(0, 100, 96, 120)],
+        cost_per_side=0.0,
+        trailing_start_r=1.0,
+        trailing_atr_mult=2.0,
+    )
+    assert trades[0]["exit_reason"] == "STOP_LOSS"
+    assert trades[0]["exit_price"] == pytest.approx(101.0)
+
+
 def test_positional_disabled_by_default_config():
     from quantedge.core.config import default_config_dir
 

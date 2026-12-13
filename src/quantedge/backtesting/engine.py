@@ -285,6 +285,15 @@ class EventDrivenBacktester:
                 # trailing stop update at close (applies next bar)
                 if self.trailing_start_r is not None and self.atr_col in df.columns:
                     atr_val = df[self.atr_col].iloc[idx]
+                    # ATR may be on the adjusted scale (features v4): convert to raw.
+                    if "adj_close" in df.columns:
+                        _adj = df["adj_close"].iloc[idx]
+                        if _adj is not None and not pd.isna(_adj) and float(_adj) > 0 and close > 0:
+                            atr_val = (
+                                float(atr_val) * (close / float(_adj))
+                                if atr_val is not None and not pd.isna(atr_val)
+                                else atr_val
+                            )
                     if atr_val is not None and not pd.isna(atr_val) and float(atr_val) > 0:
                         risk = abs(pos.entry_price - pos.stop_ref)
                         if (
