@@ -80,6 +80,8 @@ compressed honestly inside a development session. Required protocol
 before any live consideration: run `paper live` continuously (scheduler
 is Phase 13 deployment) for **8–12 weeks**, reviewing daily reports,
 reconciliation status, incident log, and realized-vs-simulated fill
-drift weekly. Any unexplained mismatch, repeated feed failure, or
+drift weekly. Since cycle 9, `quantedge paper review` generates that
+weekly evidence summary (cycles journals + snapshot) as JSON + markdown
+(`docs/improvement_cycle_9.md`). Any unexplained mismatch, repeated feed failure, or
 kill-switch trip pauses the evaluation clock until root-caused.
 No Phase 11 result in this repo should be read as completing that period.

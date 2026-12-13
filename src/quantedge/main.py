@@ -1019,6 +1019,22 @@ def _cmd_paper_report(args) -> int:
     return 0
 
 
+def _cmd_paper_review(args) -> int:
+    root = _project_root()
+    reports_dir = args.reports_dir or (root / "reports" / "paper_trading")
+    snapshot_path = args.snapshot_path or (reports_dir / "clock_state.json")
+    try:
+        from quantedge.services.paper_review import write_review
+
+        md_path, summary = write_review(reports_dir, snapshot_path)
+    except Exception as exc:
+        print(f"PAPER ERROR: {exc}", file=sys.stderr)
+        return 2
+    summary["review_md"] = str(md_path)
+    print(json.dumps(summary, indent=2, default=str))
+    return 0
+
+
 def _cmd_paper_drill(args) -> int:
     root = _project_root()
     config_dir = _resolve_config_dir(args)
@@ -1535,6 +1551,11 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument("--cycles", type=int, default=2)
     pl.add_argument("--research-override", action="store_true")
     paper_sub.add_parser("report", help="print latest paper session report JSON")
+    prev = paper_sub.add_parser(
+        "review", help="summarize forward paper-clock evidence (weekly review)"
+    )
+    prev.add_argument("--reports-dir", type=Path, default=None)
+    prev.add_argument("--snapshot-path", type=Path, default=None)
     pc = paper_sub.add_parser(
         "clock", help="continuous paper clock (bounded by --cycles; 0 = infinite)"
     )
@@ -1688,6 +1709,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_paper_live(args)
         if args.paper_command == "report":
             return _cmd_paper_report(args)
+        if args.paper_command == "review":
+            return _cmd_paper_review(args)
         if args.paper_command == "drill":
             return _cmd_paper_drill(args)
         if args.paper_command == "clock":
