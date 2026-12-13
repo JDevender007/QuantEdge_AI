@@ -290,7 +290,7 @@ reports/       data_quality/, model_evaluation/, strategies/<id>_backtest_<run>.
 
 ## Next phase
 
-All 13 phases + improvement cycles 1–23 + point-in-time universe +
+All 13 phases + improvement cycles 1–24 + point-in-time universe +
 fundamentals are implemented — see docs/final_acceptance.md,
 docs/improvement_cycle_19.md, docs/improvement_cycle_20.md and
 docs/fundamentals.md.
