@@ -85,7 +85,7 @@ Status key: **Done** = implemented + tested with evidence ·
 | Regulatory compliance review | Done (review) | `docs/compliance_checklist.md` — live stays OFF while items open |
 | Docker deployment | Done | Slim image built (2.12 GB), compose stack smoked on PG17 |
 | Complete documentation | Done | README + docs/ (architecture, data, models, strategies, risk, backtesting, broker, compliance, deployment, paper, final acceptance) |
-| Automated test suite | Done | **184 passed, 1 skipped** (PG-gated; PG verified separately) |
+| Automated test suite | Done | **187 passed, 1 skipped** (PG-gated; PG verified separately) |
 | Reproducible final research reports | Done | `reports/{data_quality,model_evaluation,strategies,backtests,paper_trading}` + `experiments/results/` (git-ignored artifacts) |
 
 ## Improvement cycle (post-Phase 13): 1y → 5y data

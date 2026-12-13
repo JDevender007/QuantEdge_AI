@@ -1,0 +1,111 @@
+{
+  "cost_bps_per_side": 25.0,
+  "fit_rows": 53404,
+  "cal_rows": 13719,
+  "splits": {
+    "val": {
+      "raw": {
+        "log_loss": 1.2198,
+        "balanced_accuracy": 0.3961,
+        "ece_p_tp": 0.1421,
+        "event_net": {
+          "signals": 3018,
+          "trades": 739,
+          "profit_factor": 0.8003527944020514,
+          "expectancy_bps": -41.4,
+          "win_rate": 0.42219215155615697
+        }
+      },
+      "sigmoid": {
+        "log_loss": 0.9327,
+        "balanced_accuracy": 0.3334,
+        "ece_p_tp": 0.0324,
+        "event_net": {
+          "signals": 6,
+          "trades": 5,
+          "profit_factor": 2.1356456222809945,
+          "expectancy_bps": 138.8,
+          "win_rate": 0.6
+        },
+        "event_net_ev_filtered": {
+          "signals": 6,
+          "trades": 5,
+          "profit_factor": 2.1356456222809945,
+          "expectancy_bps": 138.8,
+          "win_rate": 0.6
+        }
+      },
+      "isotonic": {
+        "log_loss": 0.9403,
+        "balanced_accuracy": 0.3333,
+        "ece_p_tp": 0.0348,
+        "event_net": {
+          "signals": 2,
+          "trades": 2,
+          "profit_factor": 0.0,
+          "expectancy_bps": -322.4,
+          "win_rate": 0.0
+        },
+        "event_net_ev_filtered": {
+          "signals": 2,
+          "trades": 2,
+          "profit_factor": 0.0,
+          "expectancy_bps": -322.4,
+          "win_rate": 0.0
+        }
+      }
+    },
+    "test": {
+      "raw": {
+        "log_loss": 1.242,
+        "balanced_accuracy": 0.4383,
+        "ece_p_tp": 0.0704,
+        "event_net": {
+          "signals": 5037,
+          "trades": 1258,
+          "profit_factor": 0.8326241713188873,
+          "expectancy_bps": -32.8,
+          "win_rate": 0.41573926868044514
+        }
+      },
+      "sigmoid": {
+        "log_loss": 0.8975,
+        "balanced_accuracy": 0.3338,
+        "ece_p_tp": 0.065,
+        "event_net": {
+          "signals": 200,
+          "trades": 63,
+          "profit_factor": 0.6587406496315951,
+          "expectancy_bps": -73.9,
+          "win_rate": 0.38095238095238093
+        },
+        "event_net_ev_filtered": {
+          "signals": 200,
+          "trades": 63,
+          "profit_factor": 0.6587406496315951,
+          "expectancy_bps": -73.9,
+          "win_rate": 0.38095238095238093
+        }
+      },
+      "isotonic": {
+        "log_loss": 0.9055,
+        "balanced_accuracy": 0.3333,
+        "ece_p_tp": 0.0608,
+        "event_net": {
+          "signals": 218,
+          "trades": 60,
+          "profit_factor": 0.6354138752967661,
+          "expectancy_bps": -79.8,
+          "win_rate": 0.36666666666666664
+        },
+        "event_net_ev_filtered": {
+          "signals": 218,
+          "trades": 60,
+          "profit_factor": 0.6354138752967661,
+          "expectancy_bps": -79.8,
+          "win_rate": 0.36666666666666664
+        }
+      }
+    }
+  }
+}
