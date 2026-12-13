@@ -1,7 +1,7 @@
 # Model Card — majority (direction_5)
 
 - **Stage:** experimental (gate reasons: ['baseline models are never approved for paper trading'])
-- **Artifact:** `D:\Projects\QuantEdge-AI\models\majority_direction_5_20261213T113806.joblib` sha256 `3eb7703d0f845204…`
+- **Artifact:** `D:\Projects\QuantEdge-AI\models\majority_direction_5_20261213T121101.joblib` sha256 `0e184b93070d2204…`
 - **Train/val/test rows:** 67543/22666/23489 (chronological per symbol, purged+embargoed)
 - **Symbols:** ADANIENT, ADANIPORTS, APOLLOHOSP, ASIANPAINT, AXISBANK, BAJAJ-AUTO, BAJAJFINSV, BAJFINANCE, BEL, BHARTIARTL, BSE, CIPLA, COALINDIA, DRREDDY, EICHERMOT, ETERNAL, GRASIM, HCLTECH, HDFCBANK, HDFCLIFE, HINDALCO, HINDUNILVR, ICICIBANK, INDIGO, INFY, ITC, JIOFIN, JSWSTEEL, KOTAKBANK, LT, M&M, MARUTI, MAXHEALTH, NESTLEIND, NTPC, ONGC, POWERGRID, RELIANCE, SBILIFE, SBIN, SHRIRAMFIN, SUNPHARMA, TATACONSUM, TATASTEEL, TCS, TECHM, TITAN, TMPV, TRENT, ULTRACEMCO
 - **Feature version:** v1 | **Labels:** v1

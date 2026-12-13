@@ -11,8 +11,9 @@
 - **Availability (anti-leakage):** since cycle 6, results become usable at
   the **actual NSE filing timestamp** parsed from official
   financial-result announcements (`fundamentals/nse_filings.py`;
-  4,325 dates, 77 symbols, zero fetch failures; 87.8% of quarterly and
-  83.8% of annual Screener periods matched, median lags 31d/46d).
+  4,577 dates, 77 symbols, zero fetch failures; 94.1% of quarterly and
+  86.6% of annual Screener periods matched, median lags 31d/44d —
+  cycle 7 added ordinal-date and terse-text patterns).
   Board-meeting intimations are excluded and announcements dated before
   period_end are rejected. Unmatched periods fall back to the
   conservative **period_end + 60 days** (quarterly due ≤45d, annual ≤60d

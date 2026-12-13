@@ -181,6 +181,59 @@ def test_parse_result_announcements_exact_dates():
     assert date(2024, 9, 30) not in found
 
 
+def test_parse_result_announcements_ordinal_and_terse_wording():
+    payload = [
+        {
+            "desc": "Outcome of Board Meeting",
+            "attchmntText": (
+                "Unaudited Financial Results (Standalone & Consolidated) for the "
+                "quarter and half year ended 30th September 2026"
+            ),
+            "sort_date": "2026-11-13 14:20:50",
+        },
+        {
+            "desc": "Outcome of Board Meeting",
+            "attchmntText": (
+                "Results for the quarter and nine months ended 31st December, 2025 is enclosed"
+            ),
+            "sort_date": "2026-02-12 10:39:59",
+        },
+        {
+            "desc": "Analysts/Institutional Investor Meet/Con. Call Updates",
+            "attchmntText": (
+                "Intimation of Earnings Conference Call for the quarter and "
+                "financial year ended 31st March, 2026"
+            ),
+            "sort_date": "2026-04-22 21:31:58",
+        },
+        {
+            "desc": "Outcome of Board Meeting",
+            "attchmntText": (
+                "has submitted to the Exchange, the financial results for the "
+                "period ended March 31, 2026."
+            ),
+            "sort_date": "2026-04-30 10:28:34",
+        },
+        {
+            "desc": "Outcome of Board Meeting",
+            "attchmntText": "financial results for the quarter ended December 31, 2024",
+            "sort_date": "2024-02-08 19:07:56",
+        },
+        {
+            "desc": "Outcome of Board Meeting",
+            "attchmntText": "financial results for the quarter ended December 31, 2024",
+            "sort_date": "2025-01-20 18:00:00",
+        },
+    ]
+    found = parse_result_announcements(payload)
+    assert found[date(2026, 9, 30)] == datetime(2026, 11, 13, 8, 50, 50, tzinfo=UTC)
+    assert found[date(2025, 12, 31)] == datetime(2026, 2, 12, 5, 9, 59, tzinfo=UTC)
+    # Earnings-call intimation (Apr 22) must not win over the Apr 30 submission.
+    assert found[date(2026, 3, 31)] == datetime(2026, 4, 30, 4, 58, 34, tzinfo=UTC)
+    # Pre-period-end mention (Feb 2024) must not shadow the genuine Jan-2025 filing.
+    assert found[date(2024, 12, 31)] == datetime(2025, 1, 20, 12, 30, 0, tzinfo=UTC)
+
+
 def test_actual_announcement_date_overrides_sixty_day_lag():
     quarterly = pd.DataFrame(
         [

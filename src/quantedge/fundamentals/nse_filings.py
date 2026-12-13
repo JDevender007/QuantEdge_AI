@@ -18,18 +18,31 @@ from quantedge.news.providers import DEFAULT_HEADERS
 
 IST = ZoneInfo("Asia/Kolkata")
 _PERIOD_RE = re.compile(
-    r"(?:period|quarter|year)\s+ended\s+"
-    r"([A-Za-z]+\s+\d{1,2},?\s*\d{4}|\d{1,2}\s+[A-Za-z]+\s+\d{4})",
+    r"(?:period|quarter|year|months?)\s+ended\s+"
+    r"([A-Za-z]+\s+\d{1,2},?\s*\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+,?\s+\d{4})",
     flags=re.I,
 )
-# Board-meeting intimations are filed BEFORE results are approved/submitted;
-# using them would leak. Exclude anything that merely announces a meeting.
+_PERIOD_FORMATS = (
+    "%B %d, %Y",
+    "%b %d, %Y",
+    "%d %B %Y",
+    "%d %b %Y",
+    "%d %B, %Y",
+    "%d %b, %Y",
+    "%B %d %Y",
+    "%b %d %Y",
+)
+_ORDINAL_RE = re.compile(r"(\d+)(?:st|nd|rd|th)\b", flags=re.I)
+_RESULTS_ENDED_RE = re.compile(r"\bresults\b.{0,100}\bended\b", flags=re.I | re.S)
+# Board-meeting / earnings-call intimations are filed BEFORE results are
+# approved/submitted; using them would leak. Exclude anything that merely
+# announces a meeting or call.
 _INTIMATION_MARKERS = ("scheduled to be held", "scheduled to meet", "to consider and approve")
-_PERIOD_FORMATS = ("%B %d, %Y", "%b %d, %Y", "%d %B %Y", "%d %b %Y")
 
 
 def _parse_period_end(raw: str) -> date | None:
-    text = re.sub(r"\s+", " ", raw.strip().replace(",", ", "))
+    text = _ORDINAL_RE.sub(r"\1", raw.strip())
+    text = re.sub(r"\s+", " ", text.replace(",", ", "))
     text = re.sub(r",\s*", ", ", text)
     for fmt in _PERIOD_FORMATS:
         try:
@@ -45,10 +58,14 @@ def parse_result_announcements(payload: list) -> dict[date, datetime]:
     for item in payload if isinstance(payload, list) else []:
         text = f"{item.get('desc') or ''} {item.get('attchmntText') or ''}"
         lower = text.lower()
-        if "financial results" not in lower:
+        # Genuine submissions say "financial results ... ended <date>" or,
+        # tersely, "Results for the quarter ... ended <date> is enclosed".
+        if "financial results" not in lower and not _RESULTS_ENDED_RE.search(lower):
             continue
-        if "intimation" in str(item.get("desc") or "").lower() or any(
-            marker in lower for marker in _INTIMATION_MARKERS
+        if (
+            "intimation" in str(item.get("desc") or "").lower()
+            or "intimation of" in lower
+            or any(marker in lower for marker in _INTIMATION_MARKERS)
         ):
             continue
         m = _PERIOD_RE.search(text)
@@ -66,6 +83,11 @@ def parse_result_announcements(payload: list) -> dict[date, datetime]:
             except ValueError:
                 continue
         if announced is None:
+            continue
+        # An announcement cannot precede its period end; such matches are
+        # comparative/future-period mentions in unrelated filings and must
+        # not shadow the genuine later submission.
+        if announced.astimezone(IST).date() < period_end:
             continue
         if period_end not in found or announced < found[period_end]:
             found[period_end] = announced
