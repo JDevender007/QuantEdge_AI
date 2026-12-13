@@ -27,7 +27,9 @@ class FakeBarrierModel:
     """Duck-typed barrier model: always predicts take-profit (+1 decoded)."""
 
     classes_ = np.array([0, 1, 2])
-    feature_names_in_ = np.array(["close"])
+    # Multi-element array: regression for the `array or []` ambiguity crash
+    # seen live with the real 77-feature artifact (cycle 27 deployment).
+    feature_names_in_ = np.array(["close", "open", "high"])
 
     def predict_proba(self, X):
         return np.tile(np.array([[0.1, 0.2, 0.7]]), (len(X), 1))

@@ -157,7 +157,10 @@ class PaperClockRunner:
         from quantedge.research.shadow import evaluate_shadow
 
         count = 0
-        feature_names = list(getattr(self._shadow_model, "feature_names_in_", []) or [])
+        feature_names_attr = getattr(self._shadow_model, "feature_names_in_", None)
+        feature_names = (
+            [str(c) for c in feature_names_attr] if feature_names_attr is not None else []
+        )
         for symbol, feats in features_cache.items():
             if not len(feats):
                 continue
@@ -181,7 +184,11 @@ class PaperClockRunner:
                             row[col] = float(match[col].iloc[0])
             if feature_names:
                 row = row.reindex(columns=feature_names, fill_value=np.nan)
-            record = evaluate_shadow(self._shadow_model, row, regime, symbol)
+            try:
+                record = evaluate_shadow(self._shadow_model, row, regime, symbol)
+            except Exception as exc:  # shadow must never break the clock
+                log.warning("shadow evaluation failed for %s: %s", symbol, exc)
+                continue
             if record is not None:
                 record["bar_timestamp"] = str(ts)
                 record["close"] = float(feats["close"].iloc[idx])
