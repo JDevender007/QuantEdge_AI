@@ -21,6 +21,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from quantedge.core.logging import get_logger
@@ -50,6 +51,8 @@ class PaperClockRunner:
         sleep_fn=time.sleep,
         output_dir: Path | str | None = None,
         now_fn=None,
+        shadow_models_dir: Path | str | None = None,
+        shadow_path: Path | str | None = None,
     ):
         self.service = service
         self.fetcher = fetcher
@@ -64,6 +67,36 @@ class PaperClockRunner:
         )
         self.processed_ts: dict[str, pd.Timestamp] = {}
         self._now_fn = now_fn or (lambda: datetime.now(UTC))
+        # Shadow signals (Cycle 27): logged only, never orders. Loaded
+        # lazily/defensively — a missing artifact disables shadow only.
+        self._shadow_model = None
+        self._shadow_error: str | None = None
+        self._shadow_recorder = None
+        self._regime_map: dict = {}
+        self._fundamentals_cache: dict = {}
+        if shadow_models_dir is not None and shadow_path is not None:
+            try:
+                from quantedge.research.shadow import (
+                    ShadowRecorder,
+                    load_latest_barrier_model,
+                )
+
+                self._shadow_model, _path = load_latest_barrier_model(shadow_models_dir)
+                self._shadow_recorder = ShadowRecorder(shadow_path)
+                regime_file = self.service.data_dir / "regimes" / "benchmark_regimes_v1.parquet"
+                if regime_file.is_file():
+                    regimes = pd.read_parquet(regime_file, engine="pyarrow")
+                    self._regime_map = {
+                        pd.Timestamp(ts): label
+                        for ts, label in zip(
+                            regimes["timestamp"], regimes["regime_rule"], strict=True
+                        )
+                    }
+                if self._shadow_model is None:
+                    self._shadow_error = "no barrier artifact found"
+            except Exception as exc:  # shadow must never break the clock
+                self._shadow_model = None
+                self._shadow_error = f"{type(exc).__name__}: {exc}"
 
     # -- snapshot persistence --
     def _save_snapshot(self) -> None:
@@ -100,6 +133,61 @@ class PaperClockRunner:
                 )
         except OSError as exc:  # never crash the clock on journal IO
             log.warning("cycle journal append failed: %s", exc)
+
+    def _fundamentals_for(self, symbol: str):
+        if symbol in self._fundamentals_cache:
+            return self._fundamentals_cache[symbol]
+        path = (
+            self.service.data_dir
+            / "features"
+            / f"{symbol.replace('^', 'IDX_')}_1d_fundamentals_v1.parquet"
+        )
+        frame = pd.read_parquet(path, engine="pyarrow") if path.is_file() else None
+        self._fundamentals_cache[symbol] = frame
+        return frame
+
+    def _shadow_signals(self, features_cache: dict, now) -> int:
+        """Evaluate shadow signals on each symbol's latest COMPLETE bar.
+
+        Returns count recorded. Shadow records never create orders.
+        """
+        if self._shadow_model is None or self._shadow_recorder is None:
+            return 0
+        from quantedge.fundamentals.features import FUNDAMENTAL_FEATURE_COLUMNS
+        from quantedge.research.shadow import evaluate_shadow
+
+        count = 0
+        feature_names = list(getattr(self._shadow_model, "feature_names_in_", []) or [])
+        for symbol, feats in features_cache.items():
+            if not len(feats):
+                continue
+            complete_idx = [
+                i for i, ts in enumerate(feats["timestamp"]) if bar_is_complete(ts, now)
+            ]
+            if not complete_idx:
+                continue
+            idx = complete_idx[-1]
+            ts = pd.Timestamp(feats["timestamp"].iloc[idx])
+            regime = self._regime_map.get(ts)
+            if regime != "HIGH_VOLATILITY":
+                continue
+            row = feats.iloc[[idx]].copy()
+            fund = self._fundamentals_for(symbol)
+            if fund is not None and len(fund):
+                match = fund[pd.to_datetime(fund["timestamp"]) == ts]
+                if len(match):
+                    for col in FUNDAMENTAL_FEATURE_COLUMNS:
+                        if col in match.columns:
+                            row[col] = float(match[col].iloc[0])
+            if feature_names:
+                row = row.reindex(columns=feature_names, fill_value=np.nan)
+            record = evaluate_shadow(self._shadow_model, row, regime, symbol)
+            if record is not None:
+                record["bar_timestamp"] = str(ts)
+                record["close"] = float(feats["close"].iloc[idx])
+                self._shadow_recorder.append(record)
+                count += 1
+        return count
 
     # -- per-cycle processing --
     def _collect_events(self, fetched: dict) -> tuple[list[tuple], dict[str, pd.DataFrame]]:
@@ -194,6 +282,7 @@ class PaperClockRunner:
                 alerts = evaluate_alerts(
                     {"status": "fail" if health["kill_switch"]["active"] else "ok", "checks": []}
                 )
+                shadow_n = self._shadow_signals(features_cache, self._now_fn())
                 ok_entry = {
                     "cycle": cycle,
                     "status": "ok",
@@ -201,6 +290,14 @@ class PaperClockRunner:
                     "health": health,
                     "alerts": alerts,
                     "kill_switch_active": bool(health["kill_switch"]["active"]),
+                    "shadow_signals": int(shadow_n),
+                    "shadow_status": (
+                        "active"
+                        if self._shadow_model is not None
+                        else (
+                            f"inactive:{self._shadow_error}" if self._shadow_error else "disabled"
+                        )
+                    ),
                 }
                 cycle_reports.append(ok_entry)
                 self._append_cycle_line(run_id, ok_entry)

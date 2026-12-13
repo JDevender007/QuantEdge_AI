@@ -1332,6 +1332,12 @@ def _cmd_paper_clock(args) -> int:
             snapshot_path=snapshot_path,
             save_every_cycles=args.snapshot_every,
             output_dir=root / "reports" / "paper_trading",
+            shadow_models_dir=(root / "models" if args.shadow_barrier_hv else None),
+            shadow_path=(
+                root / "reports" / "paper_trading" / "shadow_barrier_hv.jsonl"
+                if args.shadow_barrier_hv
+                else None
+            ),
         )
         resumed = runner.restore_snapshot_if_exists() if args.resume else False
         summary = runner.run()
@@ -1570,6 +1576,11 @@ def build_parser() -> argparse.ArgumentParser:
     pc.add_argument("--snapshot-every", type=int, default=1)
     pc.add_argument("--resume", action="store_true", help="restore state from snapshot file")
     pc.add_argument("--research-override", action="store_true")
+    pc.add_argument(
+        "--shadow-barrier-hv",
+        action="store_true",
+        help="log HIGH_VOLATILITY barrier shadow signals (never orders)",
+    )
     pd_drill = paper_sub.add_parser(
         "drill", help="run incident drills (duplicate/disconnect/feed/kill)"
     )

@@ -63,9 +63,11 @@ services:
     volumes:
       - ./src:/app/src:ro
       - ./data:/app/data
+      - ./models:/app/models:ro
       - ./reports:/app/reports
     command: ["python", "-m", "quantedge", "paper", "clock", "--strategy", "swing",
-              "--capital", "100000", "--cycles", "0", "--interval-seconds", "3600", "--resume"]
+              "--capital", "100000", "--cycles", "0", "--interval-seconds", "3600", "--resume",
+              "--shadow-barrier-hv"]
 
 volumes:
   quantedge_pgdata:
