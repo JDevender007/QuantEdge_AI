@@ -1,6 +1,7 @@
-# Final Acceptance Audit (Phases 1–13 + improvement cycle)
+# Final Acceptance Audit (Phases 1–13 + improvement cycles 1–21)
 
-Audited 2026-12-12 against the master plan §39 checklist.
+Audited 2026-12-12 against the master plan §39 checklist; refreshed
+2026-12-13 through improvement cycle 21 (see addenda below).
 Status key: **Done** = implemented + tested with evidence ·
 **Partial** = implemented with a stated limitation ·
 **Open** = deliberately not complete (never faked).
@@ -11,18 +12,27 @@ Status key: **Done** = implemented + tested with evidence ·
    market-depth data, queue/partial-fill/latency modelling. No candle
    simulation is claimed.
 2. **Paper evaluation duration — Open.** Machinery + drills done; the
-   mandated 8–12 week forward paper period is operational protocol
-   (docs/paper_trading.md), not completed calendar time.
+   continuous Docker paper clock has run since 2026-12-13 (hourly
+   cycles, snapshot-resumed, per-cycle journals) but remained
+   pre-trading over its first weekend (no new bars; first fills await
+   the next completed session). The mandated 8–12 week period is
+   operational protocol (docs/paper_trading.md), not completed
+   calendar time.
 3. **Live broker execution — Open.** Kite adapter is built and
    mock-tested, double-gated OFF. Compliance items 4–7, 12 in
    docs/compliance_checklist.md are UNVERIFIED (SEBI/exchange algo
    framework, rate limits, static IP, tariff verification).
-4. **Corporate-action adjustment — Partial.** Events parsed and
-   `adj_close` stored; raw `close` is NOT adjusted. Returns across
-   splits must use adjusted series when that pipeline lands.
-5. **Fundamental features — Partial.** No point-in-time fundamentals
-   pipeline exists; positional v1 is price-only and says so.
-   Sentiment features exist but incremental value is INCONCLUSIVE.
+4. **Corporate-action adjustment — Done (cycle 4/5).** Indicators are
+   computed on split-adjusted OHLC (features v4); passthrough prices
+   stay raw for execution and ATR stops convert back to raw scale in
+   both simulators (regression-tested).
+5. **Fundamental features — Done with stated residuals (cycles 3/6/7).**
+   Point-in-time fundamentals exist (Screener quarterly/annual merged
+   as-of actual NSE filing timestamps; 94.1% of quarterly periods
+   matched, +60d fallback otherwise). Residuals: Screener restatement
+   channel bounded by announcement dates; pre-2023 quarterly PDF
+   history deferred as not integration-grade (cycle 11). Sentiment
+   incremental value remains INCONCLUSIVE.
 6. **Cloud GPU training — Open.** No credentials/path available here;
    local RTX 3050 results + documented ROCm procedure instead.
    AMD 50h credit unused/unclaimed.
@@ -37,12 +47,12 @@ Status key: **Done** = implemented + tested with evidence ·
 |---|---|---|
 | Modular architecture | Done | `src/quantedge/{core,data,features,labels,db,models,regimes,news,ensemble,strategies,risk,backtesting,execution,services,monitoring}` |
 | Reproducible environment | Done | Python 3.12 pinned (`pyproject.toml`), shared-env policy, Dockerfile built + compose smoke (Phase 13) |
-| Historical data collection | Done | Yahoo 5y daily (1,236 bars × 6), 5m 1mo, India VIX; raw snapshots never overwritten |
+| Historical data collection | Done | Yahoo 10y daily (2,472 bars/symbol × 85 PIT ever-members), 5m 1mo, India VIX; raw snapshots never overwritten |
 | Data validation | Done | OHLC/duplicates/gaps/outliers reports; fail-closed pipeline |
-| Corporate-action handling | Partial | Parser + `adj_close`; adjustment pipeline pending (see above) |
+| Corporate-action handling | Done | Parser + `adj_close`; v4 adjusted-series indicators with raw passthrough (cycles 4/5) |
 | Versioned Parquet storage | Done | `*_v1.parquet` + `.meta.json` sidecars (provider/ingestion/config) |
 | PostgreSQL integration | Done | SQLAlchemy models; verified on SQLite, ephemeral PG 16.2, and container PG 17 (9,398 bars synced) |
-| Feature engineering | Done* | 59 causal features + registry (*fundamentals partial, see above) |
+| Feature engineering | Done | 66 causal features (v4: +VIX, +adjusted returns) + 11 PIT fundamental features + registry |
 | Target generation | Done | Returns/direction/vol/triple-barrier v1 with validation |
 | Leakage prevention | Done | Truncation property tests (features + labels), purge+embargo splits, train-only fitting |
 | Baseline models | Done | Majority, neutral, historical rules |
@@ -65,7 +75,7 @@ Status key: **Done** = implemented + tested with evidence ·
 | Walk-forward evaluation | Done | 4-fold sequential evaluation (all folds negative for swing) |
 | Stress testing | Done | Gap/missing-data/volatility/kill-switch suite |
 | Paper broker | Done | Idempotent orders, simulated fills, disconnect behaviour |
-| Paper trading | Partial | Machinery + drills + replays done; 8–12wk duration open |
+| Paper trading | Partial | Machinery + drills + continuous Docker clock running since 2026-12-13 (per-cycle journals, persisted incidents, partial-bar guard); 8–12wk duration open |
 | Order lifecycle management | Done | PENDING→PARTIAL→FILLED/CANCELLED/REJECTED + OCO brackets |
 | Reconciliation | Done | Fill-ledger vs position-book verifier + tamper test |
 | Monitoring | Done | Health checks (config/DB/data/disk) + alerts CLI |
@@ -75,7 +85,7 @@ Status key: **Done** = implemented + tested with evidence ·
 | Regulatory compliance review | Done (review) | `docs/compliance_checklist.md` — live stays OFF while items open |
 | Docker deployment | Done | Slim image built (2.12 GB), compose stack smoked on PG17 |
 | Complete documentation | Done | README + docs/ (architecture, data, models, strategies, risk, backtesting, broker, compliance, deployment, paper, final acceptance) |
-| Automated test suite | Done | **149 passed, 1 skipped** (PG-gated; PG verified separately) |
+| Automated test suite | Done | **180 passed, 1 skipped** (PG-gated; PG verified separately) |
 | Reproducible final research reports | Done | `reports/{data_quality,model_evaluation,strategies,backtests,paper_trading}` + `experiments/results/` (git-ignored artifacts) |
 
 ## Improvement cycle (post-Phase 13): 1y → 5y data
@@ -119,3 +129,44 @@ walk-forward pooled simulation (+2,599%) was diagnosed as a
 mixed-calendar pooling artifact (no leakage; verified 0 overlapping
 symbols) and replaced with global-calendar folds — corrected sims
 are −28%/−29%. See docs/improvement_cycle_2.md correction note.
+
+## Addendum — Improvement Cycles 3–21 (2026-12-13)
+
+- **Cycle 3:** PIT fundamentals v1 (Screener, +60d lag) + Optuna
+  (train/val only; gains did not transfer to walk-forward).
+- **Cycle 4/5:** features v4 — indicators on split-adjusted OHLC with
+  raw passthrough; swing/positional adjusted-level rules and raw-scale
+  ATR stops in both simulators. PIT positional PF 1.75 → 0.69
+  (survivorship artifact removed); swing PF 0.94.
+- **Cycle 6/7:** exact NSE announcement dates replace the +60d lag
+  (4,577 dates; quarterly matched 94.1%, median lag 31d), with
+  intimation-exclusion and pre-period-end guards. Reruns unchanged.
+- **Cycle 8–10:** paper-clock hardening — persisted
+  incidents/journal/equity, per-cycle journals, SIGTERM finalize,
+  `paper review` tooling, and the completed-bar guard (live drivers
+  never process partial daily bars).
+- **Cycle 11:** filing-PDF quarterly history probed — deferred as not
+  integration-grade (layout/OCR variance, ~10 GB scale).
+- **Cycle 12:** label-horizon diagnostic (1/3/5/10/20) — val PF < 1.0
+  everywhere; no horizon adopted.
+- **Cycle 13/17/18:** PIT factor portfolios — momentum trails
+  equal-weight (t = −0.74), low-vol ties Sharpe with shallower DD
+  (no excess return), value excess ≈ 0 (t = 0.08).
+- **Cycle 14–16:** triple-barrier target — best classification yet
+  (LogReg val BA 0.405) with a small gross edge (PF ~1.14) that is
+  cost-bound in cash delivery (net PF 0.87); confidence thresholds
+  degrade results. Not adopted.
+- **Cycle 19:** operating runbook consolidation
+  (`docs/operating_runbook.md`).
+- **Cycle 20:** futures-execution scoping — Yahoo exposes no Indian
+  futures tickers (all 404); data-blocked, deferred on evidence.
+- **Cycle 21 (this refresh):** acceptance audit updated; full suite
+  re-verified (**180 passed, 1 skipped**, ruff clean); paper clock
+  running continuously since 2026-12-13 with 0 feed errors, awaiting
+  the next completed trading bar for first fills.
+
+**Bottom line (unchanged):** no candidate in any family passes the
+validation gates net of costs; the always-long / PIT equal-weight
+benchmarks remain unbeaten. The system is complete, audited research
+infrastructure whose remaining evidence channel is forward paper
+trading over the mandated 8–12 weeks.
