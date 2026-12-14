@@ -1,0 +1,49 @@
+{
+  "total_score": 62,
+  "quality_score": 62,
+  "decision": "REFINE",
+  "blocking_reasons": [],
+  "verdict": "Refine",
+  "dimensions": [
+    {
+      "name": "Sample Size",
+      "score": 16,
+      "max_score": 20
+    },
+    {
+      "name": "Expectancy",
+      "score": 6,
+      "max_score": 20
+    },
+    {
+      "name": "Risk Management",
+      "score": 12,
+      "max_score": 20
+    },
+    {
+      "name": "Robustness",
+      "score": 8,
+      "max_score": 20
+    },
+    {
+      "name": "Execution Realism",
+      "score": 20,
+      "max_score": 20
+    }
+  ],
+  "red_flags": [],
+  "profit_factor": 1.0593385279976129,
+  "profit_factor_status": "FINITE",
+  "expectancy": 0.11375,
+  "inputs": {
+    "total_trades": 124,
+    "win_rate": 40.3,
+    "avg_win_pct": 5.039,
+    "avg_loss_pct": 3.211,
+    "max_drawdown_pct": 4.0,
+    "years_tested": 5,
+    "num_parameters": 6,
+    "slippage_tested": true,
+    "max_acceptable_drawdown_pct": 50
+  }
+}

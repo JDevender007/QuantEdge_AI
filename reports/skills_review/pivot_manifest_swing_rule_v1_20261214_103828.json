@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-12-14T10:38:28+00:00",
+  "strategy_id": "swing_rule_v1",
+  "diagnosis_file": "D:\\Projects\\QuantEdge-AI\\reports\\skills_review\\pivot_diagnosis_swing_rule_v1_20261214_103716.json",
+  "strategy_file": "D:\\Projects\\QuantEdge-AI\\reports\\skills_review\\source_swing_draft.yaml",
+  "triggers_fired": [
+    "cost_defeat"
+  ],
+  "total_pivots_generated": 3,
+  "exportable_count": 1,
+  "research_only_count": 2,
+  "drafts": [
+    {
+      "id": "pivot_draft_swing_rule_v1_inv_cost_defeat_earnings_drift_pead",
+      "path": "pivot_drafts\\exportable\\pivot_draft_swing_rule_v1_inv_cost_defeat_earnings_drift_pead_20261214_103828.yaml",
+      "category": "exportable",
+      "ticket_path": "pivot_drafts\\exportable\\ticket_draft_swing_rule_v1_inv_cost_defeat_earnings_drift_pead_20261214_103828.yaml",
+      "scores": {
+        "quality_potential": 0.6,
+        "novelty": 0.9091,
+        "combined": 0.7236
+      }
+    },
+    {
+      "id": "pivot_draft_swing_rule_v1_inv_cost_defeat_statistical_pairs",
+      "path": "pivot_drafts\\research_only\\pivot_draft_swing_rule_v1_inv_cost_defeat_statistical_pairs_20261214_103828.yaml",
+      "category": "research_only",
+      "ticket_path": null,
+      "scores": {
+        "quality_potential": 0.7,
+        "novelty": 0.6667,
+        "combined": 0.6867
+      }
+    },
+    {
+      "id": "pivot_draft_swing_rule_v1_reframe_cost_defeat_mean_reversion_pullback",
+      "path": "pivot_drafts\\research_only\\pivot_draft_swing_rule_v1_reframe_cost_defeat_mean_reversion_pullback_20261214_103828.yaml",
+      "category": "research_only",
+      "ticket_path": null,
+      "scores": {
+        "quality_potential": 0.8,
+        "novelty": 0.5,
+        "combined": 0.68
+      }
+    }
+  ],
+  "errors": []
+}

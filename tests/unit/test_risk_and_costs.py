@@ -127,6 +127,25 @@ def test_engine_valid_and_each_gate():
         "max_open_positions_reached"
         in RiskEngine().evaluate(_sig(), _ctx(open_positions=two)).reasons
     )
+    # a PENDING ENTRY occupies a slot: 1 filled + 1 pending entry == cap 2 -> block
+    # (regression: same-cycle batches each saw an empty book and opened 10 on a cap of 2)
+    blocked = RiskEngine().evaluate(
+        _sig(),
+        _ctx(
+            open_positions={"TCS": {"quantity": 1, "entry_price": 3000.0}},
+            pending_symbols=frozenset({"INFY"}),
+        ),
+    )
+    assert not blocked.approved and "max_open_positions_reached" in blocked.reasons
+    # a pending EXIT on an already-held symbol does NOT consume a slot
+    ok = RiskEngine().evaluate(
+        _sig(),
+        _ctx(
+            open_positions={"TCS": {"quantity": 1, "entry_price": 3000.0}},
+            pending_symbols=frozenset({"TCS"}),
+        ),
+    )
+    assert ok.approved, ok.reasons
     # tiny capital -> zero size
     tiny = RiskEngine().evaluate(
         _sig(),

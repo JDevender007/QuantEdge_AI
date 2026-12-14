@@ -172,11 +172,16 @@ class RiskEngine:
         )
 
         # duplicates / position count
+        # A pending order on a symbol with NO filled position is a pending ENTRY
+        # (pending orders on held symbols are exits) and must occupy a slot:
+        # otherwise every signal in a same-cycle batch sees an empty book and the
+        # cap is silently exceeded (observed: cap 2, opened 10 in paper).
+        pending_entries = context.pending_symbols - context.open_positions.keys()
         if not self.config.allow_duplicate_same_symbol and signal.symbol in context.open_positions:
             reasons.append("duplicate_open_position")
         if signal.symbol in context.pending_symbols:
             reasons.append("duplicate_pending_order")
-        if len(context.open_positions) >= limits.max_open_positions:
+        if len(context.open_positions) + len(pending_entries) >= limits.max_open_positions:
             reasons.append("max_open_positions_reached")
 
         # loss limits (also trip kill switch)

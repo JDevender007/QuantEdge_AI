@@ -1,0 +1,57 @@
+{
+  "total_score": 70,
+  "quality_score": 70,
+  "decision": "REJECT",
+  "blocking_reasons": [
+    "negative_expectancy"
+  ],
+  "verdict": "Abandon",
+  "dimensions": [
+    {
+      "name": "Sample Size",
+      "score": 20,
+      "max_score": 20
+    },
+    {
+      "name": "Expectancy",
+      "score": 0,
+      "max_score": 20
+    },
+    {
+      "name": "Risk Management",
+      "score": 12,
+      "max_score": 20
+    },
+    {
+      "name": "Robustness",
+      "score": 18,
+      "max_score": 20
+    },
+    {
+      "name": "Execution Realism",
+      "score": 20,
+      "max_score": 20
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "negative_expectancy",
+      "severity": "high",
+      "message": "Negative expectancy (-0.307%) — strategy loses money on average."
+    }
+  ],
+  "profit_factor": 0.8791246900521926,
+  "profit_factor_status": "FINITE",
+  "expectancy": -0.306724,
+  "inputs": {
+    "total_trades": 210,
+    "win_rate": 42.9,
+    "avg_win_pct": 5.2,
+    "avg_loss_pct": 4.444,
+    "max_drawdown_pct": 5.5,
+    "years_tested": 10,
+    "num_parameters": 6,
+    "slippage_tested": true,
+    "max_acceptable_drawdown_pct": 50
+  }
+}

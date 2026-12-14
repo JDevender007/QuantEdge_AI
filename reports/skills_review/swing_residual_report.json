@@ -1,0 +1,387 @@
+{
+  "analysis_type": "returns_based_residual_edge",
+  "data": {
+    "annualization_factor": 252,
+    "baseline_columns": [
+      "equal_weight_return",
+      "market_return"
+    ],
+    "configured_minimum_observations": 60,
+    "declarations": {
+      "analysis_scope": "in_sample",
+      "baseline_return_basis": "net",
+      "baseline_selection": "predeclared",
+      "strategy_return_basis": "net",
+      "universe_data": "point_in_time"
+    },
+    "effective_minimum_observations": 60,
+    "end_date": "2026-12-11",
+    "frequency": "daily",
+    "observation_count": 2467,
+    "regime_columns": [
+      "volatility_regime"
+    ],
+    "return_unit_normalized": "decimal",
+    "start_date": "2016-12-12",
+    "strategy_column": "strategy_return"
+  },
+  "method_notes": [
+    "OLS includes an intercept.",
+    "Residual edge ratio is annualized alpha divided by annualized residual volatility.",
+    "HAC standard errors address heteroskedasticity and serial correlation asymptotically.",
+    "Results describe declared return-series exposure, not holdings-based Brinson attribution."
+  ],
+  "models": [
+    {
+      "adjusted_r_squared": 0.0149712049,
+      "alpha": {
+        "annualized_arithmetic": -0.0054437446,
+        "hac_standard_error_periodic": 1.81815e-05,
+        "periodic": -2.16022e-05,
+        "t_stat": -1.188138793
+      },
+      "baseline_columns": [
+        "market_return"
+      ],
+      "coefficients": [
+        {
+          "estimate": -2.16022e-05,
+          "hac_standard_error": 1.81815e-05,
+          "name": "intercept",
+          "t_stat": -1.188138793
+        },
+        {
+          "estimate": 0.0097772488,
+          "hac_standard_error": 0.002580102,
+          "name": "market_return",
+          "t_stat": 3.7894815444
+        }
+      ],
+      "diagnostic_status": "RESIDUAL_FRAGILE",
+      "hac_lags": 8,
+      "name": "market",
+      "observation_count": 2467,
+      "r_squared": 0.0153706488,
+      "residual": {
+        "active_return_max_drawdown": -0.0530265301,
+        "annualized_volatility": 0.0126935036,
+        "durbin_watson": 1.8439452614,
+        "lag_one_autocorrelation": 0.0780262512,
+        "periodic_volatility": 0.0007996156,
+        "residual_edge_ratio": -0.4288606802
+      },
+      "role": "primary",
+      "rolling": {
+        "enabled": true,
+        "failed_window_count": 2009,
+        "latest": {
+          "annualized_alpha": -0.002772219,
+          "end_index": 457,
+          "r_squared": 8.8001e-06,
+          "residual_edge_ratio": -2.0031139024
+        },
+        "positive_alpha_fraction": 0.0984848485,
+        "r_squared": {
+          "max": 0.5961728721,
+          "median": 0.2784599854,
+          "min": 8.8001e-06
+        },
+        "residual_edge_ratio": {
+          "max": 3.4420455019,
+          "median": -2.3386550403,
+          "min": -6.3635051631
+        },
+        "window": 63,
+        "window_count": 396
+      },
+      "status_reasons": [
+        "2009 rolling windows could not be estimated."
+      ],
+      "vif": {
+        "market_return": 1.0
+      }
+    },
+    {
+      "adjusted_r_squared": 0.0191588637,
+      "alpha": {
+        "annualized_arithmetic": -0.005889831,
+        "hac_standard_error_periodic": 1.83258e-05,
+        "periodic": -2.33723e-05,
+        "t_stat": -1.2753765079
+      },
+      "baseline_columns": [
+        "equal_weight_return"
+      ],
+      "coefficients": [
+        {
+          "estimate": -2.33723e-05,
+          "hac_standard_error": 1.83258e-05,
+          "name": "intercept",
+          "t_stat": -1.2753765079
+        },
+        {
+          "estimate": 0.0110627867,
+          "hac_standard_error": 0.0027492136,
+          "name": "equal_weight_return",
+          "t_stat": 4.0239822359
+        }
+      ],
+      "diagnostic_status": "RESIDUAL_FRAGILE",
+      "hac_lags": 8,
+      "name": "equal_weight",
+      "observation_count": 2467,
+      "r_squared": 0.0195566095,
+      "residual": {
+        "active_return_max_drawdown": -0.0573550131,
+        "annualized_volatility": 0.0126664928,
+        "durbin_watson": 1.8463223286,
+        "lag_one_autocorrelation": 0.0768382645,
+        "periodic_volatility": 0.000797914,
+        "residual_edge_ratio": -0.4649930398
+      },
+      "role": "sensitivity",
+      "rolling": {
+        "enabled": true,
+        "failed_window_count": 2009,
+        "latest": {
+          "annualized_alpha": -0.0027339332,
+          "end_index": 457,
+          "r_squared": 0.0016350633,
+          "residual_edge_ratio": -1.9770581703
+        },
+        "positive_alpha_fraction": 0.0934343434,
+        "r_squared": {
+          "max": 0.6181718912,
+          "median": 0.319614996,
+          "min": 4.82883e-05
+        },
+        "residual_edge_ratio": {
+          "max": 3.4374192195,
+          "median": -2.104019663,
+          "min": -6.0129834352
+        },
+        "window": 63,
+        "window_count": 396
+      },
+      "status_reasons": [
+        "2009 rolling windows could not be estimated."
+      ],
+      "vif": {
+        "equal_weight_return": 1.0
+      }
+    },
+    {
+      "adjusted_r_squared": 0.019637052,
+      "alpha": {
+        "annualized_arithmetic": -0.0060268575,
+        "hac_standard_error_periodic": 1.83873e-05,
+        "periodic": -2.39161e-05,
+        "t_stat": -1.3006847312
+      },
+      "baseline_columns": [
+        "market_return",
+        "equal_weight_return"
+      ],
+      "coefficients": [
+        {
+          "estimate": -2.39161e-05,
+          "hac_standard_error": 1.83873e-05,
+          "name": "intercept",
+          "t_stat": -1.3006847312
+        },
+        {
+          "estimate": -0.0075913132,
+          "hac_standard_error": 0.0039759883,
+          "name": "market_return",
+          "t_stat": -1.9092896218
+        },
+        {
+          "estimate": 0.018308993,
+          "hac_standard_error": 0.0051297641,
+          "name": "equal_weight_return",
+          "t_stat": 3.5691686212
+        }
+      ],
+      "diagnostic_status": "RESIDUAL_FRAGILE",
+      "hac_lags": 8,
+      "name": "market_plus_equal_weight",
+      "observation_count": 2467,
+      "r_squared": 0.0204321558,
+      "residual": {
+        "active_return_max_drawdown": -0.0587668291,
+        "annualized_volatility": 0.0126608359,
+        "durbin_watson": 1.8468963191,
+        "lag_one_autocorrelation": 0.0765516002,
+        "periodic_volatility": 0.0007975577,
+        "residual_edge_ratio": -0.4760236611
+      },
+      "role": "sensitivity",
+      "rolling": {
+        "enabled": true,
+        "failed_window_count": 2009,
+        "latest": {
+          "annualized_alpha": -0.0029768762,
+          "end_index": 457,
+          "r_squared": 0.0168515623,
+          "residual_edge_ratio": -2.1693390407
+        },
+        "positive_alpha_fraction": 0.0934343434,
+        "r_squared": {
+          "max": 0.6387932169,
+          "median": 0.3355649271,
+          "min": 0.0106256181
+        },
+        "residual_edge_ratio": {
+          "max": 3.4413162946,
+          "median": -2.2902897837,
+          "min": -6.1973835134
+        },
+        "window": 63,
+        "window_count": 396
+      },
+      "status_reasons": [
+        "2009 rolling windows could not be estimated."
+      ],
+      "vif": {
+        "equal_weight_return": 10.5831161825,
+        "market_return": 10.5831161825
+      }
+    }
+  ],
+  "primary_model": "market",
+  "regime_analysis": {
+    "volatility_regime": [
+      {
+        "active_return_metrics": {
+          "annualized_arithmetic_return": -0.0010389285,
+          "annualized_volatility": 0.0056049079,
+          "max_drawdown": -0.0076980458,
+          "periodic_mean": -4.1227e-06,
+          "periodic_volatility": 0.000353076,
+          "sharpe_zero_rate": -0.1853605023
+        },
+        "evidence_status": "ADEQUATE",
+        "label": "BEAR_TREND",
+        "observation_count": 237,
+        "positive_fraction": 0.6540084388
+      },
+      {
+        "active_return_metrics": {
+          "annualized_arithmetic_return": -0.0050979853,
+          "annualized_volatility": 0.0091621311,
+          "max_drawdown": -0.0125021373,
+          "periodic_mean": -2.02301e-05,
+          "periodic_volatility": 0.00057716,
+          "sharpe_zero_rate": -0.5564191588
+        },
+        "evidence_status": "ADEQUATE",
+        "label": "BULL_TREND",
+        "observation_count": 457,
+        "positive_fraction": 0.3369803063
+      },
+      {
+        "active_return_metrics": {
+          "annualized_arithmetic_return": -0.0021835923,
+          "annualized_volatility": 0.0027896558,
+          "max_drawdown": -0.0068505707,
+          "periodic_mean": -8.665e-06,
+          "periodic_volatility": 0.0001757318,
+          "sharpe_zero_rate": -0.7827461298
+        },
+        "evidence_status": "ADEQUATE",
+        "label": "HIGH_VOLATILITY",
+        "observation_count": 457,
+        "positive_fraction": 0.4617067834
+      },
+      {
+        "active_return_metrics": {
+          "annualized_arithmetic_return": -0.0121349635,
+          "annualized_volatility": 0.0194279152,
+          "max_drawdown": -0.0408072023,
+          "periodic_mean": -4.81546e-05,
+          "periodic_volatility": 0.0012238436,
+          "sharpe_zero_rate": -0.6246148072
+        },
+        "evidence_status": "ADEQUATE",
+        "label": "LOW_VOLATILITY",
+        "observation_count": 728,
+        "positive_fraction": 0.4615384615
+      },
+      {
+        "active_return_metrics": {
+          "annualized_arithmetic_return": -0.0017373426,
+          "annualized_volatility": 0.011189259,
+          "max_drawdown": -0.0210019757,
+          "periodic_mean": -6.8942e-06,
+          "periodic_volatility": 0.0007048571,
+          "sharpe_zero_rate": -0.1552687763
+        },
+        "evidence_status": "ADEQUATE",
+        "label": "SIDEWAYS",
+        "observation_count": 588,
+        "positive_fraction": 0.4982993197
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "source": {
+    "config_name": "swing_residual_config.json",
+    "csv_name": "swing_residual_returns.csv"
+  },
+  "strategy_metrics": {
+    "annualized_arithmetic_return": -0.0041658272,
+    "annualized_volatility": 0.0127921965,
+    "max_drawdown": -0.0471035667,
+    "periodic_mean": -1.65311e-05,
+    "periodic_volatility": 0.0008058326,
+    "sharpe_zero_rate": -0.3256537886
+  },
+  "verdict": {
+    "decision_eligibility": "REVIEW_REQUIRED",
+    "decision_grade": false,
+    "reasons": [
+      "2009 rolling windows could not be estimated."
+    ],
+    "status": "RESIDUAL_FRAGILE",
+    "thresholds": {
+      "alpha_t_stat_min": 2.0,
+      "baseline_explained_r2_min": 0.75,
+      "residual_edge_ratio_min": 0.75,
+      "rolling_positive_fraction_min": 0.6,
+      "weak_edge_ratio_max": 0.5
+    },
+    "trade_authorization": "NOT_AUTHORIZED"
+  },
+  "warnings": [
+    {
+      "id": "NOT_OUT_OF_SAMPLE",
+      "message": "Treat in-sample residual edge as exploratory until confirmed out of sample.",
+      "severity": "high"
+    },
+    {
+      "id": "ROLLING_ANALYSIS_INCOMPLETE",
+      "message": "Model market could not estimate 2009 rolling windows.",
+      "severity": "high"
+    },
+    {
+      "id": "ROLLING_ANALYSIS_INCOMPLETE",
+      "message": "Model equal_weight could not estimate 2009 rolling windows.",
+      "severity": "high"
+    },
+    {
+      "id": "ROLLING_ANALYSIS_INCOMPLETE",
+      "message": "Model market_plus_equal_weight could not estimate 2009 rolling windows.",
+      "severity": "high"
+    },
+    {
+      "id": "MULTICOLLINEARITY",
+      "message": "Model market_plus_equal_weight baseline market_return has VIF > 10 or is singular.",
+      "severity": "high"
+    },
+    {
+      "id": "MULTICOLLINEARITY",
+      "message": "Model market_plus_equal_weight baseline equal_weight_return has VIF > 10 or is singular.",
+      "severity": "high"
+    }
+  ]
+}

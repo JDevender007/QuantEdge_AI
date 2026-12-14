@@ -1,0 +1,53 @@
+{
+  "strategy_id": "swing_rule_v1",
+  "stagnation_detected": true,
+  "triggers_fired": [
+    {
+      "trigger": "cost_defeat",
+      "severity": "medium",
+      "evidence": {
+        "expectancy": -0.494336,
+        "profit_factor": 0.807092907092907,
+        "slippage_tested": true
+      },
+      "message": "Edge too thin after costs (expectancy=-0.494, PF=0.81)"
+    }
+  ],
+  "iteration_count": 9,
+  "score_trajectory": [
+    62,
+    72,
+    65,
+    70,
+    76,
+    75,
+    68,
+    75,
+    66
+  ],
+  "latest_eval_summary": {
+    "total_score": 66,
+    "verdict": "Abandon",
+    "dimension_scores": {
+      "Sample Size": 16,
+      "Expectancy": 0,
+      "Risk Management": 12,
+      "Robustness": 18,
+      "Execution Realism": 20
+    },
+    "red_flag_ids": [
+      "negative_expectancy"
+    ],
+    "expectancy": -0.494336,
+    "profit_factor": 0.807092907092907,
+    "profit_factor_status": "FINITE",
+    "decision": "REJECT",
+    "blocking_reasons": [
+      "negative_expectancy"
+    ],
+    "max_drawdown_pct": 5.15,
+    "slippage_tested": true
+  },
+  "recommendation": "pivot",
+  "diagnosed_at_utc": "2026-12-14T10:37:16+00:00"
+}

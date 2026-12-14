@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "parameters": {
+    "win_rate": 0.412,
+    "avg_win": 8.74,
+    "avg_loss": 6.26,
+    "account_size": 100000.0
+  },
+  "mode": "budget",
+  "calculations": {
+    "kelly": {
+      "method": "kelly",
+      "kelly_pct": 0.0,
+      "half_kelly_pct": 0.0
+    },
+    "fixed_fractional": null,
+    "atr_based": null
+  },
+  "recommended_risk_budget": 0.0,
+  "recommended_risk_budget_pct": 0.0,
+  "note": "To calculate shares, re-run with --entry and --stop"
+}

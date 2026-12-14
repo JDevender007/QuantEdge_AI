@@ -1,0 +1,63 @@
+id: pivot_draft_swing_rule_v1_inv_cost_defeat_statistical_pairs
+as_of: '2026-12-14'
+concept_id: pullback_mean_reversion_uptrend
+variant: research_probe
+name: Statistical Pairs (pivoted from draft_swing_rule_v1)
+hypothesis_type: mean_reversion
+mechanism_tag: statistical
+regime: bull_trend
+export_ready_v1: false
+entry_family: research_only
+entry:
+  conditions:
+  - cointegration_pvalue < 0.05
+  - zscore > 2.0
+  - half_life < 30
+  trend_filter:
+  - sector_correlation > 0.7
+  note: Probe setup with small size for hypothesis validation.
+exit:
+  stop_loss_pct: 0.06
+  take_profit_rr: 2.0
+  time_stop_days: 7
+risk:
+  position_sizing: fixed_risk
+  risk_per_trade: 0.005
+  max_positions: 5
+  max_sector_exposure: 0.3
+  sector_group_by: sector
+validation_plan:
+  period: 2016-01-01 to latest
+  entry_timing: next_open
+  hold_days:
+  - 5
+  - 20
+  - 60
+  success_criteria:
+  - expected_value_after_costs > 0
+  - max_drawdown_pct < 25
+thesis: Trend-following pullback mean reversion in NIFTY-50 names; edge hypothesis
+  is that shallow pullbacks in established uptrends resolve upward more often than
+  costs.
+invalidation_signals:
+- profit factor < 1.0 net of costs over any full walk-forward
+- expectancy negative on validation across 3 consecutive iterations
+- calibration dissolves signal (cycle 26 finding)
+pivot_metadata:
+  pivot_technique: assumption_inversion
+  source_strategy_id: draft_swing_rule_v1
+  target_archetype: statistical_pairs
+  what_changed:
+    signal: 'Inversion: horizon -> shorten'
+    horizon: 20d -> 7d
+    risk: stop 0.04 -> 0.06
+  why: Reduce friction exposure
+  targeted_triggers:
+  - cost_defeat
+  expected_failure_modes:
+  - Cointegration breakdown
+  - Extended spread divergence
+  scores:
+    quality_potential: 0.7
+    novelty: 0.6667
+    combined: 0.6867

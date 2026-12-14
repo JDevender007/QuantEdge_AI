@@ -1,0 +1,523 @@
+{
+  "strategy_id": "swing_rule_v1",
+  "iterations": [
+    {
+      "iteration": 1,
+      "timestamp": "2026-12-14T10:37:01+00:00",
+      "changes_from_previous": "run 5: swing_event_20261212T025050.json (trades=124, pf=0.880, ret=-1.89%)",
+      "eval": {
+        "total_score": 62,
+        "quality_score": 62,
+        "decision": "REFINE",
+        "blocking_reasons": [],
+        "verdict": "Refine",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 16,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 6,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 8,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [],
+        "profit_factor": 1.0593385279976129,
+        "profit_factor_status": "FINITE",
+        "expectancy": 0.11375,
+        "inputs": {
+          "total_trades": 124,
+          "win_rate": 40.3,
+          "avg_win_pct": 5.039,
+          "avg_loss_pct": 3.211,
+          "max_drawdown_pct": 4.0,
+          "years_tested": 5,
+          "num_parameters": 6,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      }
+    },
+    {
+      "iteration": 2,
+      "timestamp": "2026-12-14T10:37:03+00:00",
+      "changes_from_previous": "run 7: swing_event_20261212T143520.json (trades=102, pf=1.044, ret=0.54%)",
+      "eval": {
+        "total_score": 72,
+        "quality_score": 72,
+        "decision": "DEPLOY",
+        "blocking_reasons": [],
+        "verdict": "Deploy",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 15,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 7,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 18,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [],
+        "profit_factor": 1.096586696126878,
+        "profit_factor_status": "FINITE",
+        "expectancy": 0.213499,
+        "inputs": {
+          "total_trades": 102,
+          "win_rate": 46.1,
+          "avg_win_pct": 5.258,
+          "avg_loss_pct": 4.101,
+          "max_drawdown_pct": 3.58,
+          "years_tested": 10,
+          "num_parameters": 6,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      }
+    },
+    {
+      "iteration": 3,
+      "timestamp": "2026-12-14T10:37:05+00:00",
+      "changes_from_previous": "run 9: swing_event_20261212T154409.json (trades=105, pf=0.792, ret=-3.01%)",
+      "eval": {
+        "total_score": 65,
+        "quality_score": 65,
+        "decision": "REJECT",
+        "blocking_reasons": [
+          "negative_expectancy"
+        ],
+        "verdict": "Abandon",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 15,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 0,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 18,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [
+          {
+            "id": "negative_expectancy",
+            "severity": "high",
+            "message": "Negative expectancy (-0.468%) \u2014 strategy loses money on average."
+          }
+        ],
+        "profit_factor": 0.813237639553429,
+        "profit_factor_status": "FINITE",
+        "expectancy": -0.4684,
+        "inputs": {
+          "total_trades": 105,
+          "win_rate": 40.0,
+          "avg_win_pct": 5.099,
+          "avg_loss_pct": 4.18,
+          "max_drawdown_pct": 5.32,
+          "years_tested": 10,
+          "num_parameters": 6,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      }
+    },
+    {
+      "iteration": 4,
+      "timestamp": "2026-12-14T10:37:06+00:00",
+      "changes_from_previous": "run 10: swing_event_20261213T083408.json (trades=210, pf=0.798, ret=-5.50%)",
+      "eval": {
+        "total_score": 70,
+        "quality_score": 70,
+        "decision": "REJECT",
+        "blocking_reasons": [
+          "negative_expectancy"
+        ],
+        "verdict": "Abandon",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 20,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 0,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 18,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [
+          {
+            "id": "negative_expectancy",
+            "severity": "high",
+            "message": "Negative expectancy (-0.307%) \u2014 strategy loses money on average."
+          }
+        ],
+        "profit_factor": 0.8791246900521926,
+        "profit_factor_status": "FINITE",
+        "expectancy": -0.306724,
+        "inputs": {
+          "total_trades": 210,
+          "win_rate": 42.9,
+          "avg_win_pct": 5.2,
+          "avg_loss_pct": 4.444,
+          "max_drawdown_pct": 5.5,
+          "years_tested": 10,
+          "num_parameters": 6,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      }
+    },
+    {
+      "iteration": 5,
+      "timestamp": "2026-12-14T10:37:08+00:00",
+      "changes_from_previous": "run 11: swing_event_20261213T095649.json (trades=253, pf=0.936, ret=-1.91%)",
+      "eval": {
+        "total_score": 76,
+        "quality_score": 76,
+        "decision": "DEPLOY",
+        "blocking_reasons": [],
+        "verdict": "Deploy",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 20,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 6,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 18,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [],
+        "profit_factor": 1.0731676830787278,
+        "profit_factor_status": "FINITE",
+        "expectancy": 0.167416,
+        "inputs": {
+          "total_trades": 253,
+          "win_rate": 46.2,
+          "avg_win_pct": 5.315,
+          "avg_loss_pct": 4.253,
+          "max_drawdown_pct": 4.31,
+          "years_tested": 10,
+          "num_parameters": 6,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      }
+    },
+    {
+      "iteration": 6,
+      "timestamp": "2026-12-14T10:37:10+00:00",
+      "changes_from_previous": "run 12: swing_event_20261213T152437.json (trades=253, pf=0.930, ret=-2.08%)",
+      "eval": {
+        "total_score": 75,
+        "quality_score": 75,
+        "decision": "DEPLOY",
+        "blocking_reasons": [],
+        "verdict": "Deploy",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 20,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 5,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 18,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [],
+        "profit_factor": 1.0183929230108821,
+        "profit_factor_status": "FINITE",
+        "expectancy": 0.042933,
+        "inputs": {
+          "total_trades": 253,
+          "win_rate": 44.7,
+          "avg_win_pct": 5.318,
+          "avg_loss_pct": 4.221,
+          "max_drawdown_pct": 4.53,
+          "years_tested": 10,
+          "num_parameters": 6,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      }
+    },
+    {
+      "iteration": 7,
+      "timestamp": "2026-12-14T10:37:12+00:00",
+      "changes_from_previous": "run 13: swing_event_20261213T152649.json (trades=176, pf=0.855, ret=-3.06%)",
+      "eval": {
+        "total_score": 68,
+        "quality_score": 68,
+        "decision": "REJECT",
+        "blocking_reasons": [
+          "negative_expectancy"
+        ],
+        "verdict": "Abandon",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 18,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 0,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 18,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [
+          {
+            "id": "negative_expectancy",
+            "severity": "high",
+            "message": "Negative expectancy (-0.445%) \u2014 strategy loses money on average."
+          }
+        ],
+        "profit_factor": 0.8426164817469165,
+        "profit_factor_status": "FINITE",
+        "expectancy": -0.444695,
+        "inputs": {
+          "total_trades": 176,
+          "win_rate": 41.5,
+          "avg_win_pct": 5.737,
+          "avg_loss_pct": 4.83,
+          "max_drawdown_pct": 5.15,
+          "years_tested": 10,
+          "num_parameters": 6,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      }
+    },
+    {
+      "iteration": 8,
+      "timestamp": "2026-12-14T10:37:13+00:00",
+      "changes_from_previous": "run 14: swing_event_20261213T152736.json (trades=253, pf=0.930, ret=-2.08%)",
+      "eval": {
+        "total_score": 75,
+        "quality_score": 75,
+        "decision": "DEPLOY",
+        "blocking_reasons": [],
+        "verdict": "Deploy",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 20,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 5,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 18,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [],
+        "profit_factor": 1.0183929230108821,
+        "profit_factor_status": "FINITE",
+        "expectancy": 0.042933,
+        "inputs": {
+          "total_trades": 253,
+          "win_rate": 44.7,
+          "avg_win_pct": 5.318,
+          "avg_loss_pct": 4.221,
+          "max_drawdown_pct": 4.53,
+          "years_tested": 10,
+          "num_parameters": 6,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      }
+    },
+    {
+      "iteration": 9,
+      "timestamp": "2026-12-14T10:37:15+00:00",
+      "changes_from_previous": "run 15: swing_event_20261213T152835.json (trades=125, pf=0.752, ret=-4.52%)",
+      "eval": {
+        "total_score": 66,
+        "quality_score": 66,
+        "decision": "REJECT",
+        "blocking_reasons": [
+          "negative_expectancy"
+        ],
+        "verdict": "Abandon",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 16,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 0,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 18,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [
+          {
+            "id": "negative_expectancy",
+            "severity": "high",
+            "message": "Negative expectancy (-0.494%) \u2014 strategy loses money on average."
+          }
+        ],
+        "profit_factor": 0.807092907092907,
+        "profit_factor_status": "FINITE",
+        "expectancy": -0.494336,
+        "inputs": {
+          "total_trades": 125,
+          "win_rate": 38.4,
+          "avg_win_pct": 5.386,
+          "avg_loss_pct": 4.16,
+          "max_drawdown_pct": 5.15,
+          "years_tested": 10,
+          "num_parameters": 6,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      }
+    }
+  ]
+}

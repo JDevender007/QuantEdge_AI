@@ -1,0 +1,63 @@
+id: pivot_draft_swing_rule_v1_reframe_cost_defeat_mean_reversion_pullback
+as_of: '2026-12-14'
+concept_id: pullback_mean_reversion_uptrend
+variant: research_probe
+name: Mean Reversion Pullback (pivoted from draft_swing_rule_v1)
+hypothesis_type: mean_reversion
+mechanism_tag: statistical
+regime: bull_trend
+export_ready_v1: false
+entry_family: research_only
+entry:
+  conditions:
+  - rsi_14 < 30
+  - price > sma_200
+  - price < sma_20
+  trend_filter:
+  - sma_50 > sma_200
+  note: Probe setup with small size for hypothesis validation.
+exit:
+  stop_loss_pct: 0.03
+  take_profit_rr: 1.5
+  time_stop_days: 5
+risk:
+  position_sizing: fixed_risk
+  risk_per_trade: 0.005
+  max_positions: 5
+  max_sector_exposure: 0.3
+  sector_group_by: sector
+validation_plan:
+  period: 2016-01-01 to latest
+  entry_timing: next_open
+  hold_days:
+  - 3
+  - 7
+  - 14
+  success_criteria:
+  - win_rate > 55
+  - expected_value_after_costs > 0
+thesis: Trend-following pullback mean reversion in NIFTY-50 names; edge hypothesis
+  is that shallow pullbacks in established uptrends resolve upward more often than
+  costs.
+invalidation_signals:
+- profit factor < 1.0 net of costs over any full walk-forward
+- expectancy negative on validation across 3 consecutive iterations
+- calibration dissolves signal (cycle 26 finding)
+pivot_metadata:
+  pivot_technique: objective_reframe
+  source_strategy_id: draft_swing_rule_v1
+  target_archetype: mean_reversion_pullback
+  what_changed:
+    signal: Objective reframe for cost_defeat
+    horizon: 20d -> 5d
+    risk: 'Criteria: win_rate > 55, expected_value_after_costs > 0'
+  why: Reframe to win rate maximization with smaller targets
+  targeted_triggers:
+  - cost_defeat
+  expected_failure_modes:
+  - Catching falling knives in trend changes
+  - Insufficient recovery within time stop
+  scores:
+    quality_potential: 0.8
+    novelty: 0.5
+    combined: 0.68

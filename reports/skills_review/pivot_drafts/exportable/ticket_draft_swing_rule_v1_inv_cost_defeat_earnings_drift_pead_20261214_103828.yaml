@@ -1,0 +1,29 @@
+id: edge_draft_swing_rule_v1_inv_cost_defeat_earnings_drift_pead
+name: Earnings Drift Pead (pivoted from draft_swing_rule_v1)
+description: Pivot-derived ticket from draft_swing_rule_v1.
+hypothesis_type: earnings_drift
+entry_family: gap_up_continuation
+mechanism_tag: information
+regime: bull_trend
+holding_horizon: 7D
+entry:
+  conditions:
+  - gap_up_detected
+  - close_above_gap_day_high
+  - volume > 2.0 * avg_volume_50
+  trend_filter:
+  - price > sma_200
+  - price > sma_50
+  - sma_50 > sma_200
+risk:
+  position_sizing: fixed_risk
+  risk_per_trade: 0.005
+  max_positions: 5
+  max_sector_exposure: 0.3
+  sector_group_by: sector
+exit:
+  stop_loss_pct: 0.06
+  take_profit_rr: 2.5
+cost_model:
+  commission_per_share: 0.0
+  slippage_bps: 5

@@ -1,0 +1,51 @@
+# Source strategy draft for pivot generation (strategy_draft compatible).
+# Represents the deployed swing rule family as iterated across cycles 12-27.
+id: draft_swing_rule_v1
+as_of: "2026-12-14"
+concept_id: pullback_mean_reversion_uptrend
+variant: research_probe
+name: "EMA20 pullback swing (source for pivot generation)"
+
+hypothesis_type: mean_reversion
+mechanism_tag: trend_pullback_entry
+regime: bull_trend
+export_ready_v1: false
+entry_family: research_only
+
+entry:
+  conditions:
+    - "close > ema_50 (established uptrend)"
+    - "low <= ema_20 * 1.01 (shallow pullback to ema_20)"
+    - "close > ema_20 (reclaim)"
+    - "rsi_14 within [45, 75]"
+    - "momentum_20 > 0"
+    - "atr_pct_14 < 0.05 (volatility ceiling)"
+  trend_filter:
+    - "close > ema_50"
+  note: "Rule entry evaluated on completed daily bars only."
+
+exit:
+  stop_loss_pct: 0.04
+  take_profit_rr: 2.0
+  time_stop_days: 20
+
+risk:
+  position_sizing: fixed_risk
+  risk_per_trade: 0.0025
+  max_positions: 10
+  max_sector_exposure: 0.3
+
+validation_plan:
+  period: "2016-12-12 to 2026-12-11"
+  entry_timing: next_open
+  hold_days: [5, 10, 20]
+  success_criteria:
+    - "validation profit factor > 1.2 net of Indian delivery costs"
+    - "validation net return > 0 after 25bps/side"
+    - "beats PIT equal-weight basket on same period"
+
+thesis: "Trend-following pullback mean reversion in NIFTY-50 names; edge hypothesis is that shallow pullbacks in established uptrends resolve upward more often than costs."
+invalidation_signals:
+  - "profit factor < 1.0 net of costs over any full walk-forward"
+  - expectancy negative on validation across 3 consecutive iterations
+  - "calibration dissolves signal (cycle 26 finding)"

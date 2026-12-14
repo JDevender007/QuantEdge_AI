@@ -1,0 +1,65 @@
+id: pivot_draft_swing_rule_v1_inv_cost_defeat_earnings_drift_pead
+as_of: '2026-12-14'
+concept_id: pullback_mean_reversion_uptrend
+variant: research_probe
+name: Earnings Drift Pead (pivoted from draft_swing_rule_v1)
+hypothesis_type: earnings_drift
+mechanism_tag: information
+regime: bull_trend
+export_ready_v1: true
+entry_family: gap_up_continuation
+entry:
+  conditions:
+  - gap_up_detected
+  - close_above_gap_day_high
+  - volume > 2.0 * avg_volume_50
+  trend_filter:
+  - price > sma_200
+  - price > sma_50
+  - sma_50 > sma_200
+  note: Probe setup with small size for hypothesis validation.
+exit:
+  stop_loss_pct: 0.06
+  take_profit_rr: 2.5
+  time_stop_days: 7
+risk:
+  position_sizing: fixed_risk
+  risk_per_trade: 0.005
+  max_positions: 5
+  max_sector_exposure: 0.3
+  sector_group_by: sector
+validation_plan:
+  period: 2016-01-01 to latest
+  entry_timing: next_open
+  hold_days:
+  - 5
+  - 20
+  - 60
+  success_criteria:
+  - expected_value_after_costs > 0
+  - max_drawdown_pct < 25
+thesis: Trend-following pullback mean reversion in NIFTY-50 names; edge hypothesis
+  is that shallow pullbacks in established uptrends resolve upward more often than
+  costs.
+invalidation_signals:
+- profit factor < 1.0 net of costs over any full walk-forward
+- expectancy negative on validation across 3 consecutive iterations
+- calibration dissolves signal (cycle 26 finding)
+pivot_metadata:
+  pivot_technique: assumption_inversion
+  source_strategy_id: draft_swing_rule_v1
+  target_archetype: earnings_drift_pead
+  what_changed:
+    signal: 'Inversion: horizon -> shorten'
+    horizon: 20d -> 7d
+    risk: stop 0.04 -> 0.06
+  why: Reduce friction exposure
+  targeted_triggers:
+  - cost_defeat
+  expected_failure_modes:
+  - One-day gap fills
+  - Market-wide selloffs overwhelming drift
+  scores:
+    quality_potential: 0.6
+    novelty: 0.9091
+    combined: 0.7236
