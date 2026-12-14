@@ -158,3 +158,15 @@ Suite after the fix: **189 passed, 1 skipped**, `ruff check src tests scripts` c
 - `reports/backtest_eval_*.json` — family evaluations
 - `scripts/build_iteration_history.py`, `scripts/build_residual_edge_inputs.py` — reproducible input builders
 - `src/quantedge/risk/engine.py`, `tests/unit/test_risk_and_costs.py` — cap fix + regression test
+
+## ADDENDUM (2026-12-14, cycle 28): verdicts superseded
+
+A fold-slicing bug found while building PEAD showed that every backtest above ran
+on **truncated, calendar-scrambled data** (`ref_len = min(rows)` sliced each
+symbol at a different date). Corrected runs change the picture: swing 66→74
+DEPLOY, positional 60→79 DEPLOY, intraday 43→43 REJECT (unchanged), PEAD 67
+REFINE — but **no family passes significance (|t|<2) or the promotion gates**,
+and swing dies at 2× costs. See `docs/improvement_cycle_28.md` for the fix,
+corrected numbers, and walk-forward folds. The top-line recommendation ("do not
+trade the rule families yet") still holds, now for a stronger reason: the old
+REJECTs were computed on broken data, and the new DEPLOYs are not significant.

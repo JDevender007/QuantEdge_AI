@@ -13,6 +13,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from quantedge.backtesting.cost_model import load_cost_config
@@ -39,6 +40,53 @@ def filter_signals_point_in_time(signals, symbol: str, pit_index: dict) -> tuple
 
     kept = [s for s in signals if is_member(pit_index, symbol, pd.Timestamp(s.timestamp).date())]
     return kept, int(len(signals) - len(kept))
+
+
+def build_global_calendar(features_by_symbol: dict[str, pd.DataFrame]) -> pd.DatetimeIndex:
+    """Sorted union of all symbol timestamps (the fold calendar)."""
+    stamps: set = set()
+    for feats in features_by_symbol.values():
+        stamps.update(pd.Timestamp(t) for t in feats["timestamp"])
+    return pd.DatetimeIndex(sorted(stamps))
+
+
+def slice_fold_by_calendar(
+    features_by_symbol: dict[str, pd.DataFrame],
+    signals_by_symbol: dict[str, list],
+    calendar: pd.DatetimeIndex,
+    start: int,
+    end: int,
+) -> tuple[dict[str, pd.DataFrame], dict[str, list]]:
+    """Keep bars/signals whose timestamp lies in ``calendar[start:end]``.
+
+    Symbols list on different dates, so a fold must be a DATE range, not a row
+    range: slicing each symbol to ``min(rows)`` cut every symbol at a different
+    date (e.g. first 817 rows = 2016-2020 for one name, 2023-2026 for another),
+    silently discarding most signals while the union equity curve still looked
+    full-length. Signal ``bar_index`` values are remapped into the sliced frame.
+    """
+    if len(calendar) == 0 or start >= end:
+        return {}, {}
+    lo = calendar[start]
+    hi = calendar[end] if end < len(calendar) else None
+    bars_fold: dict[str, pd.DataFrame] = {}
+    sigs_fold: dict[str, list] = {}
+    for symbol, feats in features_by_symbol.items():
+        ts = feats["timestamp"]
+        mask = ts.ge(lo)
+        if hi is not None:
+            mask = mask & ts.lt(hi)
+        positions = np.flatnonzero(mask.to_numpy())
+        if positions.size == 0:
+            continue
+        keep = {int(p): new_i for new_i, p in enumerate(positions)}
+        bars_fold[symbol] = feats.iloc[positions].reset_index(drop=True)
+        shifted = []
+        for s in signals_by_symbol.get(symbol, []):
+            if s.bar_index is not None and int(s.bar_index) in keep:
+                shifted.append(dataclasses.replace(s, bar_index=keep[int(s.bar_index)]))
+        sigs_fold[symbol] = shifted
+    return bars_fold, sigs_fold
 
 
 def _benchmark_curve(data_dir: Path, initial_equity: float) -> pd.DataFrame | None:
@@ -159,22 +207,18 @@ def run_event_backtest(
     trailing_start = config.get("trailing_start_r") if strategy_id != "intraday" else None
     trailing_mult = float(config.get("trailing_atr_mult", 2.0))
 
-    def _slice_fold(start: int, end: int):
-        bars_fold, sigs_fold = {}, {}
-        for symbol, feats in features_by_symbol.items():
-            bars_fold[symbol] = feats.iloc[start:end].reset_index(drop=True)
-            shifted = []
-            for s in signals_by_symbol[symbol]:
-                if s.bar_index is not None and start <= s.bar_index < end:
-                    shifted.append(dataclasses.replace(s, bar_index=int(s.bar_index) - start))
-            sigs_fold[symbol] = shifted
-        return bars_fold, sigs_fold
-
-    # folds defined on the shortest symbol length (all symbols share the calendar here)
-    ref_len = min(len(f) for f in features_by_symbol.values()) if features_by_symbol else 0
+    # Folds are defined on the GLOBAL calendar (union of symbol timestamps).
+    # A row-count slice on min(rows) would cut each symbol at a different date
+    # (listings start on different days) and discard most signals - found and
+    # fixed in cycle 28; see slice_fold_by_calendar's docstring.
+    calendar = build_global_calendar(features_by_symbol)
+    n_cal = len(calendar)
     folds = (
-        fold_boundaries(ref_len, walk_forward_folds) if walk_forward_folds > 1 else [(0, ref_len)]
+        fold_boundaries(n_cal, walk_forward_folds) if walk_forward_folds > 1 else [(0, n_cal)]
     )
+
+    def _slice_fold(start: int, end: int):
+        return slice_fold_by_calendar(features_by_symbol, signals_by_symbol, calendar, start, end)
     fold_results = []
     all_trades: list[dict] = []
     for fi, (start, end) in enumerate(folds):
@@ -194,8 +238,12 @@ def run_event_backtest(
         )
         bench = _benchmark_curve(data_dir, capital) if mode == "delivery" else None
         if bench is not None and walk_forward_folds > 1:
-            # slice benchmark to the fold window by position for reporting
-            bench_fold = bench.iloc[start:end]
+            # slice benchmark to the fold's DATE window (calendar indices)
+            bts = bench["timestamp"]
+            bmask = bts.ge(calendar[start])
+            if end < n_cal:
+                bmask = bmask & bts.lt(calendar[end])
+            bench_fold = bench[bmask]
             bench = bench_fold if len(bench_fold) > 1 else None
         metrics = compute_metrics(
             result["equity_curve"],
@@ -255,6 +303,7 @@ def run_event_backtest(
 
     reports_dir = data_dir.parent / "reports" / "backtests"
     reports_dir.mkdir(parents=True, exist_ok=True)
+    first_feats = next(iter(features_by_symbol.values()), pd.DataFrame({"close": []}))
     payload = {
         "strategy_id": strategy_id,
         "run_id": run_id,
@@ -268,12 +317,7 @@ def run_event_backtest(
         "pit_filtering_applied": pit_index is not None,
         "metrics": pooled_metrics,
         "folds": fold_results if walk_forward_folds > 1 else None,
-        "vectorbt_path_a": run_vectorbt_exploration(
-            next(iter(features_by_symbol.values()))
-            if features_by_symbol
-            else pd.DataFrame({"close": []}),
-            [0] * ref_len,
-        )
+        "vectorbt_path_a": run_vectorbt_exploration(first_feats, [0] * len(first_feats))
         if strategy_id == "swing" and features_by_symbol
         else {"status": "skipped"},
         "costs_config": {

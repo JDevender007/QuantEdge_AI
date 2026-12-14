@@ -11,6 +11,7 @@ from quantedge.backtesting.cost_model import CostConfig, calculate_costs
 from quantedge.backtesting.engine import EventDrivenBacktester
 from quantedge.backtesting.portfolio_simulator import Portfolio
 from quantedge.backtesting.reports import compute_metrics
+from quantedge.backtesting.runner import build_global_calendar, slice_fold_by_calendar
 from quantedge.risk.engine import RiskEngine
 from quantedge.strategies.base import Signal
 
@@ -203,3 +204,76 @@ def test_metrics_on_simple_curve():
     assert m["total_return_pct"] == pytest.approx(0.02)
     assert m["max_drawdown_pct"] == pytest.approx(99_000 / 101_000 - 1)
     assert m["trades"] == 0
+
+
+# --- cycle 28: fold slicing must be calendar-based, not row-count-based -----
+
+
+def _fold_frame(start_day: int, n: int, symbol: str) -> pd.DataFrame:
+    base = pd.Timestamp("2020-01-01", tz="UTC")
+    return pd.DataFrame(
+        {
+            "timestamp": [base + pd.Timedelta(days=start_day + i) for i in range(n)],
+            "symbol": symbol,
+            "close": [100.0 + i for i in range(n)],
+        }
+    )
+
+
+def _fold_signal(symbol: str, bar_index: int, ts) -> Signal:
+    return Signal(
+        strategy_id="swing",
+        symbol=symbol,
+        timestamp=ts,
+        direction=1,
+        entry_ref=100.0,
+        stop_ref=96.0,
+        target_ref=108.0,
+        expected_holding_bars=5,
+        estimated_risk_pct=0.04,
+        expected_return_pct=0.08,
+        confidence=0.5,
+        bar_index=bar_index,
+    )
+
+
+def test_fold_slice_full_range_keeps_symbols_of_unequal_length():
+    """Regression (cycle 28): min-row slicing cut every symbol at a different
+    DATE (A: 2020-01-01..2020-04-09, B: 2020-03-01..2020-04-09) and dropped
+    most signals. The full fold must keep every symbol's full history."""
+    feats = {"A": _fold_frame(0, 100, "A"), "B": _fold_frame(60, 40, "B")}
+    a_sig = _fold_signal("A", 99, feats["A"]["timestamp"].iloc[99])
+    sigs = {"A": [a_sig], "B": []}
+    cal = build_global_calendar(feats)
+    assert len(cal) == 100  # union: days 0..99
+
+    bars, kept = slice_fold_by_calendar(feats, sigs, cal, 0, len(cal))
+    assert len(bars["A"]) == 100  # NOT min(100, 40) = 40
+    assert len(bars["B"]) == 40
+    assert len(kept["A"]) == 1 and kept["A"][0].bar_index == 99
+
+
+def test_fold_slice_date_window_remaps_and_drops_signals():
+    feats = {"A": _fold_frame(0, 100, "A"), "B": _fold_frame(60, 40, "B")}
+    a_ts = feats["A"]["timestamp"]
+    sigs = {
+        "A": [
+            _fold_signal("A", 10, a_ts.iloc[10]),  # day 10: outside window
+            _fold_signal("A", 70, a_ts.iloc[70]),  # day 70: inside window
+        ],
+        "B": [],
+    }
+    cal = build_global_calendar(feats)
+    bars, kept = slice_fold_by_calendar(feats, sigs, cal, 60, len(cal))
+    # window = calendar days 60..99 -> A keeps only its last 40 rows
+    assert len(bars["A"]) == 40
+    assert len(kept["A"]) == 1
+    assert kept["A"][0].bar_index == 10  # 70 remapped into the sliced frame
+    assert bars["A"]["timestamp"].iloc[10] == a_ts.iloc[70]
+
+
+def test_fold_slice_empty_window_returns_nothing():
+    feats = {"A": _fold_frame(0, 10, "A")}
+    cal = build_global_calendar(feats)
+    bars, kept = slice_fold_by_calendar(feats, {"A": []}, cal, 5, 5)
+    assert bars == {} and kept == {}

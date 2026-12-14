@@ -44,6 +44,17 @@ def _instantiate(strategy_id: str, config: dict, data_dir: Path):
         from quantedge.strategies.scalping import ScalpingStrategy
 
         return ScalpingStrategy(config)
+    if strategy_id == "pead":
+        from quantedge.strategies.pead import PeadStrategy
+
+        # official NSE result-announcement timestamps (point-in-time event source)
+        ann_path = Path(data_dir) / "external" / "fundamentals_announcement_dates.parquet"
+        ann = pd.read_parquet(ann_path, engine="pyarrow") if ann_path.is_file() else None
+        if ann is not None:
+            ann = ann.copy()
+            ann["announced_at"] = pd.to_datetime(ann["announced_at"], utc=True)
+            ann["symbol"] = ann["symbol"].astype(str)
+        return PeadStrategy(config, announcements=ann)
     raise ValueError(f"Unknown strategy {strategy_id!r}")
 
 
@@ -187,7 +198,7 @@ def run_strategy_backtest(
 
 def all_strategy_statuses(config_dir: Path | str, data_dir: Path | str) -> list[dict]:
     statuses = []
-    for strategy_id in ("swing", "intraday", "positional", "scalping"):
+    for strategy_id in ("swing", "intraday", "positional", "scalping", "pead"):
         config = load_strategy_config(config_dir, strategy_id)
         strategy = _instantiate(strategy_id, config, Path(data_dir))
         statuses.append(strategy.get_strategy_status())

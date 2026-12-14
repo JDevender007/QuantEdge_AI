@@ -1492,7 +1492,9 @@ def build_parser() -> argparse.ArgumentParser:
     bt_sub = bt_parser.add_subparsers(dest="backtest_command", required=True)
     br = bt_sub.add_parser("run", help="run event-driven backtest through the risk engine")
     br.add_argument(
-        "--strategy", required=True, choices=["swing", "intraday", "positional", "scalping"]
+        "--strategy",
+        required=True,
+        choices=["swing", "intraday", "positional", "scalping", "pead"],
     )
     br.add_argument("--capital", type=float, default=100_000.0)
     br.add_argument(
@@ -1590,7 +1592,9 @@ def build_parser() -> argparse.ArgumentParser:
     strat_sub = strat_parser.add_subparsers(dest="strategies_command", required=True)
     sb = strat_sub.add_parser("backtest", help="prototype backtest (research only, no orders)")
     sb.add_argument(
-        "--strategy", required=True, choices=["swing", "intraday", "positional", "scalping"]
+        "--strategy",
+        required=True,
+        choices=["swing", "intraday", "positional", "scalping", "pead"],
     )
     sb.add_argument("--frequency", default=None)
     sb.add_argument("--symbols", default=None)

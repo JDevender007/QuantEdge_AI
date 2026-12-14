@@ -13,6 +13,7 @@ STRATEGY_FILES = {
     "intraday": "intraday.yaml",
     "positional": "positional.yaml",
     "scalping": "scalping.yaml",
+    "pead": "pead.yaml",
 }
 
 

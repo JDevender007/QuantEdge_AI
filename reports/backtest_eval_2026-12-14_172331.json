@@ -1,0 +1,55 @@
+{
+  "total_score": 79,
+  "quality_score": 79,
+  "decision": "DEPLOY",
+  "blocking_reasons": [],
+  "verdict": "Deploy",
+  "dimensions": [
+    {
+      "name": "Sample Size",
+      "score": 17,
+      "max_score": 20
+    },
+    {
+      "name": "Expectancy",
+      "score": 13,
+      "max_score": 20
+    },
+    {
+      "name": "Risk Management",
+      "score": 13,
+      "max_score": 20
+    },
+    {
+      "name": "Robustness",
+      "score": 16,
+      "max_score": 20
+    },
+    {
+      "name": "Execution Realism",
+      "score": 20,
+      "max_score": 20
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "over_optimized",
+      "severity": "medium",
+      "message": "7 parameters suggests over-optimization / curve-fitting risk."
+    }
+  ],
+  "profit_factor": 1.274858440099694,
+  "profit_factor_status": "FINITE",
+  "expectancy": 0.98054206,
+  "inputs": {
+    "total_trades": 145,
+    "win_rate": 47.59,
+    "avg_win_pct": 9.5566,
+    "avg_loss_pct": 6.8068,
+    "max_drawdown_pct": 3.6,
+    "years_tested": 10,
+    "num_parameters": 7,
+    "slippage_tested": true,
+    "max_acceptable_drawdown_pct": 50
+  }
+}

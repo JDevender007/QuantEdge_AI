@@ -1,0 +1,63 @@
+{
+  "total_score": 43,
+  "quality_score": 43,
+  "decision": "REJECT",
+  "blocking_reasons": [
+    "negative_expectancy",
+    "short_test_period"
+  ],
+  "verdict": "Abandon",
+  "dimensions": [
+    {
+      "name": "Sample Size",
+      "score": 8,
+      "max_score": 20
+    },
+    {
+      "name": "Expectancy",
+      "score": 0,
+      "max_score": 20
+    },
+    {
+      "name": "Risk Management",
+      "score": 12,
+      "max_score": 20
+    },
+    {
+      "name": "Robustness",
+      "score": 3,
+      "max_score": 20
+    },
+    {
+      "name": "Execution Realism",
+      "score": 20,
+      "max_score": 20
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "short_test_period",
+      "severity": "medium",
+      "message": "Only 1 years tested — may miss regime changes (minimum 5 recommended)."
+    },
+    {
+      "id": "negative_expectancy",
+      "severity": "high",
+      "message": "Negative expectancy (-0.154%) — strategy loses money on average."
+    }
+  ],
+  "profit_factor": 0.6421665473633977,
+  "profit_factor_status": "FINITE",
+  "expectancy": -0.15446704,
+  "inputs": {
+    "total_trades": 34,
+    "win_rate": 44.12,
+    "avg_win_pct": 0.6283,
+    "avg_loss_pct": 0.7725,
+    "max_drawdown_pct": 1.741,
+    "years_tested": 1,
+    "num_parameters": 5,
+    "slippage_tested": true,
+    "max_acceptable_drawdown_pct": 50
+  }
+}

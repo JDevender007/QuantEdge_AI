@@ -1,0 +1,12 @@
+# PEAD gap-up continuation (cycle 28 research probe; pivot from swing_rule_v1).
+# RESEARCH ONLY - disabled by default; the risk engine blocks it (strategy_disabled)
+# unless an offline --research-override is passed. Never enabled for paper/live
+# without passing the promotion gates (walk-forward, backtest-expert, residual edge).
+enabled: false
+gap_up_min_pct: 0.02        # minimum overnight/session gap to count as a gap-up
+volume_mult: 2.0            # event-bar volume > 2x prior 50-bar average volume
+stop_loss_pct: 0.06         # 6% stop (pivot ticket)
+reward_risk: 2.5            # take profit at 2.5R (pivot ticket)
+max_holding_bars: 7         # time stop, trading days (pivot ticket)
+confidence: 0.6
+transaction_cost_per_side_pct: 0.001
