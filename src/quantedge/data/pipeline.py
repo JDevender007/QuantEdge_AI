@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from quantedge.core.exceptions import ProviderError
@@ -61,6 +61,8 @@ class IngestionPipeline:
         frequency: str = "1d",
         period: str = "1y",
         ingestion_timestamp: datetime | None = None,
+        start: date | None = None,
+        end: date | None = None,
     ) -> IngestionResult:
         ingested_at = ingestion_timestamp or datetime.now(UTC)
         provider_symbol = instrument.provider_symbol or instrument.symbol
@@ -68,7 +70,7 @@ class IngestionPipeline:
 
         try:
             bars = self.provider.get_historical_data(
-                symbol=provider_symbol, frequency=frequency, period=period
+                symbol=provider_symbol, frequency=frequency, period=period, start=start, end=end
             )
         except ProviderError as exc:
             result.error = str(exc)
@@ -157,6 +159,8 @@ def run_download(
     frequency: str = "1d",
     period: str = "1y",
     symbols: list[str] | None = None,
+    start: date | None = None,
+    end: date | None = None,
 ) -> tuple[list[IngestionResult], Path]:
     """Ingest every selected instrument; always write the quality report."""
     selected = [i for i in instruments if not symbols or i.symbol in symbols]
@@ -165,7 +169,8 @@ def run_download(
     store = ParquetStore(data_dir)
     pipeline = IngestionPipeline(provider, store, reports_dir)
     results = [
-        pipeline.ingest_symbol(inst, frequency=frequency, period=period) for inst in selected
+        pipeline.ingest_symbol(inst, frequency=frequency, period=period, start=start, end=end)
+        for inst in selected
     ]
     report_path = pipeline.write_quality_report(results, datetime.now(UTC))
     return results, report_path

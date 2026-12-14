@@ -1,0 +1,22 @@
+{
+  "run_timestamp": "2026-12-14T12:16:14.272665+00:00",
+  "provider": "yahoo_finance_chart",
+  "summary": {
+    "symbols_ok": 0,
+    "symbols_failed": 1,
+    "rows_raw_total": 0,
+    "rows_processed_total": 0
+  },
+  "results": [
+    {
+      "symbol": "RELIANCE",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Yahoo HTTP 400 for https://query2.finance.yahoo.com/v8/finance/chart/RELIANCE.NS: '{\"chart\":{\"result\":null,\"error\":{\"code\":\"Bad Request\",\"description\":\"Invalid input - start date cannot be after end date. startDate = 1262284200, endDate = -1\"}}}'"
+    }
+  ]
+}

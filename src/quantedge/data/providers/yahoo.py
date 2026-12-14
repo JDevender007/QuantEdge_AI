@@ -243,6 +243,9 @@ class YahooChartProvider(BaseProvider):
                 params["period2"] = int(
                     datetime.combine(end, datetime.min.time(), tzinfo=IST).timestamp()
                 )
+            elif start is not None:
+                # Yahoo rejects period1 without period2 ("endDate = -1")
+                params["period2"] = int(datetime.now(UTC).timestamp())
         else:
             chosen = period or "1y"
             if chosen not in _VALID_RANGES:

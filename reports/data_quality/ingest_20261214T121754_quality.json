@@ -1,0 +1,5421 @@
+{
+  "run_timestamp": "2026-12-14T12:17:54.999644+00:00",
+  "provider": "yahoo_finance_chart",
+  "summary": {
+    "symbols_ok": 51,
+    "symbols_failed": 0,
+    "rows_raw_total": 197546,
+    "rows_processed_total": 197219
+  },
+  "results": [
+    {
+      "symbol": "^NSEI",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4162,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\IDX_NSEI_1d_20261214T121719.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\IDX_NSEI_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "^NSEI",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 28,
+            "high": 28,
+            "low": 28,
+            "close": 28,
+            "volume": 28,
+            "adj_close": 28
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4162,
+          "dropped_missing_ohlc": 28,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "^NSEI",
+          "data_frequency": "1d",
+          "total_records": 4162,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 260,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:19.397878+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ADANIENT",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ADANIENT_1d_20261214T121721.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ADANIENT_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ADANIENT",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 11,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "11 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ADANIENT",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 11,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "11 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:21.087601+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ADANIPORTS_1d_20261214T121721.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ADANIPORTS_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ADANIPORTS",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ADANIPORTS",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:21.799188+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\APOLLOHOSP_1d_20261214T121722.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\APOLLOHOSP_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "APOLLOHOSP",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "APOLLOHOSP",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:22.706377+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ASIANPAINT_1d_20261214T121723.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ASIANPAINT_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ASIANPAINT",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ASIANPAINT",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:23.764353+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "AXISBANK",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\AXISBANK_1d_20261214T121724.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\AXISBANK_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "AXISBANK",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "AXISBANK",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:24.368997+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\BAJAJ-AUTO_1d_20261214T121724.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\BAJAJ-AUTO_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "BAJAJ-AUTO",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "BAJAJ-AUTO",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:24.936290+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\BAJAJFINSV_1d_20261214T121725.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\BAJAJFINSV_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "BAJAJFINSV",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 2,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "2 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "BAJAJFINSV",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 2,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "2 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:25.585626+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\BAJFINANCE_1d_20261214T121726.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\BAJFINANCE_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "BAJFINANCE",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "BAJFINANCE",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:26.239679+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "BEL",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\BEL_1d_20261214T121726.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\BEL_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "BEL",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "BEL",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:26.910213+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\BHARTIARTL_1d_20261214T121727.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\BHARTIARTL_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "BHARTIARTL",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "BHARTIARTL",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:27.886865+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "BSE",
+      "status": "ok",
+      "rows_raw": 2435,
+      "rows_processed": 2435,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\BSE_1d_20261214T121728.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\BSE_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "BSE",
+          "data_frequency": "1d",
+          "total_records": 2435,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 140,
+          "missing_session_dates_sample": [
+            "2017-02-24",
+            "2017-03-13",
+            "2017-04-04",
+            "2017-04-14",
+            "2017-05-01",
+            "2017-06-26",
+            "2017-08-15",
+            "2017-08-25",
+            "2017-10-02",
+            "2017-10-20"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2017-02-03 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 2435,
+          "rows_after": 2435,
+          "dropped_missing_ohlc": 0,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "BSE",
+          "data_frequency": "1d",
+          "total_records": 2435,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 140,
+          "missing_session_dates_sample": [
+            "2017-02-24",
+            "2017-03-13",
+            "2017-04-04",
+            "2017-04-14",
+            "2017-05-01",
+            "2017-06-26",
+            "2017-08-15",
+            "2017-08-25",
+            "2017-10-02",
+            "2017-10-20"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2017-02-03 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:28.596020+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "CIPLA",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\CIPLA_1d_20261214T121729.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\CIPLA_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "CIPLA",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "CIPLA",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:29.211333+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "COALINDIA",
+      "status": "ok",
+      "rows_raw": 3978,
+      "rows_processed": 3972,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\COALINDIA_1d_20261214T121730.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\COALINDIA_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "COALINDIA",
+          "data_frequency": "1d",
+          "total_records": 3978,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 6,
+            "high": 6,
+            "low": 6,
+            "close": 6,
+            "volume": 6,
+            "adj_close": 6
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 234,
+          "missing_session_dates_sample": [
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17",
+            "2011-01-26",
+            "2011-03-02",
+            "2011-04-12",
+            "2011-04-14",
+            "2011-04-22",
+            "2011-08-15",
+            "2011-08-31"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-11-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 3978,
+          "rows_after": 3972,
+          "dropped_missing_ohlc": 6,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "COALINDIA",
+          "data_frequency": "1d",
+          "total_records": 3972,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 234,
+          "missing_session_dates_sample": [
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17",
+            "2011-01-26",
+            "2011-03-02",
+            "2011-04-12",
+            "2011-04-14",
+            "2011-04-22",
+            "2011-08-15",
+            "2011-08-31"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-11-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:30.375036+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "DRREDDY",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\DRREDDY_1d_20261214T121731.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\DRREDDY_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "DRREDDY",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "DRREDDY",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:31.125384+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "EICHERMOT",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\EICHERMOT_1d_20261214T121731.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\EICHERMOT_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "EICHERMOT",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "EICHERMOT",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:31.950022+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ETERNAL",
+      "status": "ok",
+      "rows_raw": 1333,
+      "rows_processed": 1333,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ETERNAL_1d_20261214T121732.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ETERNAL_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ETERNAL",
+          "data_frequency": "1d",
+          "total_records": 1333,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 75,
+          "missing_session_dates_sample": [
+            "2021-08-19",
+            "2021-09-10",
+            "2021-10-15",
+            "2021-11-05",
+            "2021-11-19",
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-07-23 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1333,
+          "rows_after": 1333,
+          "dropped_missing_ohlc": 0,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ETERNAL",
+          "data_frequency": "1d",
+          "total_records": 1333,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 75,
+          "missing_session_dates_sample": [
+            "2021-08-19",
+            "2021-09-10",
+            "2021-10-15",
+            "2021-11-05",
+            "2021-11-19",
+            "2022-01-26",
+            "2022-03-01",
+            "2022-03-18",
+            "2022-04-14",
+            "2022-04-15"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2021-07-23 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:32.817440+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "GRASIM",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\GRASIM_1d_20261214T121733.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\GRASIM_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "GRASIM",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "GRASIM",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:33.153808+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "HCLTECH",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4184,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\HCLTECH_1d_20261214T121733.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\HCLTECH_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "HCLTECH",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 6,
+            "high": 6,
+            "low": 6,
+            "close": 6,
+            "volume": 6,
+            "adj_close": 6
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4184,
+          "dropped_missing_ohlc": 6,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "HCLTECH",
+          "data_frequency": "1d",
+          "total_records": 4184,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:33.745104+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "HDFCBANK",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\HDFCBANK_1d_20261214T121734.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\HDFCBANK_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "HDFCBANK",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "HDFCBANK",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:34.567962+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "status": "ok",
+      "rows_raw": 2240,
+      "rows_processed": 2240,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\HDFCLIFE_1d_20261214T121735.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\HDFCLIFE_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "HDFCLIFE",
+          "data_frequency": "1d",
+          "total_records": 2240,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 130,
+          "missing_session_dates_sample": [
+            "2017-12-25",
+            "2018-01-26",
+            "2018-02-13",
+            "2018-03-02",
+            "2018-03-29",
+            "2018-03-30",
+            "2018-05-01",
+            "2018-08-15",
+            "2018-08-22",
+            "2018-09-13"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2017-11-17 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 2240,
+          "rows_after": 2240,
+          "dropped_missing_ohlc": 0,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "HDFCLIFE",
+          "data_frequency": "1d",
+          "total_records": 2240,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 130,
+          "missing_session_dates_sample": [
+            "2017-12-25",
+            "2018-01-26",
+            "2018-02-13",
+            "2018-03-02",
+            "2018-03-29",
+            "2018-03-30",
+            "2018-05-01",
+            "2018-08-15",
+            "2018-08-22",
+            "2018-09-13"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2017-11-17 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:35.202495+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "HINDALCO",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\HINDALCO_1d_20261214T121735.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\HINDALCO_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "HINDALCO",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "HINDALCO",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:35.770828+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\HINDUNILVR_1d_20261214T121736.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\HINDUNILVR_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "HINDUNILVR",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "HINDUNILVR",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:36.450746+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ICICIBANK",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ICICIBANK_1d_20261214T121736.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ICICIBANK_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ICICIBANK",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ICICIBANK",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:36.992215+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "INDIGO",
+      "status": "ok",
+      "rows_raw": 2738,
+      "rows_processed": 2738,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\INDIGO_1d_20261214T121737.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\INDIGO_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "INDIGO",
+          "data_frequency": "1d",
+          "total_records": 2738,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 160,
+          "missing_session_dates_sample": [
+            "2015-11-11",
+            "2015-11-12",
+            "2015-11-25",
+            "2015-12-25",
+            "2016-01-26",
+            "2016-03-07",
+            "2016-03-24",
+            "2016-03-25",
+            "2016-04-14",
+            "2016-04-15"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2015-11-10 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 2738,
+          "rows_after": 2738,
+          "dropped_missing_ohlc": 0,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "INDIGO",
+          "data_frequency": "1d",
+          "total_records": 2738,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 160,
+          "missing_session_dates_sample": [
+            "2015-11-11",
+            "2015-11-12",
+            "2015-11-25",
+            "2015-12-25",
+            "2016-01-26",
+            "2016-03-07",
+            "2016-03-24",
+            "2016-03-25",
+            "2016-04-14",
+            "2016-04-15"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2015-11-10 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:37.558595+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "INFY",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\INFY_1d_20261214T121738.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\INFY_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "INFY",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "INFY",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:38.177585+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ITC",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ITC_1d_20261214T121738.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ITC_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ITC",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ITC",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:38.764031+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "JIOFIN",
+      "status": "ok",
+      "rows_raw": 818,
+      "rows_processed": 818,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\JIOFIN_1d_20261214T121739.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\JIOFIN_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "JIOFIN",
+          "data_frequency": "1d",
+          "total_records": 818,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 49,
+          "missing_session_dates_sample": [
+            "2023-09-19",
+            "2023-10-02",
+            "2023-10-24",
+            "2023-11-14",
+            "2023-11-27",
+            "2023-12-25",
+            "2024-01-22",
+            "2024-01-26",
+            "2024-03-08",
+            "2024-03-25"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2023-08-21 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 818,
+          "rows_after": 818,
+          "dropped_missing_ohlc": 0,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "JIOFIN",
+          "data_frequency": "1d",
+          "total_records": 818,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 49,
+          "missing_session_dates_sample": [
+            "2023-09-19",
+            "2023-10-02",
+            "2023-10-24",
+            "2023-11-14",
+            "2023-11-27",
+            "2023-12-25",
+            "2024-01-22",
+            "2024-01-26",
+            "2024-03-08",
+            "2024-03-25"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2023-08-21 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:39.437150+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\JSWSTEEL_1d_20261214T121739.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\JSWSTEEL_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "JSWSTEEL",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "JSWSTEEL",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:39.719734+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\KOTAKBANK_1d_20261214T121741.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\KOTAKBANK_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "KOTAKBANK",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "KOTAKBANK",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:41.725910+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "LT",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\LT_1d_20261214T121742.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\LT_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "LT",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "LT",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:42.360992+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "M&M",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\M&M_1d_20261214T121742.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\M&M_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "M&M",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "M&M",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:42.921601+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "MARUTI",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\MARUTI_1d_20261214T121743.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\MARUTI_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "MARUTI",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "MARUTI",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:43.603365+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "status": "ok",
+      "rows_raw": 1562,
+      "rows_processed": 1562,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\MAXHEALTH_1d_20261214T121744.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\MAXHEALTH_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "MAXHEALTH",
+          "data_frequency": "1d",
+          "total_records": 1562,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 87,
+          "missing_session_dates_sample": [
+            "2020-10-02",
+            "2020-11-16",
+            "2020-11-30",
+            "2020-12-25",
+            "2021-01-26",
+            "2021-03-11",
+            "2021-03-29",
+            "2021-04-02",
+            "2021-04-14",
+            "2021-04-21"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2020-08-21 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 1562,
+          "rows_after": 1562,
+          "dropped_missing_ohlc": 0,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "MAXHEALTH",
+          "data_frequency": "1d",
+          "total_records": 1562,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 87,
+          "missing_session_dates_sample": [
+            "2020-10-02",
+            "2020-11-16",
+            "2020-11-30",
+            "2020-12-25",
+            "2021-01-26",
+            "2021-03-11",
+            "2021-03-29",
+            "2021-04-02",
+            "2021-04-14",
+            "2021-04-21"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2020-08-21 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:44.211170+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "NESTLEIND",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\NESTLEIND_1d_20261214T121744.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\NESTLEIND_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "NESTLEIND",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "NESTLEIND",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:44.503191+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "NTPC",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\NTPC_1d_20261214T121745.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\NTPC_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "NTPC",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "NTPC",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:45.209978+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ONGC",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ONGC_1d_20261214T121745.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ONGC_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ONGC",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ONGC",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:45.746137+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "POWERGRID",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\POWERGRID_1d_20261214T121746.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\POWERGRID_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "POWERGRID",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "POWERGRID",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:46.656074+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "RELIANCE",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\RELIANCE_1d_20261214T121747.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\RELIANCE_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "RELIANCE",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "RELIANCE",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:47.293222+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "SBILIFE",
+      "status": "ok",
+      "rows_raw": 2272,
+      "rows_processed": 2272,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\SBILIFE_1d_20261214T121748.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\SBILIFE_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "SBILIFE",
+          "data_frequency": "1d",
+          "total_records": 2272,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 131,
+          "missing_session_dates_sample": [
+            "2017-10-20",
+            "2017-12-25",
+            "2018-01-26",
+            "2018-02-13",
+            "2018-03-02",
+            "2018-03-29",
+            "2018-03-30",
+            "2018-05-01",
+            "2018-08-15",
+            "2018-08-22"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2017-10-03 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 2272,
+          "rows_after": 2272,
+          "dropped_missing_ohlc": 0,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "SBILIFE",
+          "data_frequency": "1d",
+          "total_records": 2272,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 131,
+          "missing_session_dates_sample": [
+            "2017-10-20",
+            "2017-12-25",
+            "2018-01-26",
+            "2018-02-13",
+            "2018-03-02",
+            "2018-03-29",
+            "2018-03-30",
+            "2018-05-01",
+            "2018-08-15",
+            "2018-08-22"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2017-10-03 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:48.146941+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "SBIN",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\SBIN_1d_20261214T121748.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\SBIN_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "SBIN",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "SBIN",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:48.619498+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\SHRIRAMFIN_1d_20261214T121749.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\SHRIRAMFIN_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "SHRIRAMFIN",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "SHRIRAMFIN",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:49.234151+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\SUNPHARMA_1d_20261214T121749.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\SUNPHARMA_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "SUNPHARMA",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "SUNPHARMA",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:49.769377+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "TATACONSUM",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\TATACONSUM_1d_20261214T121750.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\TATACONSUM_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "TATACONSUM",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "TATACONSUM",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:50.261370+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "TATASTEEL",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\TATASTEEL_1d_20261214T121750.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\TATASTEEL_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "TATASTEEL",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "TATASTEEL",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:50.758778+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "TCS",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\TCS_1d_20261214T121751.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\TCS_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "TCS",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "TCS",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:51.504116+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "TECHM",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\TECHM_1d_20261214T121752.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\TECHM_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "TECHM",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "TECHM",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:52.176216+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "TITAN",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\TITAN_1d_20261214T121752.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\TITAN_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "TITAN",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "TITAN",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:52.674484+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "TMPV",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\TMPV_1d_20261214T121753.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\TMPV_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "TMPV",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 2,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "2 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "TMPV",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 2,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "2 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:53.318199+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "TRENT",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\TRENT_1d_20261214T121753.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\TRENT_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "TRENT",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "TRENT",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 1,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "1 daily moves >20% (verify vs splits/news)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:53.837680+00:00"
+      },
+      "error": null
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "status": "ok",
+      "rows_raw": 4190,
+      "rows_processed": 4183,
+      "raw_path": "D:\\Projects\\QuantEdge-AI\\data\\raw\\yahoo_finance_chart\\ULTRACEMCO_1d_20261214T121754.csv",
+      "processed_path": "D:\\Projects\\QuantEdge-AI\\data\\processed\\bars\\ULTRACEMCO_1d.parquet",
+      "report": {
+        "raw_validation": {
+          "symbol": "ULTRACEMCO",
+          "data_frequency": "1d",
+          "total_records": 4190,
+          "status": "critical_fail",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 7,
+            "high": 7,
+            "low": 7,
+            "close": 7,
+            "volume": 7,
+            "adj_close": 7
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [
+            "missing OHLC values"
+          ],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)",
+            "missing volume values (common for indices)"
+          ]
+        },
+        "cleaning": {
+          "rows_before": 4190,
+          "rows_after": 4183,
+          "dropped_missing_ohlc": 7,
+          "dropped_exact_duplicates": 0
+        },
+        "cleaned_validation": {
+          "symbol": "ULTRACEMCO",
+          "data_frequency": "1d",
+          "total_records": 4183,
+          "status": "pass_with_warnings",
+          "duplicate_timestamps": 0,
+          "conflicting_duplicates": 0,
+          "exact_duplicate_rows": 0,
+          "missing_values": {
+            "open": 0,
+            "high": 0,
+            "low": 0,
+            "close": 0,
+            "volume": 0,
+            "adj_close": 0
+          },
+          "invalid_ohlc": 0,
+          "negative_price": 0,
+          "negative_volume": 0,
+          "out_of_order": 0,
+          "missing_weekday_sessions": 241,
+          "missing_session_dates_sample": [
+            "2010-01-26",
+            "2010-02-12",
+            "2010-03-01",
+            "2010-03-24",
+            "2010-04-02",
+            "2010-04-14",
+            "2010-09-10",
+            "2010-11-05",
+            "2010-11-17",
+            "2010-12-17"
+          ],
+          "extreme_jumps": 0,
+          "first_timestamp": "2010-01-04 03:45:00+00:00",
+          "last_timestamp": "2026-12-14 03:45:00+00:00",
+          "critical_reasons": [],
+          "warnings": [
+            "missing weekday sessions detected; exchange holidays are not excluded yet (official calendar pending)"
+          ]
+        },
+        "provider": "yahoo_finance_chart",
+        "frequency": "1d",
+        "period": "1y",
+        "ingestion_timestamp": "2026-12-14T12:17:54.424795+00:00"
+      },
+      "error": null
+    }
+  ]
+}

@@ -97,6 +97,10 @@ def _cmd_data_download(args) -> int:
         symbols = (
             [s.strip() for s in args.symbols.split(",") if s.strip()] if args.symbols else None
         )
+        from datetime import date as _date
+
+        start = _date.fromisoformat(args.start) if getattr(args, "start", None) else None
+        end = _date.fromisoformat(args.end) if getattr(args, "end", None) else None
         results, report_path = run_download(
             provider,
             universe.instruments(),
@@ -105,6 +109,8 @@ def _cmd_data_download(args) -> int:
             frequency=args.frequency or ds_config.frequency,
             period=args.period or ds_config.period,
             symbols=symbols,
+            start=start,
+            end=end,
         )
     except (ConfigError, ProviderError) as exc:
         print(f"DATA ERROR: {exc}", file=sys.stderr)
@@ -1378,6 +1384,13 @@ def build_parser() -> argparse.ArgumentParser:
     dl.add_argument("--provider", default=None, help="yahoo (default from config) or csv")
     dl.add_argument("--frequency", default=None, help="1m, 5m, 15m, 60m, 1d (default from config)")
     dl.add_argument("--period", default=None, help="yahoo range: 1mo, 6mo, 1y, 2y, 5y, max")
+    dl.add_argument(
+        "--start",
+        default=None,
+        help="ISO date lower bound (e.g. 2010-01-01); sends period1 to the provider, "
+        "which keeps daily granularity where yahoo range=max would return monthly",
+    )
+    dl.add_argument("--end", default=None, help="ISO date upper bound (default: now)")
     dl.add_argument(
         "--symbols", default=None, help="comma-separated canonical symbols, e.g. RELIANCE,TCS"
     )

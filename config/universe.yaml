@@ -212,3 +212,107 @@ symbols:
     exchange: NSE
     yahoo_symbol: "ULTRACEMCO.NS"
     instrument_type: equity
+  # Cycle 29: historical NIFTY members held in data/processed/bars for the
+  # strategy backtests (bars existed from the cycle-2 expansion but were not
+  # re-downloadable because they were missing here). Added so `data download`
+  # keeps them current; membership gating stays in config/universe_history.csv.
+  - symbol: "ABB"
+    exchange: NSE
+    yahoo_symbol: "ABB.NS"
+    instrument_type: equity
+  - symbol: "ACC"
+    exchange: NSE
+    yahoo_symbol: "ACC.NS"
+    instrument_type: equity
+  - symbol: "AMBUJACEM"
+    exchange: NSE
+    yahoo_symbol: "AMBUJACEM.NS"
+    instrument_type: equity
+  - symbol: "AUROPHARMA"
+    exchange: NSE
+    yahoo_symbol: "AUROPHARMA.NS"
+    instrument_type: equity
+  - symbol: "BANKBARODA"
+    exchange: NSE
+    yahoo_symbol: "BANKBARODA.NS"
+    instrument_type: equity
+  - symbol: "BHEL"
+    exchange: NSE
+    yahoo_symbol: "BHEL.NS"
+    instrument_type: equity
+  - symbol: "BOSCHLTD"
+    exchange: NSE
+    yahoo_symbol: "BOSCHLTD.NS"
+    instrument_type: equity
+  - symbol: "BPCL"
+    exchange: NSE
+    yahoo_symbol: "BPCL.NS"
+    instrument_type: equity
+  - symbol: "BRITANNIA"
+    exchange: NSE
+    yahoo_symbol: "BRITANNIA.NS"
+    instrument_type: equity
+  - symbol: "DIVISLAB"
+    exchange: NSE
+    yahoo_symbol: "DIVISLAB.NS"
+    instrument_type: equity
+  - symbol: "GAIL"
+    exchange: NSE
+    yahoo_symbol: "GAIL.NS"
+    instrument_type: equity
+  - symbol: "HEROMOTOCO"
+    exchange: NSE
+    yahoo_symbol: "HEROMOTOCO.NS"
+    instrument_type: equity
+  - symbol: "HINDPETRO"
+    exchange: NSE
+    yahoo_symbol: "HINDPETRO.NS"
+    instrument_type: equity
+  - symbol: "IDEA"
+    exchange: NSE
+    yahoo_symbol: "IDEA.NS"
+    instrument_type: equity
+  - symbol: "INDUSINDBK"
+    exchange: NSE
+    yahoo_symbol: "INDUSINDBK.NS"
+    instrument_type: equity
+  - symbol: "IOC"
+    exchange: NSE
+    yahoo_symbol: "IOC.NS"
+    instrument_type: equity
+  - symbol: "LUPIN"
+    exchange: NSE
+    yahoo_symbol: "LUPIN.NS"
+    instrument_type: equity
+  - symbol: "PNB"
+    exchange: NSE
+    yahoo_symbol: "PNB.NS"
+    instrument_type: equity
+  - symbol: "SHREECEM"
+    exchange: NSE
+    yahoo_symbol: "SHREECEM.NS"
+    instrument_type: equity
+  - symbol: "TATAPOWER"
+    exchange: NSE
+    yahoo_symbol: "TATAPOWER.NS"
+    instrument_type: equity
+  - symbol: "UPL"
+    exchange: NSE
+    yahoo_symbol: "UPL.NS"
+    instrument_type: equity
+  - symbol: "VEDL"
+    exchange: NSE
+    yahoo_symbol: "VEDL.NS"
+    instrument_type: equity
+  - symbol: "WIPRO"
+    exchange: NSE
+    yahoo_symbol: "WIPRO.NS"
+    instrument_type: equity
+  - symbol: "YESBANK"
+    exchange: NSE
+    yahoo_symbol: "YESBANK.NS"
+    instrument_type: equity
+  - symbol: "ZEEL"
+    exchange: NSE
+    yahoo_symbol: "ZEEL.NS"
+    instrument_type: equity
