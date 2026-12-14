@@ -1,0 +1,127 @@
+{
+  "strategy_id": "swing",
+  "signal_source": "rule",
+  "mode": "delivery",
+  "capital_inr": 100000.0,
+  "equity_inr": 100000.0,
+  "cash_inr": 100000.0,
+  "total_return_pct": 0.0,
+  "closed_trades": 0,
+  "realized_pnl_inr": 0.0,
+  "open_positions": [],
+  "orders_by_status": {
+    "PENDING": 10
+  },
+  "risk_rejection_reasons": {},
+  "duplicate_orders_prevented": 0,
+  "by_date": {},
+  "eod_equity": {},
+  "incidents": [
+    {
+      "timestamp": "2026-12-13 12:51:23.604682+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 12:53:04.660406+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 12:53:07.878463+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 13:19:35.619133+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 13:19:43.352168+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 13:20:22.214701+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 13:20:27.388804+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 13:30:58.144191+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 13:31:05.428269+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 13:31:42.354514+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 13:31:48.042656+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 17:53:23.100946+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 5
+    },
+    {
+      "timestamp": "2026-12-13 17:57:57.638150+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 18:13:29.618362+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 18:13:52.111143+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-14 03:52:13.638302+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-14 03:57:59.503526+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    }
+  ],
+  "health": {
+    "broker_connected": true,
+    "kill_switch": {
+      "active": false,
+      "reason": null,
+      "triggered_at": null
+    },
+    "data_feed_ok": true,
+    "data_feed_error": null,
+    "open_positions": 0,
+    "pending_orders": 10,
+    "equity_inr": 100000.0,
+    "cash_inr": 100000.0
+  },
+  "reconciliation": {
+    "status": "ok",
+    "mismatches": [],
+    "ledger_issues": [],
+    "expected_positions": {},
+    "actual_positions": {}
+  }
+}

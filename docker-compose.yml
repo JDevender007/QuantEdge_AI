@@ -52,7 +52,7 @@ services:
     image: quantedge-ai:slim
     container_name: quantedge-paper
     profiles: ["paper"]
-    restart: "no"
+    restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
