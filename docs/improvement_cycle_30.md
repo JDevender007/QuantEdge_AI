@@ -19,8 +19,10 @@ fails every promotion gate.**
   2026-12-17.
 - Features / labels / regimes regenerated (EXIT=0). HMM re-fit on the longer
   panel: **HIGH_VOLATILITY 1,105 → 1,800 bars**; the Dec 15–17 fall (RELIANCE
-  1283 → 1244) sits at ~0.99 regime probability — the shadow-barrier gate's
-  target regime is finally active (**0 signals so far**).
+  1283 → 1244) sits at ~0.99 HMM regime probability (**0 signals so far**).
+  ⚠️ Corrigendum (same day): the live shadow gate checks `regime_rule`, not
+  the HMM — and the rule label has been BULL_TREND since 2026-12-07, so the
+  barrier is **not** armed. See `docs/regime_diagnostic_20261217.md` §4.
 - **Paper clock catch-up** (`--resume`, 1 cycle): 10 → **7 open positions**.
   Three brackets closed during the drop:
 

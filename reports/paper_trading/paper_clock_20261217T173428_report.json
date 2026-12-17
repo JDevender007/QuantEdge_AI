@@ -1,0 +1,227 @@
+{
+  "strategy_id": "swing",
+  "signal_source": "rule",
+  "mode": "delivery",
+  "capital_inr": 100000.0,
+  "equity_inr": 99440.3172863592,
+  "cash_inr": 67019.21755491389,
+  "total_return_pct": -0.005596827136407967,
+  "closed_trades": 3,
+  "realized_pnl_inr": -112.51932851461396,
+  "open_positions": [
+    {
+      "symbol": "ASIANPAINT",
+      "quantity": 2,
+      "avg_price": 2641.848,
+      "entry_costs_inr": 9.907173050015999
+    },
+    {
+      "symbol": "BSE",
+      "quantity": 1,
+      "avg_price": 4092.863,
+      "entry_costs_inr": 7.6743063966979985
+    },
+    {
+      "symbol": "HDFCBANK",
+      "quantity": 6,
+      "avg_price": 875.1621727844238,
+      "entry_costs_inr": 9.845815988584455
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "quantity": 10,
+      "avg_price": 524.2667544311523,
+      "entry_costs_inr": 9.830242808291146
+    },
+    {
+      "symbol": "M&M",
+      "quantity": 1,
+      "avg_price": 3515.4590999999996,
+      "entry_costs_inr": 6.591647523618599
+    },
+    {
+      "symbol": "POWERGRID",
+      "quantity": 18,
+      "avg_price": 266.63652721557617,
+      "entry_costs_inr": 8.99920356857023
+    },
+    {
+      "symbol": "TATACONSUM",
+      "quantity": 4,
+      "avg_price": 1155.4081955688475,
+      "entry_costs_inr": 8.665774061874341
+    }
+  ],
+  "orders_by_status": {
+    "FILLED": 13,
+    "PENDING": 14,
+    "CANCELLED": 3
+  },
+  "risk_rejection_reasons": {},
+  "duplicate_orders_prevented": 0,
+  "by_date": {
+    "2026-12-16": {
+      "trades": 1,
+      "pnl_inr": -233.1502565040094
+    },
+    "2026-12-17": {
+      "trades": 2,
+      "pnl_inr": 120.63092798939545
+    }
+  },
+  "eod_equity": {
+    "2026-12-14": 99735.11143310906,
+    "2026-12-15": 99694.51084717156,
+    "2026-12-16": 99641.78153520108,
+    "2026-12-17": 99440.3172863592
+  },
+  "incidents": [
+    {
+      "timestamp": "2026-12-13 12:51:23.604682+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 12:53:04.660406+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 12:53:07.878463+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 13:19:35.619133+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 13:19:43.352168+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 13:20:22.214701+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 13:20:27.388804+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 13:30:58.144191+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 13:31:05.428269+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 13:31:42.354514+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 13:31:48.042656+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 17:53:23.100946+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 5
+    },
+    {
+      "timestamp": "2026-12-13 17:57:57.638150+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-13 18:13:29.618362+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-13 18:13:52.111143+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-14 03:52:13.638302+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-14 03:57:59.503526+00:00",
+      "type": "clock_stopped_by_user",
+      "cycles_completed": 1
+    },
+    {
+      "timestamp": "2026-12-14 03:58:06.166081+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-14 04:58:39.698325+00:00",
+      "type": "state_restored",
+      "orders": 10
+    },
+    {
+      "timestamp": "2026-12-14 11:12:58.445100+00:00",
+      "type": "state_restored",
+      "orders": 30
+    },
+    {
+      "timestamp": "2026-12-17 16:22:59.903889+00:00",
+      "type": "state_restored",
+      "orders": 30
+    },
+    {
+      "timestamp": "2026-12-17 17:34:28.153333+00:00",
+      "type": "state_restored",
+      "orders": 30
+    }
+  ],
+  "health": {
+    "broker_connected": true,
+    "kill_switch": {
+      "active": false,
+      "reason": null,
+      "triggered_at": null
+    },
+    "data_feed_ok": true,
+    "data_feed_error": null,
+    "open_positions": 7,
+    "pending_orders": 14,
+    "equity_inr": 99440.3172863592,
+    "cash_inr": 67019.21755491389
+  },
+  "reconciliation": {
+    "status": "ok",
+    "mismatches": [],
+    "ledger_issues": [],
+    "expected_positions": {
+      "ASIANPAINT": 2,
+      "BSE": 1,
+      "HDFCBANK": 6,
+      "KOTAKBANK": 10,
+      "M&M": 1,
+      "POWERGRID": 18,
+      "TATACONSUM": 4
+    },
+    "actual_positions": {
+      "ASIANPAINT": 2,
+      "BSE": 1,
+      "HDFCBANK": 6,
+      "KOTAKBANK": 10,
+      "M&M": 1,
+      "POWERGRID": 18,
+      "TATACONSUM": 4
+    }
+  }
+}
