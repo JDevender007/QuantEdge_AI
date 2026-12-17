@@ -12,6 +12,13 @@ symbols:
     yahoo_symbol: "^NSEI"
     instrument_type: benchmark
     name: NIFTY 50 index
+  # Cycle 30 catch-up: India VIX bars (stored as IDX_INDIAVIX) were never in
+  # the universe, so they silently went stale whenever the rest refreshed.
+  - symbol: "^INDIAVIX"
+    exchange: NSE
+    yahoo_symbol: "^INDIAVIX"
+    instrument_type: index
+    name: India VIX index
   - symbol: "ADANIENT"
     exchange: NSE
     yahoo_symbol: "ADANIENT.NS"
