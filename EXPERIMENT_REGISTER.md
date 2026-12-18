@@ -1,0 +1,57 @@
+# EXPERIMENT_REGISTER — QuantEdge AI
+
+Living registry of research experiments (successful / failed / inconclusive). **Failed experiments
+are never removed** (non-negotiable rule 8). Maintained from 2.0 Phase 1 onward; cycles 1–34
+entries synthesized from `docs/improvement_cycle_*.md` and saved artifacts.
+Status key: **KILL** = failed pre-registered gates · **REFINE** = mixed/inconclusive ·
+**ADOPTED** = in use · **BLOCKED** = data/tooling-limited · **INFRA** = infrastructure result.
+
+## Era: development phases 1–13 + cycles 1–24 (baseline, prompt `b8d8c02`)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| B1 | ML direction_5: LogReg/RF/XGB/LGBM/CatBoost vs majority | KILL | val bacc 0.30–0.39 vs 0.333 baseline; test net −0.01%…−0.12%; only LR gate-approved (val) yet test −0.006% | `experiments/results/20261211T155140/results.json` |
+| B2 | Deep: LSTM/GRU/TCN/Transformer (RTX 3050) | KILL | test sim ≈ chance; GRU +5.9%→−10.0% sign flip 1y→5y; regime-fragile | `experiments/results/deep_*` |
+| B3 | Triple-barrier target (TP+5/SL−3/20 bars) | REFINE→KILL | best classification (val BA 0.405), gross PF 1.14 → **net 0.87** at 25 bps; thresholds degrade | `reports/research/barrier_event_{0,25}bps.json` |
+| B4 | Ensemble (weighted/stacking/regime-aware/calibrated) | KILL | equal-weight test +0.077% but val −0.059% → gate rejected; weighted val PF 0.96 | `experiments/results/ensemble_20261213T095528/results.json` |
+| B5 | Uncertainty/confidence rejection | REFINE | does not generalize (margin ≥0.25 val PF 0.684) | `experiments/cycle25/uncertainty.json` |
+| B6 | Optuna HPO (train/val only) | REFINE | gains did not transfer to walk-forward | cycle 3 docs |
+| B7 | Horizon diagnostic 1/3/5/10/20 | KILL | val PF < 1.0 at every horizon | cycle 12 docs |
+| B8 | PIT factor portfolios: momentum / low-vol / value | KILL | momentum excess −0.22%/mo t=−0.74; value t=0.08; low-vol ties Sharpe; EW bench +210.2% dominates | `reports/research/{momentum,lowvol,value}_portfolio_{0,25}bps.json` |
+| B9 | News sentiment incremental value | INCONCLUSIVE | only 106 scored articles; E5 not run | cycle 25 README |
+| B10 | Intraday 5m ORB rule | BLOCKED | deep panel is daily; no 15m data; family needs intraday bars | cycle 30 docs |
+| B11 | Futures execution scoping | BLOCKED | Yahoo exposes no Indian futures tickers (404s) | cycle 20 docs |
+| B12 | Scalping | BLOCKED (by design) | needs licensed tick/depth data | final acceptance |
+| B13 | Paper clock + journal machinery | ADOPTED (infra) | continuous hourly clock since 2026-12-13, 0 feed errors | `reports/paper_trading/` |
+
+## Era: cycles 25–34 (deep-panel walk-forward era, current `main`)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C25-E1 | Exclude HIGH_VOLATILITY regime from barrier fires | KILL | val PF 0.777 < baseline 0.870 | `experiments/cycle25/regime.json` |
+| C25-E2 | Breadth ≥ 0.50 filter | REFINE | val PF 0.902, test 0.801 — val up, test down | `experiments/cycle25/breadth.json` |
+| C25-E3 | Top-half turnover (liquidity) filter | KILL | val PF 0.807 | `experiments/cycle25/liquidity.json` |
+| C25-E4 | Cost-aware EV gate | VACUOUS | identical to baseline (no trades filtered) | `experiments/cycle25/cost_ev.json` |
+| C26 | Probability calibration (sigmoid/isotonic) | REFINE→KILL | ECE 0.142→0.032 fixed; event PF still <1 (test 0.659) | `experiments/cycle26/calibration.json` |
+| C28 | Corrected fold-slicing engine + full re-runs | INFRA | every prior backtest had truncated folds; verdicts superseded | `docs/improvement_cycle_28.md` |
+| C29 | Yahoo data fix (explicit period1/period2, 1d) | INFRA | 10y daily, 2010→2026 panel established | `docs/improvement_cycle_29.md` |
+| C30 | Deep-panel WF5 (75 syms): positional & swing | KILL | positional 229 trades t 0.80 PF 1.106 PF@2× 1.007; swing 532 trades PF 1.006 PF@2× 0.875 | `reports/backtests/{positional,swing}_event_20261217*.json` |
+| C31 | Paper-clock automation + regime attribution diag | INFRA (read-only) | 7 slots/day, shadow gate reads `regime_rule` | cycle 31 docs |
+| C32 | H1 SIDEWAYS-entry block (causal regime labels) | KILL | t 1.257 ✗, PF 1.194 ✗ (gate 1.2), PF@2× 1.086 ✓ — all-gates pre-registration honored | `docs/improvement_cycle_32.md` |
+| C33 | Post-close review + weekly automation | INFRA | 15:30 run processes full bar; weekly review bot scheduled Sat 10:00 IST | `reports/paper_trading/paper_review_*.md` |
+| C34 | PEAD earnings-data unblock: merge-refresh + first real WF5 | KILL | 75-sym: 79 trades t −1.04 PF 0.724 PF@2× 0.469; 0/79 targets hit; 50-sym also fails; block claim was stale | `docs/improvement_cycle_34.md`, `reports/backtests/pead_event_20261218T*.json` |
+
+## Era: 2.0 Phase 1 (this phase)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| 2.0-P1-A | Reproduce all five prompt baseline findings from artifacts | PASS | 5/5 exact (audit §2); 7/7 model sha256 intact | `BASELINE_AUDIT.md` §2 |
+| 2.0-P1-B | Current-pipeline health check (v4, 50 syms, LR) | PASS (infra) / KILL (edge) | trains cleanly, splits healthy (83k/38k/39k); gate rejected (val PF 1.011, test net −0.135%) | `experiments/results/20261218T131659/` |
+| 2.0-P1-C | Re-execute frozen baseline run (saved config) | FAIL (documented) | 3 blockers: v4→v1 feature mismatch, v1/label window mismatch → empty train/val, inputs overwritten (F1–F5) | `BASELINE_AUDIT.md` §5 |
+| 2.0-P1-D | Full test suite + ruff on research branch | PASS | 219 passed, 1 skipped; ruff clean | this phase's run log |
+
+## Open slots (pre-registered before running, per roadmap)
+
+`2.0-P2 cost attribution` · `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·
+`2.0-P6 cross-sectional ranking` · `2.0-P9 statistical validation` — configs to be written under
+`experiments/2.0_phase1/configs/` before any run.
