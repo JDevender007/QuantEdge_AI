@@ -1,23 +1,29 @@
-# Transaction cost assumptions for backtesting (Phase 10).
-# CONFIGURABLE RESEARCH ASSUMPTIONS - not a broker schedule and not statutory
-# rate advice. Verify current NSE/BSE/broker charges before any paper/live use.
-# Modes: delivery (swing/positional) and intraday.
+# Transaction cost assumptions for backtesting (Phase 10; verified 2.0 Phase 2).
+# VERIFIED against https://zerodha.com/charges on 2026-12-18 (NSE equity).
+# Statutory components (STT, stamp duty, SEBI fee) are broker-independent;
+# brokerage / DP charges are the discount-broker schedule used for paper trading.
+# Re-verify before any paper/live use. Modes: delivery (swing/positional), intraday.
+#
+# The pre-2.0 assumptions are preserved verbatim in costs_conservative.yaml and
+# are used for promotion decisions: QUANTEDGE_COST_PRESET=conservative.
 delivery:
-  brokerage_pct: 0.0005
+  brokerage_pct: 0.0           # verified: zero brokerage on equity delivery
   brokerage_cap_inr: 20.0
   stt_pct_per_side: 0.001      # delivery STT applies buy+sale
-  exchange_txn_pct: 0.0000297
-  sebi_pct: 0.0001
+  exchange_txn_pct: 0.0000307  # NSE 0.00307%
+  sebi_pct: 0.000001           # Rs 10 / crore
   stamp_pct_buy_only: 0.00015
   gst_pct_on_brokerage_and_exchange: 0.18
+  dp_charge_inr_sell: 15.34    # per scrip on sell (GST already included)
 intraday:
-  brokerage_pct: 0.0005
+  brokerage_pct: 0.0003       # verified: 0.03% or Rs 20, whichever lower
   brokerage_cap_inr: 20.0
   stt_pct_on_sell_only: 0.00025
-  exchange_txn_pct: 0.0000297
-  sebi_pct: 0.0001
+  exchange_txn_pct: 0.0000307
+  sebi_pct: 0.000001
   stamp_pct_buy_only: 0.00003
   gst_pct_on_brokerage_and_exchange: 0.18
+  dp_charge_inr_sell: 0.0
 slippage:
   slippage_bps_per_side: 5.0
   half_spread_bps: 2.0

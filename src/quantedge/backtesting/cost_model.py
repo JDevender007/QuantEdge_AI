@@ -1,12 +1,16 @@
-"""Indian equity cost model (Phase 10) - configurable research assumptions.
+"""Indian equity cost model (Phase 10, rates verified in 2.0 Phase 2).
 
-calculate_costs() is pure arithmetic over config/costs.yaml. Rates are
-ASSUMPTIONS for research sensitivity analysis, not a broker tariff or
-statutory advice; verify current charges before paper/live trading.
+calculate_costs() is pure arithmetic over config/costs.yaml. Defaults and the
+default YAML preset follow a VERIFIED discount-broker schedule (Zerodha
+charges page, fetched 2026-12-18). The pre-2.0 assumptions are kept verbatim
+in config/costs_conservative.yaml for conservative promotion decisions
+(select with QUANTEDGE_COST_PRESET=conservative). Still not statutory advice:
+re-verify rates before paper/live trading.
 """
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,20 +21,23 @@ from quantedge.core.exceptions import ConfigError
 
 @dataclass(frozen=True)
 class ModeCosts:
-    brokerage_pct: float = 0.0005
+    brokerage_pct: float = 0.0
     brokerage_cap_inr: float = 20.0
-    exchange_txn_pct: float = 0.0000297
-    sebi_pct: float = 0.0001
+    exchange_txn_pct: float = 0.0000307
+    sebi_pct: float = 0.000001
     stamp_pct_buy_only: float = 0.00015
     gst_pct: float = 0.18
     stt_pct_per_side: float = 0.0  # delivery: applied both sides
     stt_pct_on_sell_only: float = 0.0  # intraday: applied on sell side
+    dp_charge_inr_sell: float = 0.0  # per scrip, sell side (GST already included)
 
 
 @dataclass(frozen=True)
 class CostConfig:
-    delivery: ModeCosts = ModeCosts(stt_pct_per_side=0.001)
-    intraday: ModeCosts = ModeCosts(stamp_pct_buy_only=0.00003, stt_pct_on_sell_only=0.00025)
+    delivery: ModeCosts = ModeCosts(stt_pct_per_side=0.001, dp_charge_inr_sell=15.34)
+    intraday: ModeCosts = ModeCosts(
+        brokerage_pct=0.0003, stamp_pct_buy_only=0.00003, stt_pct_on_sell_only=0.00025
+    )
     slippage_bps_per_side: float = 5.0
     half_spread_bps: float = 2.0
     max_participation_pct_of_bar_volume: float = 0.05
@@ -51,6 +58,7 @@ class CostBreakdown:
     sebi_inr: float
     stamp_inr: float
     gst_inr: float
+    dp_inr: float = 0.0
 
     @property
     def total_inr(self) -> float:
@@ -61,6 +69,7 @@ class CostBreakdown:
             + self.sebi_inr
             + self.stamp_inr
             + self.gst_inr
+            + self.dp_inr
         )
 
 
@@ -78,12 +87,23 @@ def calculate_costs(
     exchange = m.exchange_txn_pct * notional
     sebi = m.sebi_pct * notional
     stamp = m.stamp_pct_buy_only * notional if side == "buy" else 0.0
-    gst = m.gst_pct * (brokerage + exchange)
-    return CostBreakdown(brokerage, stt, exchange, sebi, stamp, gst)
+    gst = m.gst_pct * (brokerage + exchange + sebi)
+    dp = m.dp_charge_inr_sell if side == "sell" else 0.0
+    return CostBreakdown(brokerage, stt, exchange, sebi, stamp, gst, dp)
 
 
-def load_cost_config(config_dir: Path | str) -> CostConfig:
-    path = Path(config_dir) / "costs.yaml"
+def load_cost_config(config_dir: Path | str, preset: str | None = None) -> CostConfig:
+    """Load cost assumptions.
+
+    preset "verified" (default) reads costs.yaml; "conservative" reads
+    costs_conservative.yaml (pre-2.0 assumptions, kept for promotion gates).
+    Can also be set with QUANTEDGE_COST_PRESET.
+    """
+    preset = preset or os.environ.get("QUANTEDGE_COST_PRESET", "verified")
+    files = {"verified": "costs.yaml", "conservative": "costs_conservative.yaml"}
+    if preset not in files:
+        raise ConfigError(f"Unknown cost preset {preset!r}; expected verified|conservative")
+    path = Path(config_dir) / files[preset]
     if not path.is_file():
         raise ConfigError(f"Config file not found: {path}")
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}

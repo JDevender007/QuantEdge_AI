@@ -17,6 +17,7 @@ Usage:  py -3.12 scripts/cost_attribution.py
 from __future__ import annotations
 
 import json
+import os
 import statistics
 import sys
 from dataclasses import replace
@@ -75,7 +76,7 @@ def configured_components(qty: int, mode: str, cfg: CostConfig) -> dict[str, flo
         "sebi": buy.sebi_inr + sell.sebi_inr,
         "stamp": buy.stamp_inr + sell.stamp_inr,
         "gst": buy.gst_inr + sell.gst_inr,
-        "dp_charge": 0.0,
+        "dp_charge": buy.dp_inr + sell.dp_inr,
     }
 
 
@@ -163,7 +164,7 @@ def _mode_components(qty: int, m: ModeCosts, dp_charge: float) -> dict[str, floa
     exchange = m.exchange_txn_pct * notional * 2
     sebi = m.sebi_pct * notional * 2
     stamp = m.stamp_pct_buy_only * notional
-    gst = m.gst_pct * (brokerage + exchange)
+    gst = m.gst_pct * (brokerage + exchange + sebi)
     return {
         "brokerage": brokerage,
         "stt": stt,
@@ -236,10 +237,16 @@ def fmt(x: float | None, digits: int = 4) -> str:
 
 
 def main() -> int:
+    preset = os.environ.get("QUANTEDGE_COST_PRESET", "verified")
     cfg = load_cost_config(ROOT / "config")
+    source = "costs.yaml" if preset == "verified" else "costs_conservative.yaml"
+    suffix = ""
+    for arg in sys.argv[1:]:
+        if arg.startswith("--suffix="):
+            suffix = "_" + arg.split("=", 1)[1]
     slip_rt = (cfg.slippage_bps_per_side + cfg.half_spread_bps) * 2
     report: dict = {
-        "generated_from": str(ROOT / "config" / "costs.yaml"),
+        "generated_from": str(ROOT / "config" / source),
         "verification_source": "https://zerodha.com/charges fetched 2026-12-18",
         "price_assumption_inr": PRICE,
         "slippage_round_trip_bps": slip_rt,
@@ -269,12 +276,12 @@ def main() -> int:
                     "delta_all_in_bps": round(total_bps(ref) - total_bps(conf), 4),
                     "configured_round_trip_inr": round(
                         sum(configured_components(qty, mode, cfg).values())
-                        + slip_rt / 10_000 * actual * 2,
+                        + slip_rt / 10_000 * actual,
                         2,
                     ),
                     "reference_round_trip_inr": round(
                         sum(reference_components(qty, mode).values())
-                        + slip_rt / 10_000 * actual * 2,
+                        + slip_rt / 10_000 * actual,
                         2,
                     ),
                 }
@@ -297,11 +304,12 @@ def main() -> int:
             report["breakeven"][mode].append(entry)
 
     qty_100k = quantity_for(100_000)
-    self_check = _mode_components(qty_100k, cfg.delivery, 0.0)
+    self_check = _mode_components(qty_100k, cfg.delivery, cfg.delivery.dp_charge_inr_sell)
     real = calculate_costs("buy", qty_100k, PRICE, "delivery", cfg)
     real_sell = calculate_costs("sell", qty_100k, PRICE, "delivery", cfg)
     assert abs(self_check["brokerage"] - (real.brokerage_inr + real_sell.brokerage_inr)) < 1e-9
     assert abs(self_check["gst"] - (real.gst_inr + real_sell.gst_inr)) < 1e-9
+    assert abs(self_check["dp_charge"] - real_sell.dp_inr) < 1e-9
 
     report["sensitivity"] = sensitivity(
         qty_100k,
@@ -317,11 +325,13 @@ def main() -> int:
     report["realized"] = realized_costs()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "cost_attribution.json").write_text(
+    (OUT_DIR / f"cost_attribution{suffix}.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8"
     )
-    (OUT_DIR / "cost_attribution.md").write_text(render_markdown(report), encoding="utf-8")
-    print(json.dumps({"written": str(OUT_DIR / "cost_attribution.md")}))
+    (OUT_DIR / f"cost_attribution{suffix}.md").write_text(
+        render_markdown(report), encoding="utf-8"
+    )
+    print(json.dumps({"written": str(OUT_DIR / f"cost_attribution{suffix}.md")}))
     return 0
 
 
@@ -329,7 +339,7 @@ def render_markdown(report: dict) -> str:
     lines = [
         "# P2 - Transaction-Cost Attribution",
         "",
-        f"Generated from `config/costs.yaml` against the verified reference at "
+        f"Generated from `{Path(report['generated_from']).name}` against the verified reference at "
         f"{report['verification_source']}. Price assumption Rs "
         f"{report['price_assumption_inr']:.0f}/share. Slippage + half-spread = "
         f"{report['slippage_round_trip_bps']:.0f} bps round trip (implicit, in fill price).",
@@ -440,6 +450,22 @@ def render_markdown(report: dict) -> str:
     pos = next((r for r in report["realized"] if r["family"] == "positional"), None)
     intra = next((r for r in report["realized"] if r["family"] == "intraday"), None)
     conf20 = d20["configured_bps"]
+    if abs(d100["delta_all_in_bps"]) < 0.5:
+        lines += [
+            "",
+            "## 5. Post-correction verification",
+            "",
+            "The configured schedule now matches the verified reference: "
+            f"Rs 100k all-in {d100['configured_all_in_bps']:.2f} vs "
+            f"{d100['reference_all_in_bps']:.2f} bps "
+            f"(delta {d100['delta_all_in_bps']:+.2f} bps); Rs 20k all-in "
+            f"{d20['configured_all_in_bps']:.2f} vs {d20['reference_all_in_bps']:.2f} bps.",
+            "",
+            "Pre-2.0 assumptions are preserved in `config/costs_conservative.yaml` "
+            "(`QUANTEDGE_COST_PRESET=conservative`) for promotion decisions.",
+            "",
+        ]
+        return "\n".join(lines)
     lines += [
         "",
         "## 5. Hypothesis verdicts",

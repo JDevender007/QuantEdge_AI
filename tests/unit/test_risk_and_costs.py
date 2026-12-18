@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from quantedge.backtesting.cost_model import CostConfig, calculate_costs
+from quantedge.backtesting.cost_model import CostConfig, ModeCosts, calculate_costs
 from quantedge.backtesting.slippage_model import fill_price
 from quantedge.risk.engine import RiskContext, RiskEngine
 from quantedge.risk.position_sizing import compute_position_size
@@ -76,21 +76,33 @@ def test_stop_validation():
 
 
 def test_cost_model_hand_calculation():
-    cfg = CostConfig()  # delivery defaults: brokerage .05% cap20, STT .1%/side...
+    # Verified defaults (2.0 Phase 2): delivery brokerage 0, STT .1%/side,
+    # NSE exchange .00307%, SEBI Rs10/crore, stamp .015% buy, DP Rs15.34 sell.
+    cfg = CostConfig()
     costs = calculate_costs("buy", 10, 1000.0, "delivery", cfg)
-    # notional 10000: brokerage 5, STT 10, exchange .297, sebi 1, stamp 1.5, GST 18%*(5+.297)
-    assert costs.brokerage_inr == pytest.approx(5.0)
+    # notional 10000: brokerage 0, STT 10, exchange .307, sebi .01, stamp 1.5,
+    # GST 18%*(0 + .307 + .01)
+    assert costs.brokerage_inr == pytest.approx(0.0)
     assert costs.stt_inr == pytest.approx(10.0)
-    assert costs.exchange_inr == pytest.approx(0.297)
+    assert costs.exchange_inr == pytest.approx(0.307)
+    assert costs.sebi_inr == pytest.approx(0.01)
     assert costs.stamp_inr == pytest.approx(1.5)
-    assert costs.total_inr == pytest.approx(5 + 10 + 0.297 + 1.0 + 1.5 + 0.18 * 5.297)
-    # brokerage cap
-    capped = calculate_costs("buy", 100_000, 1000.0, "delivery", cfg)
+    assert costs.gst_inr == pytest.approx(0.18 * (0.307 + 0.01))
+    assert costs.dp_inr == 0.0
+    total = 10 + 0.307 + 0.01 + 1.5 + 0.18 * (0.307 + 0.01)
+    assert costs.total_inr == pytest.approx(total)
+    # DP charge applies on the sell side only, per scrip.
+    sell = calculate_costs("sell", 10, 1000.0, "delivery", cfg)
+    assert sell.dp_inr == pytest.approx(15.34)
+    # brokerage cap still enforced for a non-zero brokerage schedule
+    capped_cfg = CostConfig(delivery=ModeCosts(brokerage_pct=0.0005))
+    capped = calculate_costs("buy", 100_000, 1000.0, "delivery", capped_cfg)
     assert capped.brokerage_inr == pytest.approx(20.0)
-    # intraday STT only on sell, no stamp on sell
+    # intraday STT only on sell, no stamp on sell, no DP
     intra_sell = calculate_costs("sell", 10, 1000.0, "intraday", cfg)
     assert intra_sell.stt_inr == pytest.approx(2.5)
     assert intra_sell.stamp_inr == 0.0
+    assert intra_sell.dp_inr == 0.0
 
 
 def test_slippage_direction():
