@@ -1,0 +1,51 @@
+{
+  "pre_registration": "experiments\\2.0_phase1\\configs\\p6_cross_section.yaml",
+  "symbols": [
+    "ADANIENT",
+    "ADANIPORTS",
+    "APOLLOHOSP",
+    "ASIANPAINT",
+    "AXISBANK",
+    "BAJAJ-AUTO",
+    "BAJAJFINSV",
+    "BAJFINANCE",
+    "BEL",
+    "BHARTIARTL",
+    "BSE",
+    "CIPLA",
+    "COALINDIA",
+    "DRREDDY",
+    "EICHERMOT"
+  ],
+  "models": {
+    "logistic_regression": {
+      "val": {
+        "n_dates": 812,
+        "ic_mean": 0.02916,
+        "ic_t": 2.842,
+        "ic_mean_nonoverlap": 0.01949,
+        "ic_t_nonoverlap": 0.813,
+        "long_short_mean": 0.004522,
+        "long_short_t": 2.673,
+        "top_excess_mean": 0.002125,
+        "top_excess_t": 1.952,
+        "top_excess_t_nonoverlap": 0.769,
+        "n_dates_nonoverlap": 163
+      },
+      "test": {
+        "n_dates": 828,
+        "ic_mean": 0.01392,
+        "ic_t": 1.406,
+        "ic_mean_nonoverlap": 0.00749,
+        "ic_t_nonoverlap": 0.32,
+        "long_short_mean": 0.002033,
+        "long_short_t": 1.714,
+        "top_excess_mean": 0.001997,
+        "top_excess_t": 2.453,
+        "top_excess_t_nonoverlap": 1.287,
+        "n_dates_nonoverlap": 166
+      },
+      "verdict": "KILL"
+    }
+  }
+}

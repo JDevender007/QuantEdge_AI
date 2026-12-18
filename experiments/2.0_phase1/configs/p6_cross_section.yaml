@@ -1,0 +1,56 @@
+# P6 - Cross-sectional stock ranking (pre-registration)
+# Campaign: QUANTEDGE AI 2.0 / Phase 6
+# Registered: 2026-12-18 (before any P6 run)
+#
+# PURPOSE
+# Test whether the per-symbol feature set can RANK stocks cross-sectionally:
+# does a model trained on "top vs bottom tercile of 5-day forward return"
+# produce positive rank IC and positive top-quintile excess return vs the
+# equal-weight universe? This attacks the benchmark problem (RC4) directly:
+# the comparison is relative, not against cash.
+#
+# HYPOTHESIS
+# H-P6: on the validation split, mean per-date rank IC > 0 with t > 2 and the
+# top-quintile excess return has t > 2. Otherwise KILL.
+
+data:
+  symbols: "config/models.yaml defaults (50 NIFTY-50 names)"
+  pit_index: {}
+  features_version: v4
+  labels_version: v1
+  split_target: direction_5   # defines the purged chronological splits
+  frequency: 1d
+  forward_return: future_return_5   # from the label file - EVALUATION ONLY
+
+training:
+  label_rule: "per date: top tercile of future_return_5 = 1, bottom tercile = 0, middle dropped; TRAIN split only"
+  models: [logistic_regression, lightgbm]
+  random_state: 42
+  params: "classifier defaults (no search - nothing to tune)"
+
+evaluation:
+  score: "predict_proba of the positive class"
+  rank_ic: "per-date Spearman(score, future_return_5), min 10 names/date"
+  quantile: 0.2
+  top_excess: "top-quintile mean forward return - universe mean forward return"
+  long_short: "top-quintile mean - bottom-quintile mean"
+  t_stats: "naive t over dates + non-overlapping (every 5th date) t as the overlap guard"
+
+decision_rules:
+  - "CONFIRMED only if val IC mean > 0 AND val IC t > 2 AND val top-excess t > 2 AND val non-overlap IC t > 0."
+  - "Otherwise KILL (recorded, never removed)."
+  - "Test split is reported only; it can never promote a model."
+  - "No feature or hyperparameter changes after seeing results."
+
+leakage_guards:
+  - "future_return_5 is used only for labels/evaluation; assert it is not among model feature columns."
+  - "Model fits on the train split only; splits are already purged/embargoed by label end index."
+  - "Overlapping 5-day labels inflate naive t, hence the non-overlap subsample check."
+  - "Cross-sectional labels use same-date information only (no future universe)."
+
+runtime_note: "LightGBM on ~80k rows is the slow part; run in the background."
+
+outputs:
+  report: experiments/2.0_phase1/reports/p6_cross_section.md
+  machine_readable: experiments/2.0_phase1/reports/p6_cross_section.json
+  script: scripts/p6_cross_section.py

@@ -80,6 +80,18 @@ conservative preset (pre-2.0 assumptions), so the correction cannot make a strat
 | 2.0-P4-B | Liquidity feature ablation (LR + LGBM, pre-registered) | KILL | LR: val PF 1.0254 vs 1.0430 (bacc +0.0002), test PF 0.9592 vs 1.0011. LGBM: val PF 1.0483 vs 1.1264, bacc 0.3687 vs 0.3718, test 0.9346 vs 1.0578. No gate approval; no adoption | `experiments/2.0_phase1/configs/p4_liquidity.yaml`, `experiments/2.0_phase1/reports/p4_liquidity.{md,json}`, `scripts/p4_liquidity.py` |
 | 2.0-P4-C | Capacity scaling at ₹100k/₹500k/₹1M (descriptive) | NOT BINDING at paper scale | At 5% of trailing median bar volume: median days-to-fill 0.001/0.003/0.005 bars; 0% of the 50 symbols need more than one bar even at ₹1M. Liquidity is not the constraint for NIFTY-50 names at this capital; it matters only for much larger AUM or illiquid names | `experiments/2.0_phase1/reports/p4_liquidity.md` §2 |
 
+## Era: 2.0 Phase 6 (cross-sectional ranking)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| 2.0-P6-A | Cross-sectional metric toolkit (rank IC, quantile spreads, overlap guard) | PASS (INFRA) | Per-date Spearman IC, top/bottom quintile means, top excess vs EW universe, naive + non-overlapping t. Unit-tested on synthetic rankers (perfect → IC ≈ 1, reversed → ≈ −1, thin dates skipped, empty spreads handled) | `src/quantedge/research/cross_section.py`, `tests/unit/test_cross_section.py` |
+| 2.0-P6-B | Rank stocks by 5-day forward return: top-vs-bottom tercile classifier, 50 symbols | **CONFIRMED (LGBM)** / KILL (LR) | LR: val IC 0.0216 (t 3.44) but top-excess t 0.21 -> KILL. LGBM: val IC 0.0351 (t 5.61, non-overlap t 2.18), top-excess 15.5 bps (t 3.16), LS 28.6 bps (t 3.40); TEST agrees: IC 0.0293 (t 5.46), top-excess 12.5 bps (t 3.41), LS 29.8 bps (t 5.30) | `experiments/2.0_phase1/configs/p6_cross_section.yaml`, `experiments/2.0_phase1/reports/p6_cross_section.{md,json}`, `scripts/p6_cross_section.py` |
+
+Note on 2.0-P6-B: statistically confirmed relative edge (the first val+test positive result),
+but economically BELOW costs - top-quintile excess is 12.5–15.5 bps per 5-day hold vs ~38 bps
+round-trip friction at Rs 100k, and the long-short needs two round trips. Not promotable; it
+justifies further work on holding period / conviction / portfolio construction.
+
 ## Open slots (pre-registered before running, per roadmap)
 
 `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·
