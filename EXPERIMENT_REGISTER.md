@@ -72,6 +72,14 @@ conservative preset (pre-2.0 assumptions), so the correction cannot make a strat
 | 2.0-P3-B | Feature ablation: do market features add value? (pre-registered 7 runs, 50 symbols, LR + LGBM) | REFINE (no adoption) | LR: only `regime` passes the val screen (bacc 0.3709 vs 0.3700, PF 1.0722 vs 1.0430) but test vetoes (PF 0.9591 vs 1.0011); `vix` val PF 1.1257 but test 0.9636 and bacc lower -> KILL; `breadth`/`all` KILL. LGBM `all` passes val (0.3732/1.1369 vs 0.3718/1.1264) and test agrees (1.1184 vs 1.0578) -> invited to walk-forward confirmation only. No run gate-approved | `experiments/2.0_phase1/configs/p3_market_features.yaml`, `experiments/2.0_phase1/reports/p3_market_features.{md,json}`, `scripts/p3_market_features.py` |
 | 2.0-P3-C | WF confirmation of LGBM market features (pre-registered, frozen params, 5 expanding folds) | KILL | Pooled OOF: baseline bacc 0.3610 / PF 0.929 / net −26.89% vs all bacc 0.3601 / PF 0.948 / net −23.20%. PF better and 3/5 folds better, but balanced accuracy is worse -> not confirmed by the pre-registered rule. Both arms lose OOS: the single-split gain did not generalize | `experiments/2.0_phase1/configs/p3b_wf_market_features.yaml`, `experiments/2.0_phase1/reports/p3b_wf_market_features.{md,json}`, `scripts/p3b_wf_market_features.py` |
 
+## Era: 2.0 Phase 4 (liquidity-aware prediction & execution)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| 2.0-P4-A | Liquidity features + optional sizing cap | PASS (INFRA) | 4 causal per-symbol features (Amihud-20, log turnover-20, turnover z-60, VWAP deviation) with truncation-causality tests; `compute_position_size` gains an OPTIONAL `max_bar_volume`/`max_participation_pct` cap (defaults unchanged; new `liquidity` limiting factor, unit-tested). Delivery-volume features out of scope (no delivery data in the free feed) | `src/quantedge/research/liquidity_features.py`, `src/quantedge/risk/position_sizing.py`, `tests/unit/test_liquidity.py` |
+| 2.0-P4-B | Liquidity feature ablation (LR + LGBM, pre-registered) | KILL | LR: val PF 1.0254 vs 1.0430 (bacc +0.0002), test PF 0.9592 vs 1.0011. LGBM: val PF 1.0483 vs 1.1264, bacc 0.3687 vs 0.3718, test 0.9346 vs 1.0578. No gate approval; no adoption | `experiments/2.0_phase1/configs/p4_liquidity.yaml`, `experiments/2.0_phase1/reports/p4_liquidity.{md,json}`, `scripts/p4_liquidity.py` |
+| 2.0-P4-C | Capacity scaling at ₹100k/₹500k/₹1M (descriptive) | NOT BINDING at paper scale | At 5% of trailing median bar volume: median days-to-fill 0.001/0.003/0.005 bars; 0% of the 50 symbols need more than one bar even at ₹1M. Liquidity is not the constraint for NIFTY-50 names at this capital; it matters only for much larger AUM or illiquid names | `experiments/2.0_phase1/reports/p4_liquidity.md` §2 |
+
 ## Open slots (pre-registered before running, per roadmap)
 
 `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·

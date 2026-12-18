@@ -1,0 +1,218 @@
+{
+  "pre_registration": "experiments\\2.0_phase1\\configs\\p4_liquidity.yaml",
+  "symbols": [
+    "ADANIENT",
+    "ADANIPORTS",
+    "APOLLOHOSP",
+    "ASIANPAINT",
+    "AXISBANK",
+    "BAJAJ-AUTO",
+    "BAJAJFINSV",
+    "BAJFINANCE",
+    "BEL",
+    "BHARTIARTL",
+    "BSE",
+    "CIPLA",
+    "COALINDIA",
+    "DRREDDY",
+    "EICHERMOT",
+    "ETERNAL",
+    "GRASIM",
+    "HCLTECH",
+    "HDFCBANK",
+    "HDFCLIFE",
+    "HINDALCO",
+    "HINDUNILVR",
+    "ICICIBANK",
+    "INDIGO",
+    "INFY",
+    "ITC",
+    "JIOFIN",
+    "JSWSTEEL",
+    "KOTAKBANK",
+    "LT",
+    "M&M",
+    "MARUTI",
+    "MAXHEALTH",
+    "NESTLEIND",
+    "NTPC",
+    "ONGC",
+    "POWERGRID",
+    "RELIANCE",
+    "SBILIFE",
+    "SBIN",
+    "SHRIRAMFIN",
+    "SUNPHARMA",
+    "TATACONSUM",
+    "TATASTEEL",
+    "TCS",
+    "TECHM",
+    "TITAN",
+    "TMPV",
+    "TRENT",
+    "ULTRACEMCO"
+  ],
+  "capacity": {
+    "100000": {
+      "n_symbols": 50,
+      "median_days": 0.001,
+      "p90_days": 0.001,
+      "share_over_1_bar": 0.0,
+      "share_over_5_bars": 0.0,
+      "worst_symbols": [
+        {
+          "symbol": "TATACONSUM",
+          "days": 0.0
+        },
+        {
+          "symbol": "SBILIFE",
+          "days": 0.0
+        },
+        {
+          "symbol": "HDFCLIFE",
+          "days": 0.0
+        },
+        {
+          "symbol": "NESTLEIND",
+          "days": 0.0
+        },
+        {
+          "symbol": "BAJAJFINSV",
+          "days": 0.0
+        }
+      ]
+    },
+    "500000": {
+      "n_symbols": 50,
+      "median_days": 0.003,
+      "p90_days": 0.005,
+      "share_over_1_bar": 0.0,
+      "share_over_5_bars": 0.0,
+      "worst_symbols": [
+        {
+          "symbol": "TATACONSUM",
+          "days": 0.01
+        },
+        {
+          "symbol": "SBILIFE",
+          "days": 0.01
+        },
+        {
+          "symbol": "HDFCLIFE",
+          "days": 0.01
+        },
+        {
+          "symbol": "NESTLEIND",
+          "days": 0.01
+        },
+        {
+          "symbol": "BAJAJFINSV",
+          "days": 0.01
+        }
+      ]
+    },
+    "1000000": {
+      "n_symbols": 50,
+      "median_days": 0.005,
+      "p90_days": 0.011,
+      "share_over_1_bar": 0.0,
+      "share_over_5_bars": 0.0,
+      "worst_symbols": [
+        {
+          "symbol": "TATACONSUM",
+          "days": 0.01
+        },
+        {
+          "symbol": "SBILIFE",
+          "days": 0.01
+        },
+        {
+          "symbol": "HDFCLIFE",
+          "days": 0.01
+        },
+        {
+          "symbol": "NESTLEIND",
+          "days": 0.01
+        },
+        {
+          "symbol": "BAJAJFINSV",
+          "days": 0.01
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "feature_set": "baseline",
+      "model": "logistic_regression",
+      "n_features": 77,
+      "val_balanced_accuracy": 0.37,
+      "val_profit_factor": 1.043040319147344,
+      "val_net_return_pct": 0.102984,
+      "test_balanced_accuracy": 0.362488,
+      "test_profit_factor": 1.0010851837423747,
+      "test_net_return_pct": -0.005258,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.043040319147344 does not exceed 1.2"
+      ],
+      "run_id": "20261218T173744",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p4\\00_baseline_logistic_regression\\experiments\\results\\20261218T173744\\results.json",
+      "verdict": "baseline"
+    },
+    {
+      "feature_set": "liquidity",
+      "model": "logistic_regression",
+      "n_features": 81,
+      "val_balanced_accuracy": 0.370224,
+      "val_profit_factor": 1.025387976182361,
+      "val_net_return_pct": 0.031972,
+      "test_balanced_accuracy": 0.359656,
+      "test_profit_factor": 0.9592446120242,
+      "test_net_return_pct": -0.05106,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.025387976182361 does not exceed 1.2"
+      ],
+      "run_id": "20261218T173758",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p4\\01_liquidity_logistic_regression\\experiments\\results\\20261218T173758\\results.json",
+      "verdict": "KILL"
+    },
+    {
+      "feature_set": "baseline",
+      "model": "lightgbm",
+      "n_features": 77,
+      "val_balanced_accuracy": 0.371837,
+      "val_profit_factor": 1.126427340586958,
+      "val_net_return_pct": 0.612912,
+      "test_balanced_accuracy": 0.358352,
+      "test_profit_factor": 1.0577626516171423,
+      "test_net_return_pct": 0.063018,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.126427340586958 does not exceed 1.2"
+      ],
+      "run_id": "20261218T173812",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p4\\02_baseline_lightgbm\\experiments\\results\\20261218T173812\\results.json",
+      "verdict": "baseline"
+    },
+    {
+      "feature_set": "liquidity",
+      "model": "lightgbm",
+      "n_features": 81,
+      "val_balanced_accuracy": 0.36869,
+      "val_profit_factor": 1.0483491259725732,
+      "val_net_return_pct": 0.156146,
+      "test_balanced_accuracy": 0.353897,
+      "test_profit_factor": 0.9345665656037886,
+      "test_net_return_pct": -0.087681,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.0483491259725732 does not exceed 1.2"
+      ],
+      "run_id": "20261218T173832",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p4\\03_liquidity_lightgbm\\experiments\\results\\20261218T173832\\results.json",
+      "verdict": "KILL"
+    }
+  ]
+}

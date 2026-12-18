@@ -1,0 +1,70 @@
+# P4 - Liquidity-aware prediction & execution (pre-registration)
+# Campaign: QUANTEDGE AI 2.0 / Phase 4
+# Registered: 2026-12-18 (before any P4 run)
+#
+# PURPOSE
+# 1) Do per-symbol liquidity features add predictive value? (ablation)
+# 2) Can the risk sizer respect a bar-liquidity cap? (code + tests)
+# 3) How does a Rs 500k ticket scale against real NSE bar volumes? (descriptive)
+#
+# DELIVERY-VOLUME SCOPE: free Yahoo bars have no delivery volume, so that
+# roadmap item is out of scope and documented as unavailable.
+
+data:
+  symbols: "config/models.yaml defaults (50 NIFTY-50 names)"
+  pit_index: {}
+  features_version: v4
+  labels_version: v1
+  target: direction_5
+  frequency: 1d
+  random_state: 42
+  cost_per_side: "config/models.yaml transaction_cost_per_side_pct"
+
+feature_set:
+  name: liquidity
+  columns:
+    - liq_amihud_20        # 1e9 * mean(|log_ret| / turnover), 20 bars
+    - liq_log_turnover_20  # log1p(median turnover), 20 bars
+    - liq_turnover_z_60    # turnover vs trailing 60-bar mean/std
+    - liq_vwap_dev        # close / session VWAP - 1
+  definitions: "src/quantedge/research/liquidity_features.py (causal, per symbol)"
+
+runs:
+  - {feature_set: baseline, model: logistic_regression}
+  - {feature_set: liquidity, model: logistic_regression}
+  - {feature_set: baseline, model: lightgbm}
+  - {feature_set: liquidity, model: lightgbm}
+
+metrics:
+  primary: "val simulation profit_factor_daily"
+  secondary: "val classification balanced_accuracy"
+  reported_only: "test split (never used for selection)"
+
+decision_rules:
+  - "Same screen as P3: USEFUL only if val PF AND val balanced accuracy both beat the same model's baseline."
+  - "Test may VETO (never promote): a val-passing set whose test PF drops below baseline is REFINE, not adopted."
+  - "A val+test pass is only INVITED to walk-forward; no adoption without WF confirmation (see P3b)."
+  - "The capacity analysis is descriptive and cannot promote anything."
+
+sizing:
+  change: "compute_position_size gains optional max_bar_volume + max_participation_pct (defaults: None/0.05, so existing callers are unchanged)"
+  new_limiting_factor: liquidity
+  tests: "cap math, zero-volume, default-unchanged"
+
+capacity_analysis:
+  notionals_inr: [100000, 500000, 1000000]
+  participation_pct: 0.05
+  lookback_bars: 252
+  method: "median trailing bar volume (shares) per symbol; days_to_fill = shares / (participation * median_volume)"
+  reported: "median days-to-fill, share of symbols needing >1 bar, at each notional"
+
+leakage_guards:
+  - "Rolling windows end at t; grouped by symbol (no cross-symbol bleed)."
+  - "Merged on timestamp+symbol after the PIT filter; row set unchanged."
+  - "No target or next-bar return is used to build any feature."
+
+outputs:
+  liquidity_features_cache: experiments/2.0_phase1/inputs/liquidity_features_v1.parquet
+  report: experiments/2.0_phase1/reports/p4_liquidity.md
+  machine_readable: experiments/2.0_phase1/reports/p4_liquidity.json
+  script: scripts/p4_liquidity.py

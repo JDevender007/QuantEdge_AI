@@ -126,6 +126,7 @@ def load_panel(
     pit_index="auto",
     inputs_out: dict | None = None,
     market_features: pd.DataFrame | None = None,
+    symbol_features: pd.DataFrame | None = None,
     extra_feature_columns: list[str] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, float]]:
     """Load pooled panel. With pit_index="auto" (default), if
@@ -183,6 +184,12 @@ def load_panel(
         # causal; merging after the PIT filter cannot change the row set.
         market = market_features.drop_duplicates(subset="timestamp", keep="last")
         panel = panel.merge(market, on="timestamp", how="left", validate="many_to_one")
+    if symbol_features is not None:
+        # Symbol-level derived features (e.g. liquidity) keyed by timestamp+symbol.
+        extra = symbol_features.drop_duplicates(subset=["timestamp", "symbol"], keep="last")
+        panel = panel.merge(
+            extra, on=["timestamp", "symbol"], how="left", validate="many_to_one"
+        )
     if inputs_out is not None:
         inputs_out.update(
             symbols_effective=list(resolved.symbols_effective),
@@ -229,6 +236,7 @@ def build_experiment_data(
     labels_version: str = "v1",
     pit_index="auto",
     market_features: pd.DataFrame | None = None,
+    symbol_features: pd.DataFrame | None = None,
     extra_feature_columns: list[str] | None = None,
 ) -> ExperimentData:
     inputs_out: dict = {}
@@ -236,7 +244,8 @@ def build_experiment_data(
         data_dir, symbols, frequency=frequency, split_config=split_config,
         features_version=features_version, labels_version=labels_version,
         pit_index=pit_index, inputs_out=inputs_out,
-        market_features=market_features, extra_feature_columns=extra_feature_columns,
+        market_features=market_features, symbol_features=symbol_features,
+        extra_feature_columns=extra_feature_columns,
     )
     feature_columns = [s.name for s in FEATURE_REGISTRY if s.name in panel.columns]
     from quantedge.fundamentals.features import FUNDAMENTAL_FEATURE_COLUMNS

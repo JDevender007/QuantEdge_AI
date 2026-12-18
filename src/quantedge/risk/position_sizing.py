@@ -26,6 +26,8 @@ def compute_position_size(
     estimated_cost_per_share: float = 0.0,
     max_notional_fraction_of_equity: float = 1.0,
     lot_size: int = 1,
+    max_bar_volume: float | None = None,
+    max_participation_pct: float = 0.05,
 ) -> PositionSizing:
     per_share_risk = abs(entry_price - stop_price)
     if per_share_risk <= 0 or entry_price <= 0 or equity_inr <= 0:
@@ -41,6 +43,13 @@ def compute_position_size(
         "cash": qty_by_cash,
         "notional_cap": qty_by_notional,
     }
+    if max_bar_volume is not None:
+        # Liquidity cap (2.0 P4): never exceed a share of one bar's volume.
+        # The caller supplies the bar volume matching the holding horizon
+        # (daily bar for swing, the relevant session volume for intraday).
+        candidates["liquidity"] = math.floor(
+            max(0.0, float(max_bar_volume)) * max_participation_pct
+        )
     limiting = min(candidates, key=candidates.get)
     qty = candidates[limiting]
     if lot_size > 1:

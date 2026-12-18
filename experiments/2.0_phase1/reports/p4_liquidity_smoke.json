@@ -1,0 +1,138 @@
+{
+  "pre_registration": "experiments\\2.0_phase1\\configs\\p4_liquidity.yaml",
+  "symbols": [
+    "ADANIENT",
+    "ADANIPORTS",
+    "APOLLOHOSP",
+    "ASIANPAINT",
+    "AXISBANK"
+  ],
+  "capacity": {
+    "100000": {
+      "n_symbols": 5,
+      "median_days": 0.001,
+      "p90_days": 0.001,
+      "share_over_1_bar": 0.0,
+      "share_over_5_bars": 0.0,
+      "worst_symbols": [
+        {
+          "symbol": "ASIANPAINT",
+          "days": 0.0
+        },
+        {
+          "symbol": "ADANIENT",
+          "days": 0.0
+        },
+        {
+          "symbol": "APOLLOHOSP",
+          "days": 0.0
+        },
+        {
+          "symbol": "ADANIPORTS",
+          "days": 0.0
+        },
+        {
+          "symbol": "AXISBANK",
+          "days": 0.0
+        }
+      ]
+    },
+    "500000": {
+      "n_symbols": 5,
+      "median_days": 0.003,
+      "p90_days": 0.004,
+      "share_over_1_bar": 0.0,
+      "share_over_5_bars": 0.0,
+      "worst_symbols": [
+        {
+          "symbol": "ASIANPAINT",
+          "days": 0.0
+        },
+        {
+          "symbol": "ADANIENT",
+          "days": 0.0
+        },
+        {
+          "symbol": "APOLLOHOSP",
+          "days": 0.0
+        },
+        {
+          "symbol": "ADANIPORTS",
+          "days": 0.0
+        },
+        {
+          "symbol": "AXISBANK",
+          "days": 0.0
+        }
+      ]
+    },
+    "1000000": {
+      "n_symbols": 5,
+      "median_days": 0.006,
+      "p90_days": 0.009,
+      "share_over_1_bar": 0.0,
+      "share_over_5_bars": 0.0,
+      "worst_symbols": [
+        {
+          "symbol": "ASIANPAINT",
+          "days": 0.01
+        },
+        {
+          "symbol": "ADANIENT",
+          "days": 0.01
+        },
+        {
+          "symbol": "APOLLOHOSP",
+          "days": 0.01
+        },
+        {
+          "symbol": "ADANIPORTS",
+          "days": 0.01
+        },
+        {
+          "symbol": "AXISBANK",
+          "days": 0.0
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "feature_set": "baseline",
+      "model": "logistic_regression",
+      "n_features": 77,
+      "val_balanced_accuracy": 0.371756,
+      "val_profit_factor": 1.0613114652741376,
+      "val_net_return_pct": 0.114218,
+      "test_balanced_accuracy": 0.353047,
+      "test_profit_factor": 0.8921225706933513,
+      "test_net_return_pct": -0.253677,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.0613114652741376 does not exceed 1.2"
+      ],
+      "run_id": "20261218T173704",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p4\\00_baseline_logistic_regression\\experiments\\results\\20261218T173704\\results.json",
+      "verdict": "baseline"
+    },
+    {
+      "feature_set": "liquidity",
+      "model": "logistic_regression",
+      "n_features": 81,
+      "val_balanced_accuracy": 0.372628,
+      "val_profit_factor": 0.9742917319291873,
+      "val_net_return_pct": -0.115142,
+      "test_balanced_accuracy": 0.360156,
+      "test_profit_factor": 0.8586428299585381,
+      "test_net_return_pct": -0.306742,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 0.9742917319291873 does not exceed 1.2",
+        "validation cost-aware net return is not positive"
+      ],
+      "run_id": "20261218T173706",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p4\\01_liquidity_logistic_regression\\experiments\\results\\20261218T173706\\results.json",
+      "verdict": "KILL"
+    }
+  ]
+}
