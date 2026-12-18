@@ -22,7 +22,7 @@ existing one — not to re-tune what already failed.
 | **P7 News & event-driven features** | Blocked: 106 scored articles only (cycle 25 E5); announcement dates ✓ (4,577 PIT rows) | News corpus is the binding limit — either scale free collection (NSE/RSS already in `news collect`) to a usable archive or scope event features to announcements already on hand (PEAD killed in cycle 34; next: guidance/other event types) |
 | **P8 Ensemble & portfolio improvements** | Exhausted honestly (5 candidates, all rejected; portfolio: equal/vol-weight/risk-parity research exists) | Only revisit with a new primary signal (see P5/P6) |
 | **P9 Statistical validation** | ✅ **done this phase** (P6 signal downgraded to FRAGILE; positional trades show no evidence) | Block-bootstrap CIs, Deflated Sharpe (30-trial ledger) and PBO/CSCV implemented and tested. LGBM P6: CIs exclude zero (val IC [0.014, 0.057]) but DSR 0.903/0.867 < 0.95 and val PBO 0.583. Positional 233 trades: mean PnL CI [−21, 59] includes 0, PF CI [0.83, 1.66] includes 1. |
-| **P10 Paper-trading comparison** | Running: session since 2026-12-14, ₹99,967.72, 7 positions; weekly review automation (Sat 10:00 IST); hourly clock healthy | Continue 8–12 weeks; build the backtest-vs-paper deviation report the prompt requires (deviations investigated, never waved through) |
+| **P10 Paper-trading comparison** | ✅ deviation report built this phase; session continues (5 sessions) | Paper equity ₹99,967.72 (−0.032%) vs NIFTY −1.05% over the window (paper only ~33% invested). Deviations tracked: cost-schedule lag (D1), noisy fill proxy (D2), exposure 33% vs backtest ~7% (D3), 5 sessions = no inference (D4). Continue 8–12 weeks. |
 
 ## Infrastructure backlog (prerequisite for trustworthy P2–P9)
 

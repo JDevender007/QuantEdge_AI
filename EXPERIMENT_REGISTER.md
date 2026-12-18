@@ -105,6 +105,12 @@ now explicitly FRAGILE under multiple-testing adjustment; no strategy or paper d
 
 | 2.0-P6-C | Ranking economics: can the edge clear costs at longer holds / higher conviction? (pre-registered 9 configs: H 5/10/20 × K 5/10/20, Bonferroni t* 2.77) | KILL | Every config is net-negative on validation except H=20/K=5 (+13.8 bps, t 0.25 - noise, and test −41.7 bps). At H=5 the gross excess is only 6.9–9.5 bps vs 37.8 bps cost (net −28 to −31 bps, t −2.4 to −4.5). The P6 statistical IC does not translate into economic excess | `experiments/2.0_phase1/configs/p6b_ranking_economics.yaml`, `experiments/2.0_phase1/reports/p6b_ranking_economics.{md,json}`, `scripts/p6b_ranking_economics.py` |
 
+## Era: 2.0 Phase 10 (paper trading vs backtest deviations)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| 2.0-P10-A | Paper session vs backtest expectation: audit every deviation | TRACKED (no verdict possible) | 5 sessions: equity INR 99,967.72 (−0.032%), cash 67,019.22, 7 positions, 30 orders (13 filled, 14 pending exits, 3 cancelled, 0 rejected). Equity change reconciled exactly (realized+unrealized 29.23 − open entry costs 61.51 = −32.28). D1 MEDIUM: fills costed with the pre-2.0 schedule (buys 18.75 vs verified 11.87 bps; sells 17.25 vs 36.5 bps once DP is included). D2 LOW: fill-vs-close proxy noisy (+15.8 bps mean, 13 fills). D3 HIGH: paper ~33% invested vs backtest ~7% (3–9% by fold). D4 HIGH: 5 sessions cannot say anything about edge | `experiments/2.0_phase1/reports/p10_paper_deviation.{md,json}`, `scripts/p10_paper_deviation.py`, `reports/paper_trading/clock_state.json` |
+
 ## Open slots (pre-registered before running, per roadmap)
 
 `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·
