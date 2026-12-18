@@ -98,6 +98,11 @@ Like-for-like across panels, since old/new fold windows are not comparable:
 - **No family is promoted.** PEAD (67 REFINE) and intraday (43 REJECT) were
   not re-run: PEAD needs earnings events (stays research-only, `enabled:
   false`), intraday needs intraday bars (the deep panel is daily).
+  *Corrigendum (cycle 34): the PEAD justification was wrong — earnings
+  announcement events existed since cycle 28 (`fundamentals_announcement_dates.parquet`),
+  and PEAD's REFINE reading came from a 1-fold run. Its first proper WF5 run
+  (75-sym) KILLs all three gates: t −1.04, PF 0.724, PF@2× 0.469. See
+  `improvement_cycle_34.md`.*
 - Paper continues as the real out-of-sample test (8–12-week verdict window
   from 2026-12-14); shadow barrier stays armed under the active
   HIGH_VOLATILITY regime.

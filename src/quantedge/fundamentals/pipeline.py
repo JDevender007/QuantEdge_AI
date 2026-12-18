@@ -91,6 +91,93 @@ def fetch_fundamentals(
     }
 
 
+_DATE_COLS = ["symbol", "period_end", "announced_at"]
+
+
+def merge_announcement_dates(
+    existing: pd.DataFrame, fetched: pd.DataFrame
+) -> pd.DataFrame:
+    """Merge refreshed NSE result-announcement rows into the stored set.
+
+    Existing rows are authoritative: a re-fetch that fails, truncates, or
+    disagrees can never delete or rewrite stored history - only genuinely new
+    (symbol, period_end) pairs are added. This is deliberately NOT the
+    wholesale overwrite `fetch_fundamentals` performs (one failed symbol would
+    silently drop all of its rows).
+    """
+    frames = [f for f in (fetched, existing) if f is not None and not f.empty]
+    if not frames:
+        return pd.DataFrame(columns=_DATE_COLS)
+    out = pd.concat(frames, ignore_index=True)
+    out["symbol"] = out["symbol"].astype(str)
+    out["period_end"] = pd.to_datetime(out["period_end"])
+    out["announced_at"] = pd.to_datetime(out["announced_at"], utc=True)
+    # existing is concatenated last and therefore wins any conflict
+    out = out.drop_duplicates(subset=["symbol", "period_end"], keep="last")
+    return out[_DATE_COLS].sort_values(
+        ["symbol", "period_end"], kind="stable"
+    ).reset_index(drop=True)
+
+
+def refresh_announcement_dates(
+    symbols: list[str], data_dir: Path | str, delay_seconds: float = 0.4,
+    session_get=None,
+) -> dict:
+    """Fetch-only refresh of fundamentals_announcement_dates.parquet.
+
+    Never touches the Screener quarterly/annual files. Per-symbol fetch
+    failures are recorded and the symbol's stored rows are kept as-is.
+    """
+    if session_get is None:
+        import requests
+
+        session_get = requests.get
+    from quantedge.fundamentals.nse_filings import fetch_result_dates
+
+    external = Path(data_dir) / "external"
+    dates_path = external / "fundamentals_announcement_dates.parquet"
+    existing = (
+        pd.read_parquet(dates_path, engine="pyarrow")
+        if dates_path.is_file()
+        else pd.DataFrame(columns=_DATE_COLS)
+    )
+    rows: list[dict] = []
+    failures: dict[str, str] = {}
+    empty: list[str] = []
+    for symbol in symbols:
+        try:
+            dates = fetch_result_dates(symbol, session_get=session_get)
+        except Exception as exc:  # recorded per symbol, never silent
+            failures[symbol] = f"{type(exc).__name__}: {exc}"
+            log.warning("NSE result-date fetch failed for %s: %s", symbol, exc)
+        else:
+            if not dates:
+                empty.append(symbol)
+            for period_end, announced in sorted(dates.items()):
+                rows.append(
+                    {"symbol": symbol, "period_end": period_end, "announced_at": announced}
+                )
+        if delay_seconds:
+            time.sleep(delay_seconds)
+    fetched = pd.DataFrame(rows, columns=_DATE_COLS)
+    merged = merge_announcement_dates(existing, fetched)
+    external.mkdir(parents=True, exist_ok=True)
+    merged.to_parquet(dates_path, engine="pyarrow", index=False)
+    new_pairs = len(merged) - len(existing)
+    return {
+        "symbols_requested": len(symbols),
+        "symbols_failed": failures,
+        "symbols_with_no_rows": empty,
+        "rows_before": int(len(existing)),
+        "rows_after": int(len(merged)),
+        "rows_added": int(new_pairs),
+        "symbols_covered": int(merged["symbol"].nunique()) if len(merged) else 0,
+        "max_announced_at": str(merged["announced_at"].max()) if len(merged) else None,
+        "announcement_dates_path": str(dates_path),
+        "note": "merge-refresh: existing rows are authoritative and never removed",
+    }
+
+
 def load_fundamentals(data_dir: Path | str) -> tuple[pd.DataFrame, pd.DataFrame]:
     external = Path(data_dir) / "external"
     q_path = external / "fundamentals_quarterly.parquet"

@@ -303,3 +303,75 @@ def test_positional_fundamental_filter():
     good = pd.DataFrame([{**base, "fund_net_margin_q": 0.08, "fund_sales_growth_yoy_q": 0.1}])
     signals, _ = strat.generate_signal(good)
     assert len(signals) == 1
+
+
+# ---------------- announcement-date merge refresh (cycle 34) ----------------
+
+
+def _ann(symbol, period_end, announced):
+    return {"symbol": symbol, "period_end": period_end, "announced_at": announced}
+
+
+def test_merge_announcement_dates_adds_new_but_never_rewrites():
+    from quantedge.fundamentals.pipeline import merge_announcement_dates
+
+    existing = pd.DataFrame(
+        [
+            _ann("AAA", date(2024, 3, 31), datetime(2024, 5, 1, 6, 0, tzinfo=UTC)),
+            _ann("BBB", date(2024, 3, 31), datetime(2024, 5, 2, 6, 0, tzinfo=UTC)),
+        ]
+    )
+    fetched = pd.DataFrame(
+        [
+            # conflict: re-fetch disagrees with the stored timestamp
+            _ann("AAA", date(2024, 3, 31), datetime(2024, 5, 1, 9, 0, tzinfo=UTC)),
+            # genuinely new pair
+            _ann("AAA", date(2024, 6, 30), datetime(2024, 8, 1, 6, 0, tzinfo=UTC)),
+        ]
+    )
+    merged = merge_announcement_dates(existing, fetched)
+    assert len(merged) == 3  # 2 stored + 1 new; conflict not duplicated
+    row = merged[(merged["symbol"] == "AAA") & (merged["period_end"] == "2024-03-31")]
+    assert len(row) == 1
+    # stored value is authoritative: the re-fetch cannot rewrite history
+    assert row.iloc[0]["announced_at"] == pd.Timestamp("2024-05-01 06:00", tz="UTC")
+
+
+def test_merge_announcement_dates_empty_fetch_keeps_history():
+    from quantedge.fundamentals.pipeline import merge_announcement_dates
+
+    existing = pd.DataFrame(
+        [_ann("AAA", date(2024, 3, 31), datetime(2024, 5, 1, 6, 0, tzinfo=UTC))]
+    )
+    empty = pd.DataFrame(columns=["symbol", "period_end", "announced_at"])
+    merged = merge_announcement_dates(existing, empty)
+    assert len(merged) == 1
+    assert merged.iloc[0]["symbol"] == "AAA"
+    # both-empty also safe
+    assert merge_announcement_dates(empty, empty).empty
+
+
+def test_refresh_announcement_dates_failure_retains_rows(tmp_path, monkeypatch):
+    import quantedge.fundamentals.nse_filings as nf
+    from quantedge.fundamentals.pipeline import refresh_announcement_dates
+
+    external = tmp_path / "external"
+    external.mkdir()
+    existing = pd.DataFrame(
+        [_ann("AAA", date(2024, 3, 31), datetime(2024, 5, 1, 6, 0, tzinfo=UTC))]
+    )
+    existing.to_parquet(external / "fundamentals_announcement_dates.parquet", index=False)
+
+    def fake(symbol, session_get=None, timeout=30):
+        if symbol == "AAA":
+            raise RuntimeError("NSE down")
+        return {date(2024, 6, 30): datetime(2024, 8, 1, 6, 0, tzinfo=UTC)}
+
+    monkeypatch.setattr(nf, "fetch_result_dates", fake)
+    report = refresh_announcement_dates(["AAA", "BBB"], tmp_path, delay_seconds=0)
+
+    assert "AAA" in report["symbols_failed"]  # failure is loud, not silent
+    out = pd.read_parquet(external / "fundamentals_announcement_dates.parquet")
+    assert set(out["symbol"]) == {"AAA", "BBB"}  # failed AAA retained + BBB added
+    assert report["rows_before"] == 1 and report["rows_added"] == 1
+    assert report["rows_after"] == 2

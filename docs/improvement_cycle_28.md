@@ -75,6 +75,9 @@ alone. The skill's own significance and friction tests do **not** clear:
   negative** (−1.36%, PF 0.70) — the opposite of a promotion signal.
 - PEAD: REFINE — 50 trades, 5/10 positive years, t=0.17, dies at 2× costs.
   Stays research-only (`enabled: false`, risk gate `strategy_disabled`).
+  *Superseded by cycle 34: that run was `walk_forward_folds: 1`; under a real
+  5-fold walk-forward PEAD KILLs all gates (PF 0.724 on the 75-sym panel) —
+  see `improvement_cycle_34.md`.*
 
 **Conclusion: the corrected numbers upgrade "clearly broken" to "marginally
 positive but unproven". No family passes promotion gates.** The pivot

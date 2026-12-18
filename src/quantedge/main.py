@@ -1193,6 +1193,32 @@ def _cmd_fundamentals_fetch(args) -> int:
     return 0
 
 
+def _cmd_fundamentals_refresh_dates(args) -> int:
+    setup_logging("INFO")
+    root = _project_root()
+    config_dir = _resolve_config_dir(args)
+    data_dir = args.data_dir or (root / "data")
+    try:
+        from quantedge.data.universe_history import load_membership_index
+        from quantedge.fundamentals.pipeline import refresh_announcement_dates
+
+        pit_path = config_dir / "universe_history.csv"
+        if pit_path.is_file():
+            symbols = sorted(load_membership_index(pit_path).keys())
+        else:
+            from quantedge.models.config import load_models_config
+
+            symbols = load_models_config(config_dir).symbols
+        if args.symbols:
+            symbols = [s.strip() for s in args.symbols.split(",") if s.strip()]
+        report = refresh_announcement_dates(symbols, data_dir, delay_seconds=args.delay)
+    except Exception as exc:
+        print(f"ANNOUNCEMENT DATES ERROR: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, indent=2, default=str))
+    return 0
+
+
 def _cmd_fundamentals_build(args) -> int:
     setup_logging("INFO")
     root = _project_root()
@@ -1545,6 +1571,13 @@ def build_parser() -> argparse.ArgumentParser:
     fb2.add_argument("--symbols", default=None)
     fb2.add_argument("--frequency", default="1d")
     fb2.add_argument("--data-dir", type=Path, default=None)
+    fb3 = fund_sub.add_parser(
+        "refresh-dates",
+        help="merge-refresh NSE result-announcement dates only (never removes stored rows)",
+    )
+    fb3.add_argument("--symbols", default=None)
+    fb3.add_argument("--delay", type=float, default=0.4)
+    fb3.add_argument("--data-dir", type=Path, default=None)
 
     mon_parser = sub.add_parser("monitoring", help="system monitoring (Phase 13)")
     mon_sub = mon_parser.add_subparsers(dest="monitoring_command", required=True)
@@ -1725,6 +1758,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_fundamentals_fetch(args)
         if args.fundamentals_command == "build-features":
             return _cmd_fundamentals_build(args)
+        if args.fundamentals_command == "refresh-dates":
+            return _cmd_fundamentals_refresh_dates(args)
         parser.print_help(sys.stderr)
         return 2
 
