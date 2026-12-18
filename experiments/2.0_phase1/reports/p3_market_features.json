@@ -1,0 +1,242 @@
+{
+  "pre_registration": "experiments\\2.0_phase1\\configs\\p3_market_features.yaml",
+  "market_features": {
+    "rows": 4181,
+    "columns": {
+      "mkt_breadth_50": {
+        "non_null": 3628,
+        "mean": 0.571798
+      },
+      "mkt_breadth_200": {
+        "non_null": 3628,
+        "mean": 0.636325
+      },
+      "mkt_breadth_50_chg_5d": {
+        "non_null": 3623,
+        "mean": 0.000461
+      },
+      "mkt_vix_close": {
+        "non_null": 4148,
+        "mean": 17.634972
+      },
+      "mkt_vix_chg_5d": {
+        "non_null": 4126,
+        "mean": 0.005865
+      },
+      "mkt_vix_rank_252": {
+        "non_null": 4040,
+        "mean": 0.470376
+      },
+      "mkt_bench_trend_50": {
+        "non_null": 4116,
+        "mean": 0.010076
+      },
+      "mkt_bench_vol_20": {
+        "non_null": 4145,
+        "mean": 0.009282
+      },
+      "mkt_regime_BULL_TREND": {
+        "non_null": 4165,
+        "mean": 0.144778
+      },
+      "mkt_regime_BEAR_TREND": {
+        "non_null": 4165,
+        "mean": 0.097959
+      },
+      "mkt_regime_SIDEWAYS": {
+        "non_null": 4165,
+        "mean": 0.166387
+      },
+      "mkt_regime_HIGH_VOLATILITY": {
+        "non_null": 4165,
+        "mean": 0.167347
+      },
+      "mkt_regime_LOW_VOLATILITY": {
+        "non_null": 4165,
+        "mean": 0.358223
+      }
+    },
+    "start": "2010-01-04 03:45:00+00:00",
+    "end": "2026-12-17 03:45:00+00:00"
+  },
+  "symbols": [
+    "ADANIENT",
+    "ADANIPORTS",
+    "APOLLOHOSP",
+    "ASIANPAINT",
+    "AXISBANK",
+    "BAJAJ-AUTO",
+    "BAJAJFINSV",
+    "BAJFINANCE",
+    "BEL",
+    "BHARTIARTL",
+    "BSE",
+    "CIPLA",
+    "COALINDIA",
+    "DRREDDY",
+    "EICHERMOT",
+    "ETERNAL",
+    "GRASIM",
+    "HCLTECH",
+    "HDFCBANK",
+    "HDFCLIFE",
+    "HINDALCO",
+    "HINDUNILVR",
+    "ICICIBANK",
+    "INDIGO",
+    "INFY",
+    "ITC",
+    "JIOFIN",
+    "JSWSTEEL",
+    "KOTAKBANK",
+    "LT",
+    "M&M",
+    "MARUTI",
+    "MAXHEALTH",
+    "NESTLEIND",
+    "NTPC",
+    "ONGC",
+    "POWERGRID",
+    "RELIANCE",
+    "SBILIFE",
+    "SBIN",
+    "SHRIRAMFIN",
+    "SUNPHARMA",
+    "TATACONSUM",
+    "TATASTEEL",
+    "TCS",
+    "TECHM",
+    "TITAN",
+    "TMPV",
+    "TRENT",
+    "ULTRACEMCO"
+  ],
+  "runs": [
+    {
+      "feature_set": "baseline",
+      "model": "logistic_regression",
+      "n_features": 77,
+      "val_balanced_accuracy": 0.37,
+      "val_profit_factor": 1.043040319147344,
+      "val_net_return_pct": 0.102984,
+      "test_balanced_accuracy": 0.362488,
+      "test_profit_factor": 1.0010851837423747,
+      "test_net_return_pct": -0.005258,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.043040319147344 does not exceed 1.2"
+      ],
+      "run_id": "20261218T170630",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p3\\00_baseline_logistic_regression\\experiments\\results\\20261218T170630\\results.json",
+      "verdict": "baseline"
+    },
+    {
+      "feature_set": "breadth",
+      "model": "logistic_regression",
+      "n_features": 80,
+      "val_balanced_accuracy": 0.369113,
+      "val_profit_factor": 1.041812372911415,
+      "val_net_return_pct": 0.101637,
+      "test_balanced_accuracy": 0.362412,
+      "test_profit_factor": 0.9655744662440222,
+      "test_net_return_pct": -0.043373,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.041812372911415 does not exceed 1.2"
+      ],
+      "run_id": "20261218T170646",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p3\\01_breadth_logistic_regression\\experiments\\results\\20261218T170646\\results.json",
+      "verdict": "KILL"
+    },
+    {
+      "feature_set": "vix",
+      "model": "logistic_regression",
+      "n_features": 80,
+      "val_balanced_accuracy": 0.369562,
+      "val_profit_factor": 1.1256874179764633,
+      "val_net_return_pct": 0.542418,
+      "test_balanced_accuracy": 0.358528,
+      "test_profit_factor": 0.9635918266192676,
+      "test_net_return_pct": -0.044412,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.1256874179764633 does not exceed 1.2"
+      ],
+      "run_id": "20261218T170703",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p3\\02_vix_logistic_regression\\experiments\\results\\20261218T170703\\results.json",
+      "verdict": "KILL"
+    },
+    {
+      "feature_set": "regime",
+      "model": "logistic_regression",
+      "n_features": 82,
+      "val_balanced_accuracy": 0.37088,
+      "val_profit_factor": 1.072223692117297,
+      "val_net_return_pct": 0.236382,
+      "test_balanced_accuracy": 0.354694,
+      "test_profit_factor": 0.9591209762716597,
+      "test_net_return_pct": -0.05044,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.072223692117297 does not exceed 1.2"
+      ],
+      "run_id": "20261218T170720",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p3\\03_regime_logistic_regression\\experiments\\results\\20261218T170720\\results.json",
+      "verdict": "USEFUL"
+    },
+    {
+      "feature_set": "all",
+      "model": "logistic_regression",
+      "n_features": 90,
+      "val_balanced_accuracy": 0.3665,
+      "val_profit_factor": 1.0417320465008912,
+      "val_net_return_pct": 0.107676,
+      "test_balanced_accuracy": 0.35636,
+      "test_profit_factor": 0.8786502208509924,
+      "test_net_return_pct": -0.151423,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.0417320465008912 does not exceed 1.2"
+      ],
+      "run_id": "20261218T170741",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p3\\04_all_logistic_regression\\experiments\\results\\20261218T170741\\results.json",
+      "verdict": "KILL"
+    },
+    {
+      "feature_set": "baseline",
+      "model": "lightgbm",
+      "n_features": 77,
+      "val_balanced_accuracy": 0.371837,
+      "val_profit_factor": 1.126427340586958,
+      "val_net_return_pct": 0.612912,
+      "test_balanced_accuracy": 0.358352,
+      "test_profit_factor": 1.0577626516171423,
+      "test_net_return_pct": 0.063018,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.126427340586958 does not exceed 1.2"
+      ],
+      "run_id": "20261218T170759",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p3\\05_baseline_lightgbm\\experiments\\results\\20261218T170759\\results.json",
+      "verdict": "baseline"
+    },
+    {
+      "feature_set": "all",
+      "model": "lightgbm",
+      "n_features": 90,
+      "val_balanced_accuracy": 0.373229,
+      "val_profit_factor": 1.13689173447478,
+      "val_net_return_pct": 0.690154,
+      "test_balanced_accuracy": 0.367466,
+      "test_profit_factor": 1.118389498422131,
+      "test_net_return_pct": 0.168347,
+      "approved_for_paper": false,
+      "gate_reasons": [
+        "validation profit factor 1.13689173447478 does not exceed 1.2"
+      ],
+      "run_id": "20261218T170827",
+      "results_path": "C:\\Users\\ROGSTR~1\\AppData\\Local\\Temp\\quantedge_p3\\06_all_lightgbm\\experiments\\results\\20261218T170827\\results.json",
+      "verdict": "USEFUL"
+    }
+  ]
+}

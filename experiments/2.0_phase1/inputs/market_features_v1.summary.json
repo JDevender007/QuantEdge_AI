@@ -1,0 +1,59 @@
+{
+  "rows": 4181,
+  "columns": {
+    "mkt_breadth_50": {
+      "non_null": 3628,
+      "mean": 0.571798
+    },
+    "mkt_breadth_200": {
+      "non_null": 3628,
+      "mean": 0.636325
+    },
+    "mkt_breadth_50_chg_5d": {
+      "non_null": 3623,
+      "mean": 0.000461
+    },
+    "mkt_vix_close": {
+      "non_null": 4148,
+      "mean": 17.634972
+    },
+    "mkt_vix_chg_5d": {
+      "non_null": 4126,
+      "mean": 0.005865
+    },
+    "mkt_vix_rank_252": {
+      "non_null": 4040,
+      "mean": 0.470376
+    },
+    "mkt_bench_trend_50": {
+      "non_null": 4116,
+      "mean": 0.010076
+    },
+    "mkt_bench_vol_20": {
+      "non_null": 4145,
+      "mean": 0.009282
+    },
+    "mkt_regime_BULL_TREND": {
+      "non_null": 4165,
+      "mean": 0.144778
+    },
+    "mkt_regime_BEAR_TREND": {
+      "non_null": 4165,
+      "mean": 0.097959
+    },
+    "mkt_regime_SIDEWAYS": {
+      "non_null": 4165,
+      "mean": 0.166387
+    },
+    "mkt_regime_HIGH_VOLATILITY": {
+      "non_null": 4165,
+      "mean": 0.167347
+    },
+    "mkt_regime_LOW_VOLATILITY": {
+      "non_null": 4165,
+      "mean": 0.358223
+    }
+  },
+  "start": "2010-01-04 03:45:00+00:00",
+  "end": "2026-12-17 03:45:00+00:00"
+}

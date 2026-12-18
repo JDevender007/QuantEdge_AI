@@ -65,6 +65,8 @@ def run_experiment(
     features_version: str = "v4",
     labels_version: str = "v1",
     pit_index="auto",
+    market_features: pd.DataFrame | None = None,
+    extra_feature_columns: list[str] | None = None,
 ) -> dict:
     names = model_names or list(MODEL_NAMES)
     unknown = [n for n in names if n not in MODEL_NAMES]
@@ -75,7 +77,8 @@ def run_experiment(
     data = build_experiment_data(
         data_dir, symbols, target=target, frequency=frequency, split_config=split_cfg,
         features_version=features_version, labels_version=labels_version,
-        pit_index=pit_index,
+        pit_index=pit_index, market_features=market_features,
+        extra_feature_columns=extra_feature_columns,
     )
     if not len(data.splits["train"]):
         raise ValueError(
@@ -134,6 +137,8 @@ def run_experiment(
         "pit_mode": data.pit_mode,
         "split_config": split_cfg.model_dump(),
         "input_files": input_manifest,
+        "market_features_merged": market_features is not None,
+        "market_feature_columns": list(extra_feature_columns or []),
         "random_state": random_state,
         "cost_per_side_pct": cost_per_side,
         "panel_rows": data.panel_rows,

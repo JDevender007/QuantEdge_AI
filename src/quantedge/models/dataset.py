@@ -125,6 +125,8 @@ def load_panel(
     split_config: SplitConfig | None = None,
     pit_index="auto",
     inputs_out: dict | None = None,
+    market_features: pd.DataFrame | None = None,
+    extra_feature_columns: list[str] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, float]]:
     """Load pooled panel. With pit_index="auto" (default), if
     <data_dir>/../config/universe_history.csv exists, the panel is
@@ -176,6 +178,11 @@ def load_panel(
         from quantedge.data.universe_history import filter_panel_point_in_time
 
         panel = filter_panel_point_in_time(panel, index)
+    if market_features is not None:
+        # Market-context columns (breadth/VIX/regime) are timestamp-level and
+        # causal; merging after the PIT filter cannot change the row set.
+        market = market_features.drop_duplicates(subset="timestamp", keep="last")
+        panel = panel.merge(market, on="timestamp", how="left", validate="many_to_one")
     if inputs_out is not None:
         inputs_out.update(
             symbols_effective=list(resolved.symbols_effective),
@@ -221,17 +228,21 @@ def build_experiment_data(
     features_version: str = "v4",
     labels_version: str = "v1",
     pit_index="auto",
+    market_features: pd.DataFrame | None = None,
+    extra_feature_columns: list[str] | None = None,
 ) -> ExperimentData:
     inputs_out: dict = {}
     panel, _ = load_panel(
         data_dir, symbols, frequency=frequency, split_config=split_config,
         features_version=features_version, labels_version=labels_version,
         pit_index=pit_index, inputs_out=inputs_out,
+        market_features=market_features, extra_feature_columns=extra_feature_columns,
     )
     feature_columns = [s.name for s in FEATURE_REGISTRY if s.name in panel.columns]
     from quantedge.fundamentals.features import FUNDAMENTAL_FEATURE_COLUMNS
 
     feature_columns += [c for c in FUNDAMENTAL_FEATURE_COLUMNS if c in panel.columns]
+    feature_columns += [c for c in (extra_feature_columns or []) if c in panel.columns]
     data = prepare_splits(panel, target, feature_columns)
     data.features_version = features_version
     data.labels_version = labels_version

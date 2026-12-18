@@ -1,0 +1,94 @@
+# P3 - Market regime & breadth features (pre-registration)
+# Campaign: QUANTEDGE AI 2.0 / Phase 3
+# Registered: 2026-12-18 (before any P3 ablation run)
+#
+# PURPOSE
+# Test whether MARKET-CONTEXT features (breadth, India VIX, causal regime
+# labels) add incremental predictive value on top of the per-symbol feature
+# set. This is a feature ablation, not strategy tuning: no hyperparameters
+# are searched and the test split is never used for selection.
+
+data:
+  symbols: "config/models.yaml defaults (50 NIFTY-50 names)"
+  pit_index: {}
+  note: >
+    PIT auto-expansion disabled for the ablation so every feature set is
+    compared on exactly the same rows and symbols. Breadth itself is still
+    computed over ALL available feature files with PIT membership.
+  features_version: v4
+  labels_version: v1
+  target: direction_5
+  frequency: 1d
+  split: "SplitConfig defaults (60/20/20 chronological, 5-bar embargo)"
+  random_state: 42
+  cost_per_side: "config/models.yaml transaction_cost_per_side_pct"
+
+feature_sets:
+  baseline: []
+  breadth:
+    - mkt_breadth_50
+    - mkt_breadth_200
+    - mkt_breadth_50_chg_5d
+  vix:
+    - mkt_vix_close
+    - mkt_vix_chg_5d
+    - mkt_vix_rank_252
+  regime:
+    - mkt_regime_HIGH_VOLATILITY
+    - mkt_regime_LOW_VOLATILITY
+    - mkt_regime_BULL_TREND
+    - mkt_regime_BEAR_TREND
+    - mkt_regime_SIDEWAYS
+  all:
+    - mkt_breadth_50
+    - mkt_breadth_200
+    - mkt_breadth_50_chg_5d
+    - mkt_vix_close
+    - mkt_vix_chg_5d
+    - mkt_vix_rank_252
+    - mkt_bench_trend_50
+    - mkt_bench_vol_20
+    - mkt_regime_HIGH_VOLATILITY
+    - mkt_regime_LOW_VOLATILITY
+    - mkt_regime_BULL_TREND
+    - mkt_regime_BEAR_TREND
+    - mkt_regime_SIDEWAYS
+
+runs:
+  - {feature_set: baseline, model: logistic_regression}
+  - {feature_set: breadth, model: logistic_regression}
+  - {feature_set: vix, model: logistic_regression}
+  - {feature_set: regime, model: logistic_regression}
+  - {feature_set: all, model: logistic_regression}
+  - {feature_set: baseline, model: lightgbm}
+  - {feature_set: all, model: lightgbm}
+
+metrics:
+  primary: "val simulation profit_factor_daily"
+  secondary: "val classification balanced_accuracy"
+  reported_only: "test split (never used for selection)"
+
+decision_rules:
+  - "A feature set is USEFUL only if val PF > baseline val PF AND val balanced accuracy > baseline balanced accuracy, for the same model."
+  - "Otherwise KILL (no gain) - recorded in EXPERIMENT_REGISTER.md, never removed."
+  - "No feature set is chosen because of its test score."
+  - "A gain that only appears in test while val is flat/worse is treated as noise, not signal."
+  - "If 'all' wins, regime-aware strategy SELECTION is deferred until RC3 dispersion justifies it."
+
+leakage_guards:
+  - "Breadth at t uses closes/sma up to t only (same-bar availability, strictly future label)."
+  - "Regime labels are the CAUSAL expanding-window rule, never the production regime_rule column."
+  - "VIX rank is a trailing 252-session percentile (min 126 sessions)."
+  - "Market features are merged on timestamp only (many_to_one), after the PIT row filter."
+  - "Feature files are read-only; nothing under data/ is written."
+
+runtime_note: >
+  LR runs are minutes each; LightGBM is the time limit, hence only baseline
+  and all for it. The matrix is fixed here, not trimmed after seeing results.
+
+outputs:
+  market_features_cache: experiments/2.0_phase1/inputs/market_features_v1.parquet
+  market_features_summary: experiments/2.0_phase1/inputs/market_features_v1.summary.json
+  report: experiments/2.0_phase1/reports/p3_market_features.md
+  machine_readable: experiments/2.0_phase1/reports/p3_market_features.json
+  script: scripts/p3_market_features.py
