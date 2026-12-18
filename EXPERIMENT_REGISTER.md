@@ -103,6 +103,8 @@ justifies further work on holding period / conviction / portfolio construction.
 Note: P9 cannot promote anything. The P6 candidate keeps its recorded CONFIRMED screen but is
 now explicitly FRAGILE under multiple-testing adjustment; no strategy or paper decision changes.
 
+| 2.0-P6-C | Ranking economics: can the edge clear costs at longer holds / higher conviction? (pre-registered 9 configs: H 5/10/20 × K 5/10/20, Bonferroni t* 2.77) | KILL | Every config is net-negative on validation except H=20/K=5 (+13.8 bps, t 0.25 - noise, and test −41.7 bps). At H=5 the gross excess is only 6.9–9.5 bps vs 37.8 bps cost (net −28 to −31 bps, t −2.4 to −4.5). The P6 statistical IC does not translate into economic excess | `experiments/2.0_phase1/configs/p6b_ranking_economics.yaml`, `experiments/2.0_phase1/reports/p6b_ranking_economics.{md,json}`, `scripts/p6b_ranking_economics.py` |
+
 ## Open slots (pre-registered before running, per roadmap)
 
 `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·

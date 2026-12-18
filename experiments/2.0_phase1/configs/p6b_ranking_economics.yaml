@@ -1,0 +1,55 @@
+# P6b - Ranking economics: can the cross-sectional edge clear costs?
+# Campaign: QUANTEDGE AI 2.0 / Phase 6 follow-up
+# Registered: 2026-12-18 (before the run)
+#
+# PURPOSE
+# P6 found a statistically confirmed but cost-inadequate ranking edge
+# (12.5-15.5 bps top-quintile excess per 5-day hold vs ~38 bps round trip).
+# P9 then marked it FRAGILE under multiple testing. This follow-up asks the
+# economic question: at LONGER holding periods (fewer round trips per year)
+# or HIGHER conviction (smaller K), does the net-of-cost excess turn positive?
+#
+# HYPOTHESIS
+# H-P6b: some (H, K) configuration has val net excess > 0 with a Bonferroni-
+# significant t. Otherwise the ranking edge is economically KILL.
+
+data:
+  symbols: "config/models.yaml defaults (50 NIFTY-50 names)"
+  pit_index: {}
+  features_version: v4
+  labels_version: v1
+  split_target: direction_5
+  frequency: 1d
+  model: lightgbm        # LR was KILLED in P6; no re-test here
+  random_state: 42
+
+horizons:
+  H: [5, 10, 20]        # forward_return_H from the label file (evaluation only)
+  K: [5, 10, 20]        # top-K cohort size out of ~50 names
+
+training:
+  label_rule: "per date: top tercile of future_return_H = 1, bottom = 0, middle dropped; TRAIN split only"
+  params: "classifier defaults (no search)"
+
+economics:
+  cost_per_cohort: 0.00378   # verified all-in round trip at Rs 100k (P2: 37.8 bps)
+  conservative_cost: 0.00429 # pre-2.0 schedule, reported alongside
+  gross_excess: "top-K mean forward_return_H - equal-weight universe mean"
+  net_excess: "gross_excess - cost_per_cohort"
+  overlap_control: "non-overlapping cohorts: take every H-th date, then t-stat"
+
+decision_rules:
+  - "9 configurations (3 H x 3 K). Bonferroni threshold t* = 2.77 (alpha 0.05, two-sided)."
+  - "CLEARS COSTS only if val net excess > 0 AND val net t (non-overlapping) > 2.77."
+  - "Otherwise KILL. Test is reported only and can never promote."
+  - "If it clears, it is still not promotable without a fresh walk-forward; this phase only measures economics."
+
+leakage_guards:
+  - "future_return_H is evaluation/label only; assert it is not a feature column."
+  - "Model fits on the train split only; scores are compared with same-date forward returns."
+  - "Cohorts are non-overlapping for the t-stat, so 5/10/20-day overlap cannot inflate it."
+
+outputs:
+  report: experiments/2.0_phase1/reports/p6b_ranking_economics.md
+  machine_readable: experiments/2.0_phase1/reports/p6b_ranking_economics.json
+  script: scripts/p6b_ranking_economics.py

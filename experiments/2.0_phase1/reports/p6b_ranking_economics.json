@@ -1,0 +1,171 @@
+{
+  "pre_registration": "experiments\\2.0_phase1\\configs\\p6b_ranking_economics.yaml",
+  "cost_per_cohort": 0.00378,
+  "t_star_bonferroni": 2.773,
+  "n_configs": 9,
+  "horizons": {
+    "5": {
+      "k": {
+        "5": {
+          "val": {
+            "n_cohorts": 163,
+            "gross_excess_mean": 0.000688,
+            "gross_t": 0.529,
+            "net_excess_mean": -0.003092,
+            "net_t": -2.377
+          },
+          "test": {
+            "n_cohorts": 166,
+            "gross_excess_mean": 0.001989,
+            "gross_t": 1.708,
+            "net_excess_mean": -0.001791,
+            "net_t": -1.537
+          }
+        },
+        "10": {
+          "val": {
+            "n_cohorts": 163,
+            "gross_excess_mean": 0.000693,
+            "gross_t": 0.683,
+            "net_excess_mean": -0.003087,
+            "net_t": -3.044
+          },
+          "test": {
+            "n_cohorts": 166,
+            "gross_excess_mean": 0.001809,
+            "gross_t": 2.063,
+            "net_excess_mean": -0.001971,
+            "net_t": -2.247
+          }
+        },
+        "20": {
+          "val": {
+            "n_cohorts": 163,
+            "gross_excess_mean": 0.000952,
+            "gross_t": 1.509,
+            "net_excess_mean": -0.002828,
+            "net_t": -4.482
+          },
+          "test": {
+            "n_cohorts": 166,
+            "gross_excess_mean": 0.001178,
+            "gross_t": 2.568,
+            "net_excess_mean": -0.002602,
+            "net_t": -5.669
+          }
+        }
+      },
+      "any_k_clears": false,
+      "all_k_clear": false
+    },
+    "10": {
+      "k": {
+        "5": {
+          "val": {
+            "n_cohorts": 82,
+            "gross_excess_mean": 0.000725,
+            "gross_t": 0.229,
+            "net_excess_mean": -0.003055,
+            "net_t": -0.964
+          },
+          "test": {
+            "n_cohorts": 83,
+            "gross_excess_mean": 0.002607,
+            "gross_t": 1.167,
+            "net_excess_mean": -0.001173,
+            "net_t": -0.525
+          }
+        },
+        "10": {
+          "val": {
+            "n_cohorts": 82,
+            "gross_excess_mean": 0.000512,
+            "gross_t": 0.264,
+            "net_excess_mean": -0.003268,
+            "net_t": -1.687
+          },
+          "test": {
+            "n_cohorts": 83,
+            "gross_excess_mean": 0.002128,
+            "gross_t": 1.474,
+            "net_excess_mean": -0.001652,
+            "net_t": -1.143
+          }
+        },
+        "20": {
+          "val": {
+            "n_cohorts": 82,
+            "gross_excess_mean": 0.001318,
+            "gross_t": 1.001,
+            "net_excess_mean": -0.002462,
+            "net_t": -1.87
+          },
+          "test": {
+            "n_cohorts": 83,
+            "gross_excess_mean": 0.001487,
+            "gross_t": 1.864,
+            "net_excess_mean": -0.002293,
+            "net_t": -2.874
+          }
+        }
+      },
+      "any_k_clears": false,
+      "all_k_clear": false
+    },
+    "20": {
+      "k": {
+        "5": {
+          "val": {
+            "n_cohorts": 41,
+            "gross_excess_mean": 0.005164,
+            "gross_t": 0.919,
+            "net_excess_mean": 0.001384,
+            "net_t": 0.246
+          },
+          "test": {
+            "n_cohorts": 41,
+            "gross_excess_mean": -0.000385,
+            "gross_t": -0.103,
+            "net_excess_mean": -0.004165,
+            "net_t": -1.118
+          }
+        },
+        "10": {
+          "val": {
+            "n_cohorts": 41,
+            "gross_excess_mean": 0.002434,
+            "gross_t": 0.53,
+            "net_excess_mean": -0.001346,
+            "net_t": -0.293
+          },
+          "test": {
+            "n_cohorts": 41,
+            "gross_excess_mean": 0.001197,
+            "gross_t": 0.487,
+            "net_excess_mean": -0.002583,
+            "net_t": -1.052
+          }
+        },
+        "20": {
+          "val": {
+            "n_cohorts": 41,
+            "gross_excess_mean": 0.000874,
+            "gross_t": 0.412,
+            "net_excess_mean": -0.002906,
+            "net_t": -1.369
+          },
+          "test": {
+            "n_cohorts": 41,
+            "gross_excess_mean": -0.00103,
+            "gross_t": -0.6,
+            "net_excess_mean": -0.00481,
+            "net_t": -2.8
+          }
+        }
+      },
+      "any_k_clears": false,
+      "all_k_clear": false
+    }
+  },
+  "verdict": "KILL"
+}

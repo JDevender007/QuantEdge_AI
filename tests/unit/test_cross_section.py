@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from quantedge.research.cross_section import (
+    cohort_returns,
     mean_t,
     non_overlapping,
     quantile_spreads,
@@ -45,6 +46,14 @@ def test_quantile_spreads_sign_matches_signal():
     assert good["long_short"].mean() > 0
     assert bad["long_short"].mean() < 0
     assert good["top_excess"].mean() > 0
+
+
+def test_cohort_returns_nets_costs():
+    frame = _frame(signal=1.0)
+    cohorts = cohort_returns(frame, "score", "fwd", k=5, cost=0.001)
+    assert (cohorts["gross_excess"] > 0).mean() > 0.8  # a good ranker
+    assert np.allclose(cohorts["net_excess"], cohorts["gross_excess"] - 0.001)
+    assert cohort_returns(frame, "score", "fwd", k=100).empty  # k > names
 
 
 def test_mean_t_and_summary():

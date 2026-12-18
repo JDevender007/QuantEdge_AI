@@ -89,6 +89,40 @@ def non_overlapping(series: pd.Series, every: int = 5) -> pd.Series:
     return series.sort_index().iloc[::every]
 
 
+def cohort_returns(
+    frame: pd.DataFrame,
+    score_col: str,
+    return_col: str,
+    k: int = 10,
+    cost: float = 0.00378,
+    min_names: int = MIN_NAMES_PER_DATE,
+) -> pd.DataFrame:
+    """Per-date economics of a top-K cohort held for the label horizon.
+
+    Gross excess = mean forward return of the top-K names minus the
+    equal-weight universe; net excess subtracts one round trip of cost per
+    cohort (a cohort is fully turned over at the end of its holding period).
+    """
+    work = _clean(frame, score_col, return_col)
+    rows = []
+    for date, group in work.groupby("timestamp", sort=True):
+        if len(group) < max(min_names, k):
+            continue
+        ranked = group.sort_values(score_col)
+        top = float(ranked[return_col].iloc[-k:].mean())
+        universe = float(ranked[return_col].mean())
+        rows.append(
+            {
+                "timestamp": date,
+                "top_mean": top,
+                "universe_mean": universe,
+                "gross_excess": top - universe,
+                "net_excess": top - universe - cost,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def summarize(
     ic: pd.Series, spreads: pd.DataFrame, overlap_stride: int = 5
 ) -> dict:
