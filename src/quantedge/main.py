@@ -382,6 +382,8 @@ def _cmd_models_train(args) -> int:
             min_profit_factor=cfg.approval_gate.min_profit_factor,
             database_url=args.database_url,
             git_commit=args.git_commit,
+            features_version=args.features_version or "v4",
+            labels_version=args.labels_version or "v1",
         )
     except Exception as exc:
         print(f"MODEL ERROR: {exc}", file=sys.stderr)
@@ -424,27 +426,169 @@ def _cmd_models_evaluate(args) -> int:
 
         from quantedge.models.config import load_models_config
         from quantedge.models.dataset import build_experiment_data
+        from quantedge.models.registry import find_run_for_artifact
+        from quantedge.models.runner import hash_input_files
         from quantedge.models.training import _evaluate_split
 
         cfg = load_models_config(config_dir)
         model = joblib.load(args.artifact)
-        data = build_experiment_data(
-            data_dir, cfg.symbols, target=args.target or cfg.target, frequency=args.frequency
+
+        # 2.0 S1: reproduce the run's recorded context when the artifact
+        # can be traced to a run. Explicit flags always override meta.
+        found = find_run_for_artifact(root, args.artifact)
+        meta = found["meta"] if found else {}
+        # Runs recorded before 2.0 (no pit_mode) have a KNOWN-WRONG feature
+        # version in meta: runner.py hardcoded "v1" while loading the loader
+        # default (audit finding F1). Trust the file only for 2.0+ runs.
+        pre_s1_meta = bool(meta) and "pit_mode" not in meta
+        symbols = (
+            [s.strip() for s in args.symbols.split(",") if s.strip()]
+            if args.symbols
+            else list(meta.get("symbols_effective") or meta.get("symbols") or cfg.symbols)
         )
+        if args.features_version:
+            features_version = args.features_version
+        elif pre_s1_meta:
+            features_version = "v4"
+        else:
+            features_version = meta.get("features_version") or "v4"
+        labels_version = args.labels_version or meta.get("label_version") or "v1"
+        target = args.target or meta.get("target") or cfg.target
+        frequency = args.frequency or meta.get("frequency") or "1d"
+        cost_per_side = float(meta.get("cost_per_side_pct") or cfg.transaction_cost_per_side_pct)
+        # Runs recorded before 2.0 have no pit_mode: they pooled exactly the
+        # recorded symbols, so disable expansion to match. Explicit
+        # --symbols likewise means "this exact set".
+        if args.symbols or "pit_mode" not in meta:
+            pit_index: object = {}
+        else:
+            pit_index = "auto" if meta.get("pit_mode") == "auto" else {}
+        data = build_experiment_data(
+            data_dir,
+            symbols,
+            target=target,
+            frequency=frequency,
+            features_version=features_version,
+            labels_version=labels_version,
+            pit_index=pit_index,
+        )
+
+        # Reproduce the model's exact feature set from the run meta. The
+        # loader may have grown columns since training (e.g. fundamentals
+        # merged at load time); the model can only consume what it was fit
+        # on. Columns the model saw but that no longer exist = hard error.
+        feature_set = "current"
+        dropped_columns: list[str] = []
+        missing_columns: list[str] = []
+        if meta.get("feature_columns"):
+            recorded_features = list(meta["feature_columns"])
+            missing_columns = [c for c in recorded_features if c not in data.feature_columns]
+            dropped_columns = [c for c in data.feature_columns if c not in recorded_features]
+            if missing_columns:
+                raise ValueError(
+                    f"{len(missing_columns)} feature column(s) recorded at fit time are "
+                    f"missing from the current dataset: {missing_columns[:8]} "
+                    "(data was regenerated/removed - cannot reproduce this run)"
+                )
+            data.feature_columns = recorded_features
+            feature_set = "recorded"
+
+        recorded_splits = meta.get("split_rows") or {}
+        split_rows_match = (
+            all(int(recorded_splits.get(k, -1)) == len(v) for k, v in data.splits.items())
+            if recorded_splits and not args.symbols
+            else None
+        )
+        empty_splits = [k for k, v in data.splits.items() if len(v) == 0]
+        if empty_splits:
+            rows = {k: int(len(v)) for k, v in data.splits.items()}
+            raise ValueError(
+                f"empty split(s) {empty_splits} after loading {rows} - the inputs no "
+                "longer align with this run (feature/label windows changed since "
+                "training). The recorded run cannot be reproduced from current data."
+            )
+
+        # Verify inputs against the run's recorded content hashes.
+        input_hash_check = "not_recorded"
+        input_hash_mismatches: list[str] = []
+        input_hash_added: list[str] = []
+        if meta.get("input_files"):
+            current = {e["path"]: e["sha256"] for e in hash_input_files(data.input_files, root)}
+            recorded = {e["path"]: e["sha256"] for e in meta["input_files"]}
+            input_hash_mismatches = [p for p, h in recorded.items() if current.get(p) != h]
+            input_hash_added = [p for p in current if p not in recorded]
+            input_hash_check = (
+                "match" if not input_hash_mismatches and not input_hash_added else "mismatch"
+            )
+
         out = {}
         for split_name in ("val", "test"):
             metrics, sim, _ = _evaluate_split(
                 model,
                 data.splits[split_name],
                 data,
-                args.target or cfg.target,
-                cfg.transaction_cost_per_side_pct,
+                target,
+                cost_per_side,
             )
             out[split_name] = {"classification": metrics, "simulation": sim}
-        print(json.dumps({"artifact": str(args.artifact), "splits": out}, indent=2, default=str))
+        reproduction = {
+            "run_id": found["run_id"] if found else None,
+            "meta_source": "results.json" if found else "config_fallback",
+            "meta_schema": "pre-2.0" if pre_s1_meta else ("2.0" if meta else "none"),
+            "artifact_match": found["match"] if found else None,
+            "artifact_sha256": found["artifact_sha256"] if found else None,
+            "features_version": features_version,
+            "labels_version": labels_version,
+            "target": target,
+            "frequency": frequency,
+            "cost_per_side_pct": cost_per_side,
+            "symbols_used": symbols,
+            "pit_mode": ("explicit" if pit_index == {} else "auto"),
+            "feature_set": feature_set,
+            "n_features": len(data.feature_columns),
+            "dropped_columns": dropped_columns,
+            "missing_columns": missing_columns,
+            "split_rows": {k: int(len(v)) for k, v in data.splits.items()},
+            "recorded_split_rows": recorded_splits or None,
+            "split_rows_match": split_rows_match,
+            "input_hash_check": input_hash_check,
+            "input_hash_mismatches": input_hash_mismatches,
+            "input_hash_added": input_hash_added,
+        }
+        payload = {
+            "artifact": str(args.artifact),
+            "reproduction": reproduction,
+            "splits": out,
+        }
+        warnings: list[str] = []
+        if found and found["match"] == "filename":
+            warnings.append(
+                "artifact content hash does NOT match the recorded run - "
+                "artifact was modified after training; metrics below are for "
+                "the modified file, not the frozen run"
+            )
+        if dropped_columns:
+            warnings.append(
+                f"{len(dropped_columns)} current feature column(s) did not exist at fit "
+                f"time and were dropped: {dropped_columns[:8]}"
+            )
+        if split_rows_match is False:
+            warnings.append(
+                "split row counts differ from the recorded run - the loaded inputs "
+                "changed since training; treat metrics as drift, not reproduction"
+            )
+        if warnings:
+            payload["warnings"] = warnings
+        print(json.dumps(payload, indent=2, default=str))
         return 0
     except Exception as exc:
-        print(f"MODEL ERROR: {exc}", file=sys.stderr)
+        hint = ""
+        if "Feature names unseen at fit time" in str(exc):
+            hint = (
+                " (feature-version mismatch: pass --features-version matching "
+                "the run that trained this artifact, e.g. --features-version v1)"
+            )
+        print(f"MODEL ERROR: {exc}{hint}", file=sys.stderr)
         return 2
 
 
@@ -981,7 +1125,9 @@ def _cmd_paper_live(args) -> int:
     try:
         service, root, _data_dir = _paper_service(args)
         from quantedge.data.providers.yahoo import YahooChartProvider
-        from quantedge.models.dataset import load_panel  # noqa: F401 (ensures data deps import cleanly)
+        from quantedge.models.dataset import (
+            load_panel,  # noqa: F401 (ensures data deps import cleanly)
+        )
 
         provider = YahooChartProvider(timeout=20)
         freq = "5m" if args.strategy == "intraday" else "1d"
@@ -1473,11 +1619,36 @@ def build_parser() -> argparse.ArgumentParser:
     mt.add_argument("--data-dir", type=Path, default=None)
     mt.add_argument("--database-url", default=None, help="register experiment+models in this DB")
     mt.add_argument("--git-commit", default=None)
+    mt.add_argument(
+        "--features-version",
+        default=None,
+        help="feature dataset version to load (default: loader default, currently v4)",
+    )
+    mt.add_argument(
+        "--labels-version",
+        default=None,
+        help="label dataset version to load (default: loader default, currently v1)",
+    )
     me = models_sub.add_parser("evaluate", help="evaluate a saved artifact on val/test")
     me.add_argument("--artifact", type=Path, required=True)
     me.add_argument("--target", default=None)
-    me.add_argument("--frequency", default="1d")
+    me.add_argument("--frequency", default=None)
     me.add_argument("--data-dir", type=Path, default=None)
+    me.add_argument(
+        "--symbols",
+        default=None,
+        help="comma-separated symbols (default: recorded run meta when the artifact is found)",
+    )
+    me.add_argument(
+        "--features-version",
+        default=None,
+        help="override feature version (default: recorded run meta, else loader default)",
+    )
+    me.add_argument(
+        "--labels-version",
+        default=None,
+        help="override label version (default: recorded run meta, else loader default)",
+    )
     models_sub.add_parser("compare", help="compare models from the latest experiment run (JSON)")
     mdt = models_sub.add_parser("deep-train", help="train deep sequence models (Phase 6)")
     mdt.add_argument("--model", default="all", help="all|lstm|gru|tcn|transformer")

@@ -50,8 +50,20 @@ Status key: **KILL** = failed pre-registered gates · **REFINE** = mixed/inconcl
 | 2.0-P1-C | Re-execute frozen baseline run (saved config) | FAIL (documented) | 3 blockers: v4→v1 feature mismatch, v1/label window mismatch → empty train/val, inputs overwritten (F1–F5) | `BASELINE_AUDIT.md` §5 |
 | 2.0-P1-D | Full test suite + ruff on research branch | PASS | 219 passed, 1 skipped; ruff clean | this phase's run log |
 
+## Era: 2.0 Phase 2 (S1 reproducibility + P2 cost attribution)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| 2.0-R1 | Repo integrity: `.gitignore` pattern `models/` unintentionally excluded `src/quantedge/models/` | FIXED (INFRA) | 17 source files had NEVER been committed — a fresh clone could not import the package, and ruff never linted them; anchored patterns to repo root (`/models/`, `/logs/`), un-ignored files committed, 40 pre-existing lint errors fixed | `.gitignore`, `src/quantedge/models/` |
+| 2.0-S1 | Reproducibility: record true provenance in run meta; reproduce from artifact | PASS (INFRA) | `features_version`/`label_version`/`symbols_effective`/`pit_mode`/`split_config`/`input_files` (sha256) now recorded from what was actually loaded (F1 fixed); `--features-version/--labels-version` flags; `models evaluate` resolves the run by artifact sha256, aligns to the recorded feature set, and reports drift; empty train split raises | `src/quantedge/models/{runner,dataset,registry}.py`, `src/quantedge/main.py`, `tests/unit/test_experiment_meta.py`, `tests/integration/test_real_data_pipeline.py` |
+| 2.0-S1-E2E | Evaluate the frozen baseline artifact with the new reproduction path | CONDITIONAL (documented) | sha256 identified; pre-2.0 meta's `features_version: v1` is known-wrong (F1) → v4 fallback; aligned to 59 recorded features, 18 drifted columns dropped, split rows differ (recorded 540/120/200 vs 12,355/4,060/4,140) → drift, not reproduction; drifted-data test sim net −2.30%, PF 0.997 | `experiments/results/20261211T155140/results.json`, audit §5 |
+| 2.0-P2 | Cost attribution vs verified broker schedule | MEASURED (proposal pending approval) | Configured overstates delivery all-in friction by 5.1 bps @ ₹100k (42.9 vs 37.8 bps); H1–H5 all confirmed: SEBI 100× (2.0 vs 0.02 bps), delivery brokerage 4 bps vs 0, DP ₹15.34 missing (7.67 bps @ ₹20k), STT+slippage = 90% of friction @ ₹100k, realized 36.04 bps matches configured 36.00 @ ₹20k. No strategy re-ranking; breakeven ~38 bps remains | `experiments/2.0_phase1/configs/p2_cost_attribution.yaml`, `experiments/2.0_phase1/reports/cost_attribution.md`, `scripts/cost_attribution.py` |
+
+Note: the 2.0-P2 cost-model correction (verified rates) is **proposed, not applied** — needs explicit approval;
+`config/costs.yaml` is unchanged as of this entry.
+
 ## Open slots (pre-registered before running, per roadmap)
 
-`2.0-P2 cost attribution` · `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·
+`2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·
 `2.0-P6 cross-sectional ranking` · `2.0-P9 statistical validation` — configs to be written under
 `experiments/2.0_phase1/configs/` before any run.

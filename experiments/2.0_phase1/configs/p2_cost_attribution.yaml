@@ -1,0 +1,118 @@
+# P2 - Transaction-cost attribution (pre-registration)
+# Campaign: QUANTEDGE AI 2.0 / Phase 2 (S1 reproducibility fixes + P2)
+# Registered: 2026-12-18 (before any P2 computation was run)
+#
+# PURPOSE
+# Attribute every basis point of round-trip friction in the current cost model,
+# compare it against a VERIFIED broker/statutory reference schedule, quantify
+# the edge required to break even, and measure realized costs from recorded
+# backtest reports. This is a measurement exercise: config/costs.yaml is NOT
+# modified by P2. Any recommended change goes to EXPERIMENT_REGISTER.md and
+# needs explicit approval before it is applied.
+
+verification:
+  source: "https://zerodha.com/charges (official charges page, fetched 2026-12-18)"
+  scope: "Zerodha retail equity, NSE, delivery (CNC) and intraday (MIS)"
+  status: verified_live
+  note: >
+    Web search was unavailable in this session (HTTP 402), so rates were read
+    directly from the broker's official charges page. Statutory components
+    (STT, stamp duty, SEBI fee) are the same across brokers; brokerage and DP
+    charges are broker-specific (Zerodha used as the paper-trading broker).
+
+# Verified reference schedule (fractions of notional, NSE equity)
+reference_delivery:
+  brokerage_pct: 0.0            # equity delivery: zero brokerage (retail individual)
+  stt_pct_per_side: 0.001       # 0.1% on buy AND sell
+  exchange_txn_pct: 0.0000307   # NSE 0.00307%
+  sebi_pct: 0.000001           # Rs 10 / crore
+  stamp_pct_buy_only: 0.00015  # 0.015% buy side
+  gst_pct_on: "brokerage + SEBI + exchange"
+  dp_charge_inr_sell: 15.34    # per scrip, sell side only (3.5 CDSL + 9.5 Zerodha + 2.34 GST)
+reference_intraday:
+  brokerage_pct: 0.0003         # 0.03% or Rs 20 whichever lower
+  brokerage_cap_inr: 20.0
+  stt_pct_sell_only: 0.00025   # 0.025% sell side
+  exchange_txn_pct: 0.0000307
+  sebi_pct: 0.000001
+  stamp_pct_buy_only: 0.00003
+  gst_pct_on: "brokerage + SEBI + exchange"
+
+# Current research assumptions under test (config/costs.yaml at registration)
+configured:
+  delivery:
+    brokerage_pct: 0.0005
+    brokerage_cap_inr: 20.0
+    stt_pct_per_side: 0.001
+    exchange_txn_pct: 0.0000297
+    sebi_pct: 0.0001
+    stamp_pct_buy_only: 0.00015
+    gst_pct_on_brokerage_and_exchange: 0.18
+    dp_charge: absent
+  intraday:
+    brokerage_pct: 0.0005
+    brokerage_cap_inr: 20.0
+    stt_pct_on_sell_only: 0.00025
+    exchange_txn_pct: 0.0000297
+    sebi_pct: 0.0001
+    stamp_pct_buy_only: 0.00003
+  slippage:
+    slippage_bps_per_side: 5.0
+    half_spread_bps: 2.0
+
+# Design of the measurement
+design:
+  modes: [delivery, intraday]
+  notionals_inr: [20000, 50000, 100000, 500000]
+  price_assumption_inr: 1000.0   # quantity = floor(notional / price); integer shares
+  components:  # every bps is attributed to exactly one of these buckets
+    - brokerage
+    - stt
+    - exchange
+    - sebi
+    - stamp
+    - gst
+    - dp_charge
+    - slippage_and_spread   # implicit: 7 bps/side embedded in fill price
+  breakeven_edge:
+    definition: "gross per-round-trip return (%) needed to net zero"
+    holding_days: [5, 30, 60]
+    annualization: "breakeven_bps * 252 / holding_days"
+  sensitivity_grid:
+    factors:
+      sebi_pct: [0.000001, 0.0001]          # statutory vs configured
+      brokerage_pct_delivery: [0.0, 0.0005] # verified vs configured
+      exchange_txn_pct: [0.0000297, 0.0000307]
+      dp_charge_inr_sell: [0.0, 15.34]
+      slippage_bps_per_side: [0, 5, 10, 15]
+    method: "one-factor-at-a-time from the configured schedule, delivery, Rs 100k"
+  realized_costs:
+    source: "reports/backtests/*.json (per-trade entry_costs_inr/exit_costs_inr, fold total_costs_inr, turnover_notional_ratio)"
+    reports: "latest report per strategy family (positional, swing, pead, intraday)"
+    round_trip_bps: "(entry_costs_inr + exit_costs_inr) / (entry_price * quantity) * 10000"
+    caveat: "slippage is embedded in fill prices, not in *_costs_inr; add 14 bps to compare with full friction"
+
+hypotheses:
+  - id: H1
+    claim: "SEBI turnover fee is overstated 100x (0.0001 vs 0.000001), a constant ~2 bps per round trip."
+  - id: H2
+    claim: "Delivery brokerage is charged at 0.05% (cap Rs 20) where the verified rate is zero."
+  - id: H3
+    claim: "The missing DP charge (Rs 15.34 per sell) dominates at small ticket sizes and partially offsets H1/H2 there."
+  - id: H4
+    claim: "STT (20 bps round trip) plus slippage (14 bps) are together more than 80% of realistic friction; cost-model tweaks are second-order next to edge requirements."
+  - id: H5
+    claim: "Realized per-trade costs in recorded backtests match the configured model (attribution is faithful)."
+
+# Decision rules (fixed in advance)
+rules:
+  - "Report configured vs reference side by side; never silently change assumptions."
+  - "If H1-H3 are confirmed, propose a costs.yaml correction in EXPERIMENT_REGISTER.md and WAIT for approval."
+  - "H4 decides research priority: if confirmed, roadmap effort stays on edge, not on cost micro-tuning."
+  - "H5: if realized != configured, investigate which component is misapplied before any rate change."
+  - "No strategy parameter is tuned against these numbers."
+
+outputs:
+  report: experiments/2.0_phase1/reports/cost_attribution.md
+  machine_readable: experiments/2.0_phase1/reports/cost_attribution.json
+  script: scripts/cost_attribution.py

@@ -1,0 +1,518 @@
+{
+  "generated_from": "D:\\Projects\\QuantEdge-AI\\config\\costs.yaml",
+  "verification_source": "https://zerodha.com/charges fetched 2026-12-18",
+  "price_assumption_inr": 1000.0,
+  "slippage_round_trip_bps": 14.0,
+  "tables": {
+    "delivery": [
+      {
+        "notional_requested_inr": 20000,
+        "actual_notional_inr": 20000.0,
+        "quantity": 20,
+        "configured_bps": {
+          "brokerage": 10.0,
+          "stt": 20.0,
+          "exchange": 0.594,
+          "sebi": 2.0,
+          "stamp": 1.5,
+          "gst": 1.9069,
+          "dp_charge": 0.0
+        },
+        "configured_explicit_bps": 36.0009,
+        "configured_all_in_bps": 50.0009,
+        "reference_bps": {
+          "brokerage": 0.0,
+          "stt": 20.0,
+          "exchange": 0.614,
+          "sebi": 0.02,
+          "stamp": 1.5,
+          "gst": 0.1141,
+          "dp_charge": 7.67
+        },
+        "reference_explicit_bps": 29.9181,
+        "reference_all_in_bps": 43.9181,
+        "delta_all_in_bps": -6.0828,
+        "configured_round_trip_inr": 128.0,
+        "reference_round_trip_inr": 115.84
+      },
+      {
+        "notional_requested_inr": 50000,
+        "actual_notional_inr": 50000.0,
+        "quantity": 50,
+        "configured_bps": {
+          "brokerage": 8.0,
+          "stt": 20.0,
+          "exchange": 0.594,
+          "sebi": 2.0,
+          "stamp": 1.5,
+          "gst": 1.5469,
+          "dp_charge": 0.0
+        },
+        "configured_explicit_bps": 33.6409,
+        "configured_all_in_bps": 47.6409,
+        "reference_bps": {
+          "brokerage": 0.0,
+          "stt": 20.0,
+          "exchange": 0.614,
+          "sebi": 0.02,
+          "stamp": 1.5,
+          "gst": 0.1141,
+          "dp_charge": 3.068
+        },
+        "reference_explicit_bps": 25.3161,
+        "reference_all_in_bps": 39.3161,
+        "delta_all_in_bps": -8.3248,
+        "configured_round_trip_inr": 308.2,
+        "reference_round_trip_inr": 266.58
+      },
+      {
+        "notional_requested_inr": 100000,
+        "actual_notional_inr": 100000.0,
+        "quantity": 100,
+        "configured_bps": {
+          "brokerage": 4.0,
+          "stt": 20.0,
+          "exchange": 0.594,
+          "sebi": 2.0,
+          "stamp": 1.5,
+          "gst": 0.8269,
+          "dp_charge": 0.0
+        },
+        "configured_explicit_bps": 28.9209,
+        "configured_all_in_bps": 42.9209,
+        "reference_bps": {
+          "brokerage": 0.0,
+          "stt": 20.0,
+          "exchange": 0.614,
+          "sebi": 0.02,
+          "stamp": 1.5,
+          "gst": 0.1141,
+          "dp_charge": 1.534
+        },
+        "reference_explicit_bps": 23.7821,
+        "reference_all_in_bps": 37.7821,
+        "delta_all_in_bps": -5.1388,
+        "configured_round_trip_inr": 569.21,
+        "reference_round_trip_inr": 517.82
+      },
+      {
+        "notional_requested_inr": 500000,
+        "actual_notional_inr": 500000.0,
+        "quantity": 500,
+        "configured_bps": {
+          "brokerage": 0.8,
+          "stt": 20.0,
+          "exchange": 0.594,
+          "sebi": 2.0,
+          "stamp": 1.5,
+          "gst": 0.2509,
+          "dp_charge": 0.0
+        },
+        "configured_explicit_bps": 25.1449,
+        "configured_all_in_bps": 39.1449,
+        "reference_bps": {
+          "brokerage": 0.0,
+          "stt": 20.0,
+          "exchange": 0.614,
+          "sebi": 0.02,
+          "stamp": 1.5,
+          "gst": 0.1141,
+          "dp_charge": 0.3068
+        },
+        "reference_explicit_bps": 22.5549,
+        "reference_all_in_bps": 36.5549,
+        "delta_all_in_bps": -2.59,
+        "configured_round_trip_inr": 2657.25,
+        "reference_round_trip_inr": 2527.75
+      }
+    ],
+    "intraday": [
+      {
+        "notional_requested_inr": 20000,
+        "actual_notional_inr": 20000.0,
+        "quantity": 20,
+        "configured_bps": {
+          "brokerage": 10.0,
+          "stt": 2.5,
+          "exchange": 0.594,
+          "sebi": 2.0,
+          "stamp": 0.3,
+          "gst": 1.9069,
+          "dp_charge": 0.0
+        },
+        "configured_explicit_bps": 17.3009,
+        "configured_all_in_bps": 31.3009,
+        "reference_bps": {
+          "brokerage": 6.0,
+          "stt": 2.5,
+          "exchange": 0.614,
+          "sebi": 0.02,
+          "stamp": 0.3,
+          "gst": 1.1941,
+          "dp_charge": 0.0
+        },
+        "reference_explicit_bps": 10.6281,
+        "reference_all_in_bps": 24.6281,
+        "delta_all_in_bps": -6.6728,
+        "configured_round_trip_inr": 90.6,
+        "reference_round_trip_inr": 77.26
+      },
+      {
+        "notional_requested_inr": 50000,
+        "actual_notional_inr": 50000.0,
+        "quantity": 50,
+        "configured_bps": {
+          "brokerage": 8.0,
+          "stt": 2.5,
+          "exchange": 0.594,
+          "sebi": 2.0,
+          "stamp": 0.3,
+          "gst": 1.5469,
+          "dp_charge": 0.0
+        },
+        "configured_explicit_bps": 14.9409,
+        "configured_all_in_bps": 28.9409,
+        "reference_bps": {
+          "brokerage": 6.0,
+          "stt": 2.5,
+          "exchange": 0.614,
+          "sebi": 0.02,
+          "stamp": 0.3,
+          "gst": 1.1941,
+          "dp_charge": 0.0
+        },
+        "reference_explicit_bps": 10.6281,
+        "reference_all_in_bps": 24.6281,
+        "delta_all_in_bps": -4.3128,
+        "configured_round_trip_inr": 214.7,
+        "reference_round_trip_inr": 193.14
+      },
+      {
+        "notional_requested_inr": 100000,
+        "actual_notional_inr": 100000.0,
+        "quantity": 100,
+        "configured_bps": {
+          "brokerage": 4.0,
+          "stt": 2.5,
+          "exchange": 0.594,
+          "sebi": 2.0,
+          "stamp": 0.3,
+          "gst": 0.8269,
+          "dp_charge": 0.0
+        },
+        "configured_explicit_bps": 10.2209,
+        "configured_all_in_bps": 24.2209,
+        "reference_bps": {
+          "brokerage": 4.0,
+          "stt": 2.5,
+          "exchange": 0.614,
+          "sebi": 0.02,
+          "stamp": 0.3,
+          "gst": 0.8341,
+          "dp_charge": 0.0
+        },
+        "reference_explicit_bps": 8.2681,
+        "reference_all_in_bps": 22.2681,
+        "delta_all_in_bps": -1.9528,
+        "configured_round_trip_inr": 382.21,
+        "reference_round_trip_inr": 362.68
+      },
+      {
+        "notional_requested_inr": 500000,
+        "actual_notional_inr": 500000.0,
+        "quantity": 500,
+        "configured_bps": {
+          "brokerage": 0.8,
+          "stt": 2.5,
+          "exchange": 0.594,
+          "sebi": 2.0,
+          "stamp": 0.3,
+          "gst": 0.2509,
+          "dp_charge": 0.0
+        },
+        "configured_explicit_bps": 6.4449,
+        "configured_all_in_bps": 20.4449,
+        "reference_bps": {
+          "brokerage": 0.8,
+          "stt": 2.5,
+          "exchange": 0.614,
+          "sebi": 0.02,
+          "stamp": 0.3,
+          "gst": 0.2581,
+          "dp_charge": 0.0
+        },
+        "reference_explicit_bps": 4.4921,
+        "reference_all_in_bps": 18.4921,
+        "delta_all_in_bps": -1.9528,
+        "configured_round_trip_inr": 1722.25,
+        "reference_round_trip_inr": 1624.61
+      }
+    ]
+  },
+  "breakeven": {
+    "delivery": [
+      {
+        "notional_inr": 20000,
+        "configured_bps_5d": 50.0009,
+        "configured_annualized_pct_5d": 25.2,
+        "reference_bps_5d": 43.9181,
+        "reference_annualized_pct_5d": 22.13,
+        "configured_bps_30d": 50.0009,
+        "configured_annualized_pct_30d": 4.2,
+        "reference_bps_30d": 43.9181,
+        "reference_annualized_pct_30d": 3.69,
+        "configured_bps_60d": 50.0009,
+        "configured_annualized_pct_60d": 2.1,
+        "reference_bps_60d": 43.9181,
+        "reference_annualized_pct_60d": 1.84
+      },
+      {
+        "notional_inr": 50000,
+        "configured_bps_5d": 47.6409,
+        "configured_annualized_pct_5d": 24.01,
+        "reference_bps_5d": 39.3161,
+        "reference_annualized_pct_5d": 19.82,
+        "configured_bps_30d": 47.6409,
+        "configured_annualized_pct_30d": 4.0,
+        "reference_bps_30d": 39.3161,
+        "reference_annualized_pct_30d": 3.3,
+        "configured_bps_60d": 47.6409,
+        "configured_annualized_pct_60d": 2.0,
+        "reference_bps_60d": 39.3161,
+        "reference_annualized_pct_60d": 1.65
+      },
+      {
+        "notional_inr": 100000,
+        "configured_bps_5d": 42.9209,
+        "configured_annualized_pct_5d": 21.63,
+        "reference_bps_5d": 37.7821,
+        "reference_annualized_pct_5d": 19.04,
+        "configured_bps_30d": 42.9209,
+        "configured_annualized_pct_30d": 3.61,
+        "reference_bps_30d": 37.7821,
+        "reference_annualized_pct_30d": 3.17,
+        "configured_bps_60d": 42.9209,
+        "configured_annualized_pct_60d": 1.8,
+        "reference_bps_60d": 37.7821,
+        "reference_annualized_pct_60d": 1.59
+      },
+      {
+        "notional_inr": 500000,
+        "configured_bps_5d": 39.1449,
+        "configured_annualized_pct_5d": 19.73,
+        "reference_bps_5d": 36.5549,
+        "reference_annualized_pct_5d": 18.42,
+        "configured_bps_30d": 39.1449,
+        "configured_annualized_pct_30d": 3.29,
+        "reference_bps_30d": 36.5549,
+        "reference_annualized_pct_30d": 3.07,
+        "configured_bps_60d": 39.1449,
+        "configured_annualized_pct_60d": 1.64,
+        "reference_bps_60d": 36.5549,
+        "reference_annualized_pct_60d": 1.54
+      }
+    ],
+    "intraday": [
+      {
+        "notional_inr": 20000,
+        "configured_bps_5d": 31.3009,
+        "configured_annualized_pct_5d": 15.78,
+        "reference_bps_5d": 24.6281,
+        "reference_annualized_pct_5d": 12.41,
+        "configured_bps_30d": 31.3009,
+        "configured_annualized_pct_30d": 2.63,
+        "reference_bps_30d": 24.6281,
+        "reference_annualized_pct_30d": 2.07,
+        "configured_bps_60d": 31.3009,
+        "configured_annualized_pct_60d": 1.31,
+        "reference_bps_60d": 24.6281,
+        "reference_annualized_pct_60d": 1.03
+      },
+      {
+        "notional_inr": 50000,
+        "configured_bps_5d": 28.9409,
+        "configured_annualized_pct_5d": 14.59,
+        "reference_bps_5d": 24.6281,
+        "reference_annualized_pct_5d": 12.41,
+        "configured_bps_30d": 28.9409,
+        "configured_annualized_pct_30d": 2.43,
+        "reference_bps_30d": 24.6281,
+        "reference_annualized_pct_30d": 2.07,
+        "configured_bps_60d": 28.9409,
+        "configured_annualized_pct_60d": 1.22,
+        "reference_bps_60d": 24.6281,
+        "reference_annualized_pct_60d": 1.03
+      },
+      {
+        "notional_inr": 100000,
+        "configured_bps_5d": 24.2209,
+        "configured_annualized_pct_5d": 12.21,
+        "reference_bps_5d": 22.2681,
+        "reference_annualized_pct_5d": 11.22,
+        "configured_bps_30d": 24.2209,
+        "configured_annualized_pct_30d": 2.03,
+        "reference_bps_30d": 22.2681,
+        "reference_annualized_pct_30d": 1.87,
+        "configured_bps_60d": 24.2209,
+        "configured_annualized_pct_60d": 1.02,
+        "reference_bps_60d": 22.2681,
+        "reference_annualized_pct_60d": 0.94
+      },
+      {
+        "notional_inr": 500000,
+        "configured_bps_5d": 20.4449,
+        "configured_annualized_pct_5d": 10.3,
+        "reference_bps_5d": 18.4921,
+        "reference_annualized_pct_5d": 9.32,
+        "configured_bps_30d": 20.4449,
+        "configured_annualized_pct_30d": 1.72,
+        "reference_bps_30d": 18.4921,
+        "reference_annualized_pct_30d": 1.55,
+        "configured_bps_60d": 20.4449,
+        "configured_annualized_pct_60d": 0.86,
+        "reference_bps_60d": 18.4921,
+        "reference_annualized_pct_60d": 0.78
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "factor": "sebi_pct",
+      "value": 0.0001,
+      "explicit_bps": 28.9209,
+      "slippage_bps": 14.0,
+      "all_in_bps": 42.9209
+    },
+    {
+      "factor": "sebi_pct",
+      "value": 1e-06,
+      "explicit_bps": 26.9409,
+      "slippage_bps": 14.0,
+      "all_in_bps": 40.9409
+    },
+    {
+      "factor": "brokerage_pct",
+      "value": 0.0005,
+      "explicit_bps": 28.9209,
+      "slippage_bps": 14.0,
+      "all_in_bps": 42.9209
+    },
+    {
+      "factor": "brokerage_pct",
+      "value": 0.0,
+      "explicit_bps": 24.2009,
+      "slippage_bps": 14.0,
+      "all_in_bps": 38.2009
+    },
+    {
+      "factor": "exchange_txn_pct",
+      "value": 2.97e-05,
+      "explicit_bps": 28.9209,
+      "slippage_bps": 14.0,
+      "all_in_bps": 42.9209
+    },
+    {
+      "factor": "exchange_txn_pct",
+      "value": 3.07e-05,
+      "explicit_bps": 28.9445,
+      "slippage_bps": 14.0,
+      "all_in_bps": 42.9445
+    },
+    {
+      "factor": "dp_charge_inr_sell",
+      "value": 0.0,
+      "explicit_bps": 28.9209,
+      "slippage_bps": 14.0,
+      "all_in_bps": 42.9209
+    },
+    {
+      "factor": "dp_charge_inr_sell",
+      "value": 15.34,
+      "explicit_bps": 30.4549,
+      "slippage_bps": 14.0,
+      "all_in_bps": 44.4549
+    },
+    {
+      "factor": "slippage_bps_per_side",
+      "value": 0.0,
+      "explicit_bps": 28.9209,
+      "slippage_bps": 4.0,
+      "all_in_bps": 32.9209
+    },
+    {
+      "factor": "slippage_bps_per_side",
+      "value": 5.0,
+      "explicit_bps": 28.9209,
+      "slippage_bps": 14.0,
+      "all_in_bps": 42.9209
+    },
+    {
+      "factor": "slippage_bps_per_side",
+      "value": 10.0,
+      "explicit_bps": 28.9209,
+      "slippage_bps": 24.0,
+      "all_in_bps": 52.9209
+    },
+    {
+      "factor": "slippage_bps_per_side",
+      "value": 15.0,
+      "explicit_bps": 28.9209,
+      "slippage_bps": 34.0,
+      "all_in_bps": 62.9209
+    }
+  ],
+  "realized": [
+    {
+      "family": "intraday",
+      "report": "reports\\backtests\\intraday_event_20261214T115239.json",
+      "run_id": "20261214T115239",
+      "mode": "intraday",
+      "capital_inr": 100000.0,
+      "n_trades": 34,
+      "explicit_round_trip_bps_median": 17.2954,
+      "explicit_round_trip_bps_mean": 17.3027,
+      "aggregate_explicit_bps_of_turnover": null,
+      "total_costs_inr": 0,
+      "note": "explicit charges only; slippage is embedded in fill prices (+14 bps)"
+    },
+    {
+      "family": "pead",
+      "report": "reports\\backtests\\pead_event_20261218T114620.json",
+      "run_id": "20261218T114620",
+      "mode": "delivery",
+      "capital_inr": 100000.0,
+      "n_trades": 66,
+      "explicit_round_trip_bps_median": 36.0781,
+      "explicit_round_trip_bps_mean": 36.0703,
+      "aggregate_explicit_bps_of_turnover": 36.0512,
+      "total_costs_inr": 872.17,
+      "note": "explicit charges only; slippage is embedded in fill prices (+14 bps)"
+    },
+    {
+      "family": "positional",
+      "report": "reports\\backtests\\positional_event_20261218T063013.json",
+      "run_id": "20261218T063013",
+      "mode": "delivery",
+      "capital_inr": 100000.0,
+      "n_trades": 233,
+      "explicit_round_trip_bps_median": 36.0376,
+      "explicit_round_trip_bps_mean": 36.1726,
+      "aggregate_explicit_bps_of_turnover": 36.1796,
+      "total_costs_inr": 2542.02,
+      "note": "explicit charges only; slippage is embedded in fill prices (+14 bps)"
+    },
+    {
+      "family": "swing",
+      "report": "reports\\backtests\\swing_event_20261217T163245.json",
+      "run_id": "20261217T163245",
+      "mode": "delivery",
+      "capital_inr": 500000.0,
+      "n_trades": 532,
+      "explicit_round_trip_bps_median": 35.8388,
+      "explicit_round_trip_bps_mean": 36.078,
+      "aggregate_explicit_bps_of_turnover": 36.0528,
+      "total_costs_inr": 48795.05,
+      "note": "explicit charges only; slippage is embedded in fill prices (+14 bps)"
+    }
+  ]
+}

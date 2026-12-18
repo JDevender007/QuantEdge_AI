@@ -14,7 +14,7 @@ existing one — not to re-tune what already failed.
 | Prompt phase | State at 2.0 start | Gap / next action |
 |---|---|---|
 | **P1 Baseline forensic audit** | ✅ **done this phase** | `BASELINE_AUDIT.md`, `ROOT_CAUSE_ANALYSIS.md`, this roadmap, `EXPERIMENT_REGISTER.md` |
-| **P2 Transaction cost attribution** | Partial (RC1 arithmetic; cycle-13 tariff; 0 vs 25 bps sensitivities exist) | Build the full per-component cost attribution report (brokerage/STT/exchange/GST/SEBI/stamp/DP/spread/impact by strategy & turnover), verify rates against current official sources, run the multi-cost sensitivity grid incl. ₹20k/50k/100k/500k capital tiers |
+| **P2 Transaction cost attribution** | ✅ **done this phase** (report: `experiments/2.0_phase1/reports/cost_attribution.md`; correction proposed, awaiting approval) | Verified rates against the live broker page; full per-component attribution at ₹20k/50k/100k/500k; breakeven edge; sensitivity grid; realized costs parsed from recorded backtests. Configured model overstates delivery all-in friction by 5.1 bps @ ₹100k. |
 | **P3 Market regime & breadth features** | Partial (causal rule/HMM/KMeans labels; breadth computed in cycle 25 E2; regime attribution diagnostic) | Promote breadth/advance-decline/VIX from *filters* to *model features*; feature ablation §5 of prompt; test regime-aware strategy selection only where RC3 shows dispersion (pre-registered) |
 | **P4 Liquidity-aware prediction & execution** | Partial (turnover top-half filter E3 val PF 0.807 — no gain; participation cost in model) | Amihud/turnover/delivery-volume features (bars carry turnover/vwap), liquidity-aware entry sizing, impact scaling at ₹500k |
 | **P5 Meta-labeling & uncertainty** | Inconclusive documented (cycle 25 E6 margin≥0.25 val PF 0.684; rejection doesn't generalize) | One careful re-test *only* if a primary signal with gross PF > 1.1 exists to meta-label — currently it does not; hold |
@@ -26,12 +26,19 @@ existing one — not to re-tune what already failed.
 
 ## Infrastructure backlog (prerequisite for trustworthy P2–P9)
 
-- **S1 (from F1–F5):** record true `features_version` from the loader; add `--features-version`
-  to `train/evaluate`; add a real-data integration test (train smoke on actual parquets) so window
-  mismatches fail CI; snapshot input hashes into each run's `experiments/` dir.
+- **S1 (from F1–F5):** ✅ done in Phase 2. True `features_version` recorded from the loader;
+  `--features-version/--labels-version` on train/evaluate; real-data integration test added;
+  input sha256 manifest recorded in every run's meta; `models evaluate` reproduces from the
+  recorded run and reports drift.
 - **S2:** version or copy dataset inputs per run (or record content hashes) so frozen baselines
-  stay re-executable (F2/F5).
-- **S3 (from F3):** keep synthetic unit tests, add one cheap end-to-end data-path test per release.
+  stay re-executable (F2/F5). Partially addressed: hashes are now recorded for new runs, but the
+  frozen baseline's inputs were already overwritten and cannot be recovered.
+- **S3 (from F3):** ✅ done in Phase 2 (`tests/integration/test_real_data_pipeline.py`, skips
+  when local research data is absent).
+- **R1 (repo integrity, found in Phase 2):** `.gitignore` `models/` had excluded
+  `src/quantedge/models/` from every commit since inception. Fixed (`/models/` root-anchored),
+  17 files committed, 40 pre-existing lint errors fixed. Lesson: verify `git ls-files` coverage
+  of `src/` after any `.gitignore` change.
 
 ## Decision rules for starting each phase
 

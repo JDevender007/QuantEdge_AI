@@ -39,10 +39,10 @@ reports/**/*.parquet
 reports/**/*.html
 reports/**/*.png
 
-# Logs / models
+# Logs / models (root-anchored: must NOT swallow src/quantedge/models/)
 *.log
-logs/
-models/
+/logs/
+/models/
 *.pt
 *.pth
 *.onnx
