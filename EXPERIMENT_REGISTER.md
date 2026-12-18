@@ -70,9 +70,7 @@ conservative preset (pre-2.0 assumptions), so the correction cannot make a strat
 |---|---|---|---|---|
 | 2.0-P3-A | Market-context features (breadth/VIX/causal regime) are causal and leak-free | PASS (INFRA) | Regime labels from the causal expanding-window rule (never production `regime_rule`); breadth from PIT members; truncation test proves breadth identical on overlapping history. Unit tests added | `src/quantedge/research/market_features.py`, `tests/unit/test_market_features.py` |
 | 2.0-P3-B | Feature ablation: do market features add value? (pre-registered 7 runs, 50 symbols, LR + LGBM) | REFINE (no adoption) | LR: only `regime` passes the val screen (bacc 0.3709 vs 0.3700, PF 1.0722 vs 1.0430) but test vetoes (PF 0.9591 vs 1.0011); `vix` val PF 1.1257 but test 0.9636 and bacc lower -> KILL; `breadth`/`all` KILL. LGBM `all` passes val (0.3732/1.1369 vs 0.3718/1.1264) and test agrees (1.1184 vs 1.0578) -> invited to walk-forward confirmation only. No run gate-approved | `experiments/2.0_phase1/configs/p3_market_features.yaml`, `experiments/2.0_phase1/reports/p3_market_features.{md,json}`, `scripts/p3_market_features.py` |
-
-Note: no feature set was adopted and no strategy selection changed; the LGBM `all` candidate
-must survive walk-forward before any further use.
+| 2.0-P3-C | WF confirmation of LGBM market features (pre-registered, frozen params, 5 expanding folds) | KILL | Pooled OOF: baseline bacc 0.3610 / PF 0.929 / net −26.89% vs all bacc 0.3601 / PF 0.948 / net −23.20%. PF better and 3/5 folds better, but balanced accuracy is worse -> not confirmed by the pre-registered rule. Both arms lose OOS: the single-split gain did not generalize | `experiments/2.0_phase1/configs/p3b_wf_market_features.yaml`, `experiments/2.0_phase1/reports/p3b_wf_market_features.{md,json}`, `scripts/p3b_wf_market_features.py` |
 
 ## Open slots (pre-registered before running, per roadmap)
 

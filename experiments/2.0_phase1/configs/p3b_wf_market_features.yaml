@@ -1,0 +1,68 @@
+# P3b - Walk-forward confirmation of the market-feature candidate
+# Campaign: QUANTEDGE AI 2.0 / Phase 3 follow-up
+# Registered: 2026-12-18 (before the run)
+#
+# PURPOSE
+# The single-split ablation (2.0-P3-B) found LightGBM + all market features
+# better on BOTH val and test than its baseline, but a single split cannot
+# establish stability. This run re-tests exactly that candidate with the
+# existing walk-forward protocol (expanding global-calendar folds, 35-day
+# purge, pooled out-of-fold portfolio). No test split exists here - the OOF
+# estimate is the evidence.
+
+data:
+  symbols: "config/models.yaml defaults (50 NIFTY-50 names)"
+  pit_index: {}
+  features_version: v4
+  labels_version: v1
+  target: direction_5
+  frequency: 1d
+  random_state: 42
+  cost_per_side: "config/models.yaml transaction_cost_per_side_pct"
+
+protocol:
+  runner: quantedge.models.walkforward.run_walk_forward
+  model: lightgbm
+  n_folds: 5
+  purge_days: 35
+  folds: "expanding window over the last 40% of the global calendar"
+  hyperparams: >
+    Selected ONCE on the inner pre-fold slice of the BASELINE panel
+    (select_hyperparams) and frozen for both feature sets, so the only
+    difference between arms is the feature set.
+
+arms:
+  baseline: []
+  all:
+    - mkt_breadth_50
+    - mkt_breadth_200
+    - mkt_breadth_50_chg_5d
+    - mkt_vix_close
+    - mkt_vix_chg_5d
+    - mkt_vix_rank_252
+    - mkt_bench_trend_50
+    - mkt_bench_vol_20
+    - mkt_regime_HIGH_VOLATILITY
+    - mkt_regime_LOW_VOLATILITY
+    - mkt_regime_BULL_TREND
+    - mkt_regime_BEAR_TREND
+    - mkt_regime_SIDEWAYS
+
+metrics:
+  primary: "pooled OOF simulation profit_factor_daily"
+  secondary: "pooled OOF classification balanced_accuracy"
+  consistency: "per-fold simulation total_net_return_pct vs baseline"
+
+decision_rules:
+  - "CONFIRMED only if pooled PF(all) > pooled PF(baseline) AND pooled balanced accuracy(all) >= baseline AND all-arm net return is not lower in at least 3 of 5 folds."
+  - "Otherwise KILL. A confirmed result still needs the promotion gate (PF >= 1.2) before any paper change."
+  - "No parameter re-tuning after seeing the result; no fold dropping."
+
+runtime_note: >
+  LightGBM on expanding folds is the expensive part; run in the background.
+  The matrix is fixed here, not trimmed after seeing results.
+
+outputs:
+  report: experiments/2.0_phase1/reports/p3b_wf_market_features.md
+  machine_readable: experiments/2.0_phase1/reports/p3b_wf_market_features.json
+  script: scripts/p3b_wf_market_features.py

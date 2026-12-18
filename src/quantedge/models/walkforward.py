@@ -44,13 +44,20 @@ GRIDS: dict[str, list[dict]] = {
 }
 
 
-def _load_feature_panel(data_dir, symbols, target, frequency):
-    panel, _ = load_panel(data_dir, symbols, frequency=frequency, split_config=SplitConfig())
+def _load_feature_panel(
+    data_dir, symbols, target, frequency, market_features=None, extra_feature_columns=None,
+    pit_index="auto",
+):
+    panel, _ = load_panel(
+        data_dir, symbols, frequency=frequency, split_config=SplitConfig(),
+        pit_index=pit_index, market_features=market_features,
+    )
     panel = panel[panel[target].notna()].copy()
     feature_columns = [s.name for s in FEATURE_REGISTRY if s.name in panel.columns]
     from quantedge.fundamentals.features import FUNDAMENTAL_FEATURE_COLUMNS
 
     feature_columns += [c for c in FUNDAMENTAL_FEATURE_COLUMNS if c in panel.columns]
+    feature_columns += [c for c in (extra_feature_columns or []) if c in panel.columns]
     return panel, feature_columns
 
 
@@ -100,8 +107,14 @@ def run_walk_forward(
     random_state: int = 42,
     cost_per_side: float = 0.001,
     chosen_params: dict | None = None,
+    market_features=None,
+    extra_feature_columns: list[str] | None = None,
+    pit_index="auto",
 ) -> dict:
-    panel, feature_columns = _load_feature_panel(data_dir, symbols, target, frequency)
+    panel, feature_columns = _load_feature_panel(
+        data_dir, symbols, target, frequency, market_features=market_features,
+        extra_feature_columns=extra_feature_columns, pit_index=pit_index,
+    )
     chosen_params = chosen_params or {}
     unique_dates = np.sort(pd.to_datetime(panel["timestamp"], utc=True).unique())
     edges = [pd.Timestamp(unique_dates[min(int(q * len(unique_dates)), len(unique_dates) - 1)])

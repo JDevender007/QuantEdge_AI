@@ -1,0 +1,157 @@
+{
+  "pre_registration": "experiments\\2.0_phase1\\configs\\p3b_wf_market_features.yaml",
+  "chosen_lightgbm_params": {
+    "params": {
+      "learning_rate": 0.05,
+      "num_leaves": 31
+    },
+    "inner_val_log_loss": 0.8462157231484443,
+    "inner_train_rows": 92255,
+    "inner_val_rows": 20318
+  },
+  "arms": {
+    "baseline": {
+      "pooled_balanced_accuracy": 0.36100514095957176,
+      "pooled_profit_factor": 0.9292308773284949,
+      "pooled_net_return_pct": -0.26894198837130634,
+      "pooled_n": 81902,
+      "folds": [
+        {
+          "fold": 0,
+          "start": "2020-03-19 03:45:00+00:00",
+          "end": "2021-07-22 03:45:00+00:00",
+          "n_train": 109021,
+          "n_test": 15859,
+          "balanced_accuracy": 0.3565684793801844,
+          "macro_f1": 0.35441021657668204,
+          "sim_net_return_pct": 0.07271618156683646,
+          "sim_profit_factor": 1.0945558479513922,
+          "benchmark_total_return_pct": 1.126236225361211
+        },
+        {
+          "fold": 1,
+          "start": "2021-07-22 03:45:00+00:00",
+          "end": "2022-11-24 03:45:00+00:00",
+          "n_train": 124810,
+          "n_test": 16296,
+          "balanced_accuracy": 0.36051405842057543,
+          "macro_f1": 0.35000002798172,
+          "sim_net_return_pct": -0.16421676725802092,
+          "sim_profit_factor": 0.7869159716185208,
+          "benchmark_total_return_pct": 0.1776544449516615
+        },
+        {
+          "fold": 2,
+          "start": "2022-11-24 03:45:00+00:00",
+          "end": "2024-04-02 03:45:00+00:00",
+          "n_train": 141132,
+          "n_test": 16447,
+          "balanced_accuracy": 0.36796574846850943,
+          "macro_f1": 0.36395961658583637,
+          "sim_net_return_pct": -0.08407023320204488,
+          "sim_profit_factor": 0.8463966472641838,
+          "benchmark_total_return_pct": 0.4458416494415214
+        },
+        {
+          "fold": 3,
+          "start": "2024-04-02 03:45:00+00:00",
+          "end": "2025-08-05 03:45:00+00:00",
+          "n_train": 157607,
+          "n_test": 16650,
+          "balanced_accuracy": 0.3584004612754592,
+          "macro_f1": 0.3435797900235907,
+          "sim_net_return_pct": -0.12626304031719138,
+          "sim_profit_factor": 0.807067498425665,
+          "benchmark_total_return_pct": 0.09494155487897493
+        },
+        {
+          "fold": 4,
+          "start": "2025-08-05 03:45:00+00:00",
+          "end": "2026-12-11 03:45:00+00:00",
+          "n_train": 174107,
+          "n_test": 16650,
+          "balanced_accuracy": 0.3686900274132759,
+          "macro_f1": 0.3511540899638695,
+          "sim_net_return_pct": 0.01838002434619046,
+          "sim_profit_factor": 1.0375498034182766,
+          "benchmark_total_return_pct": 0.039254234043502256
+        }
+      ]
+    },
+    "all": {
+      "pooled_balanced_accuracy": 0.36005524031422453,
+      "pooled_profit_factor": 0.9475218549088711,
+      "pooled_net_return_pct": -0.23204351264516632,
+      "pooled_n": 81902,
+      "folds": [
+        {
+          "fold": 0,
+          "start": "2020-03-19 03:45:00+00:00",
+          "end": "2021-07-22 03:45:00+00:00",
+          "n_train": 109021,
+          "n_test": 15859,
+          "balanced_accuracy": 0.3661812867662255,
+          "macro_f1": 0.3598727871188287,
+          "sim_net_return_pct": 0.1064562540257401,
+          "sim_profit_factor": 1.1246965180112853,
+          "benchmark_total_return_pct": 1.126236225361211
+        },
+        {
+          "fold": 1,
+          "start": "2021-07-22 03:45:00+00:00",
+          "end": "2022-11-24 03:45:00+00:00",
+          "n_train": 124810,
+          "n_test": 16296,
+          "balanced_accuracy": 0.3477811100343143,
+          "macro_f1": 0.3291427942407094,
+          "sim_net_return_pct": -0.21187472223887038,
+          "sim_profit_factor": 0.7468984756773777,
+          "benchmark_total_return_pct": 0.1776544449516615
+        },
+        {
+          "fold": 2,
+          "start": "2022-11-24 03:45:00+00:00",
+          "end": "2024-04-02 03:45:00+00:00",
+          "n_train": 141132,
+          "n_test": 16447,
+          "balanced_accuracy": 0.37100295245811177,
+          "macro_f1": 0.3643809626151526,
+          "sim_net_return_pct": -0.015430287795087039,
+          "sim_profit_factor": 0.9796128888498153,
+          "benchmark_total_return_pct": 0.4458416494415214
+        },
+        {
+          "fold": 3,
+          "start": "2024-04-02 03:45:00+00:00",
+          "end": "2025-08-05 03:45:00+00:00",
+          "n_train": 157607,
+          "n_test": 16650,
+          "balanced_accuracy": 0.36198354202113486,
+          "macro_f1": 0.33760600298605675,
+          "sim_net_return_pct": -0.059162820542180694,
+          "sim_profit_factor": 0.922473163339751,
+          "benchmark_total_return_pct": 0.09494155487897493
+        },
+        {
+          "fold": 4,
+          "start": "2025-08-05 03:45:00+00:00",
+          "end": "2026-12-11 03:45:00+00:00",
+          "n_train": 174107,
+          "n_test": 16650,
+          "balanced_accuracy": 0.36441241342577196,
+          "macro_f1": 0.3446635482992862,
+          "sim_net_return_pct": -0.05000207543501378,
+          "sim_profit_factor": 0.9338377954686555,
+          "benchmark_total_return_pct": 0.039254234043502256
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "pf_better": true,
+    "accuracy_not_worse": false,
+    "folds_candidate_better": 3,
+    "folds_total": 5,
+    "verdict": "KILL"
+  }
+}
