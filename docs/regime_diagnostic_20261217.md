@@ -100,6 +100,10 @@ The last-10-session check shows the two detectors **disagreeing**:
   criteria before it can become a rule change: re-derived thresholds fixed on
   the validation folds only, walk-forward with validation-only promotion,
   |t| ≥ 2 and PF @2× costs > 1.0 on the full panel.
+  **Tested in cycle 32 (2026-12-18) with point-in-time expanding thresholds
+  → KILL:** t 1.257 < 2, PF 1.194 < 1.2, PF@2× 1.086 > 1.0 (directionally
+  better on every metric, but two of three gates fail). Details:
+  `docs/improvement_cycle_32.md`.
 - **H2 (swing, HV concentration):** directionally supports the shadow
   barrier; not significant (t = 1.56) and irrelevant to promotion while
   swing fails the friction gate. No change to the shadow design.

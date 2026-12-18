@@ -25,11 +25,70 @@ from quantedge.backtesting.walk_forward import fold_boundaries
 from quantedge.core.config import load_settings
 from quantedge.core.logging import get_logger
 from quantedge.data.storage import ParquetStore
+from quantedge.regimes.causal import causal_rule_labels, validate_block
 from quantedge.risk.engine import RiskEngine, RiskEngineConfig
 from quantedge.strategies.config import load_strategy_config
 from quantedge.strategies.runner import _instantiate
 
 log = get_logger(__name__)
+
+
+def _session_date(ts) -> pd.Timestamp:
+    """Naive-UTC calendar date of a timestamp: the session a bar/signal belongs to.
+
+    Daily bars are stamped 03:45 UTC (09:15 IST) so the UTC date equals the
+    NSE session date; tz-aware stamps are converted to UTC first so an IST
+    intraday stamp resolves to the same date; tz-naive stamps pass through."""
+    t = pd.Timestamp(ts)
+    if t.tz is not None:
+        t = t.tz_convert("UTC").tz_localize(None)
+    return t.normalize()
+
+
+def causal_regime_label_map(data_dir: Path, block: list[str]) -> dict[pd.Timestamp, str]:
+    """Point-in-time rule labels keyed by session DATE (naive midnight UTC).
+
+    Labels come from ``causal_rule_labels`` (thresholds fit only on sessions
+    strictly before each labeled day), so a filter built from this map has no
+    future leakage. Unlabeled days are omitted -> never blocked.
+    ``block`` is validated first so a typo fails loud instead of silently
+    blocking nothing.
+
+    Keyed by date rather than the exact 03:45 UTC bar stamp so intraday
+    signal timestamps (09:15+ IST) resolve to their session too.
+    """
+    validate_block(block)
+    path = Path(data_dir) / "regimes" / "benchmark_regimes_v1.parquet"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"regime_block requires {path} - run the regimes pipeline first"
+        )
+    reg = pd.read_parquet(path, engine="pyarrow")
+    labels = causal_rule_labels(reg)
+    return {
+        _session_date(ts): str(lab)
+        for ts, lab in zip(reg["timestamp"], labels, strict=True)
+        if lab is not None
+    }
+
+
+def block_signals_by_regime(
+    signals: list, label_map: dict[pd.Timestamp, str], block: list[str]
+) -> tuple[list, int]:
+    """Drop signals whose entry session's causal regime is in ``block``.
+
+    Signals on unlabeled sessions (insufficient history) or sessions absent
+    from the regime panel are KEPT: a filter blocks only on positive
+    evidence. Returns (kept_signals, dropped_count)."""
+    blocked = set(block)
+    kept: list = []
+    dropped = 0
+    for s in signals:
+        if label_map.get(_session_date(s.timestamp)) in blocked:
+            dropped += 1
+        else:
+            kept.append(s)
+    return kept, dropped
 
 
 def filter_signals_point_in_time(signals, symbol: str, pit_index: dict) -> tuple[list, int]:
@@ -145,6 +204,7 @@ def run_event_backtest(
     frequency: str | None = None,
     walk_forward_folds: int = 1,
     research_override: bool = False,
+    regime_block: list[str] | None = None,
 ) -> dict:
     data_dir = Path(data_dir)
     config = load_strategy_config(config_dir, strategy_id)
@@ -203,6 +263,26 @@ def run_event_backtest(
             pit_filtered_counts[symbol] = int(dropped)
         features_by_symbol[symbol] = features
         signals_by_symbol[symbol] = signals
+
+    # Optional causal entry filter (research): drop signals whose entry
+    # session's point-in-time regime is in `regime_block`. Labels are fit
+    # per-day on strictly-past data only (regimes/causal.py).
+    regime_blocked_counts: dict[str, int] = {}
+    if regime_block:
+        label_map = causal_regime_label_map(data_dir, regime_block)
+        for symbol in list(signals_by_symbol):
+            kept, dropped = block_signals_by_regime(
+                signals_by_symbol[symbol], label_map, regime_block
+            )
+            signals_by_symbol[symbol] = kept
+            if dropped:
+                regime_blocked_counts[symbol] = int(dropped)
+        log.info(
+            "regime_block=%s dropped %d signals across %d symbols",
+            regime_block,
+            sum(regime_blocked_counts.values()),
+            len(regime_blocked_counts),
+        )
 
     trailing_start = config.get("trailing_start_r") if strategy_id != "intraday" else None
     trailing_mult = float(config.get("trailing_atr_mult", 2.0))
@@ -313,6 +393,9 @@ def run_event_backtest(
         "symbols": symbols,
         "walk_forward_folds": int(walk_forward_folds),
         "research_override": bool(research_override),
+        "regime_block": list(regime_block) if regime_block else None,
+        "regime_blocked_signals_by_symbol": regime_blocked_counts,
+        "regime_blocked_signals_total": int(sum(regime_blocked_counts.values())),
         "pit_filtered_signals_by_symbol": pit_filtered_counts,
         "pit_filtering_applied": pit_index is not None,
         "metrics": pooled_metrics,

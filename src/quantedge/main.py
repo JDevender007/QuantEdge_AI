@@ -797,6 +797,11 @@ def _cmd_backtest_run(args) -> int:
             frequency=args.frequency,
             walk_forward_folds=args.walk_forward_folds,
             research_override=args.research_override,
+            regime_block=(
+                [s.strip() for s in args.regime_block.split(",") if s.strip()]
+                if getattr(args, "regime_block", None)
+                else None
+            ),
         )
     except Exception as exc:
         print(f"BACKTEST ERROR: {exc}", file=sys.stderr)
@@ -1518,6 +1523,11 @@ def build_parser() -> argparse.ArgumentParser:
     br.add_argument("--data-dir", type=Path, default=None)
     br.add_argument("--walk-forward-folds", type=int, default=1)
     br.add_argument("--research-override", action="store_true")
+    br.add_argument(
+        "--regime-block",
+        default=None,
+        help="comma-separated causal regime labels to block at entry (research filter)",
+    )
 
     risk_parser = sub.add_parser("risk", help="risk engine (Phase 10)")
     risk_sub = risk_parser.add_subparsers(dest="risk_command", required=True)
