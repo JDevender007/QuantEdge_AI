@@ -92,6 +92,17 @@ but economically BELOW costs - top-quintile excess is 12.5–15.5 bps per 5-day 
 round-trip friction at Rs 100k, and the long-short needs two round trips. Not promotable; it
 justifies further work on holding period / conviction / portfolio construction.
 
+## Era: 2.0 Phase 9 (statistical validation)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| 2.0-P9-A | Validation toolkit: block bootstrap, Deflated Sharpe, PBO (CSCV) | PASS (INFRA) | Circular moving-block bootstrap (preserves autocorrelation; CI widens >1.5x on AR(0.8) data vs iid), Deflated Sharpe Ratio with the N-trial expectation, PBO via CSCV over T×N return matrices. Unit-tested on synthetic ground truth | `src/quantedge/research/validation_stats.py`, `tests/unit/test_validation_stats.py` |
+| 2.0-P9-B | Apply P9 stats to the confirmed P6 signal (30-trial ledger) | **FRAGILE** (downgraded from CONFIRMED) | LGBM: val IC 0.0351 CI [0.0140, 0.0567], top-excess CI [0.0001, 0.0030], LS CI [0.0001, 0.0057]; but DSR at N=30 is 0.903 (LS) / 0.867 (top-excess) < 0.95, and PBO(val) = 0.583 >= 0.5. Test: DSR 1.000/0.923, PBO 0.393. CIs exclude zero, multiple-testing adjustment does not clear the bar | `experiments/2.0_phase1/configs/p9_statistical_validation.yaml`, `experiments/2.0_phase1/reports/p9_statistical_validation.{md,json}`, `scripts/p9_statistical_validation.py` |
+| 2.0-P9-C | Bootstrap of the latest positional backtest trades | NO EVIDENCE | 233 trades: mean PnL 20.33 INR CI [−21.05, 58.99] (includes 0), PF 1.194 CI [0.831, 1.660] (includes 1) | `experiments/2.0_phase1/reports/p9_statistical_validation.{md,json}` §3 |
+
+Note: P9 cannot promote anything. The P6 candidate keeps its recorded CONFIRMED screen but is
+now explicitly FRAGILE under multiple-testing adjustment; no strategy or paper decision changes.
+
 ## Open slots (pre-registered before running, per roadmap)
 
 `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·

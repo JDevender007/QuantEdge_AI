@@ -47,16 +47,31 @@ def _tercile_labels(train: pd.DataFrame, return_col: str) -> pd.Series:
     return labels
 
 
-def _evaluate(frame: pd.DataFrame, scores: np.ndarray, quantile: float) -> dict:
+QUANTILES = (0.05, 0.1, 0.2, 0.3)
+
+
+def _evaluate(
+    frame: pd.DataFrame, scores: np.ndarray, quantile: float
+) -> tuple[dict, pd.DataFrame]:
     work = frame[["timestamp"]].copy()
     work["score"] = scores
     work["fwd"] = frame[FWD].to_numpy()
     ic = rank_ic(work, "score", "fwd")
-    spreads = quantile_spreads(work, "score", "fwd", quantile=quantile)
-    return summarize(ic, spreads)
+    spreads_by_q = {
+        q: quantile_spreads(work, "score", "fwd", quantile=q).set_index("timestamp")
+        for q in QUANTILES
+    }
+    spreads = spreads_by_q[quantile]
+    summary = summarize(ic, spreads)
+    series = pd.DataFrame({"rank_ic": ic})
+    for q, spread in spreads_by_q.items():
+        series[f"long_short_q{int(q * 100):02d}"] = spread["long_short"]
+    series["top_excess"] = spreads["top_excess"]
+    series = series.reset_index().rename(columns={"index": "timestamp"})
+    return summary, series
 
 
-def main(smoke: bool = False) -> int:
+def main(smoke: bool = False, save_series: bool = False) -> int:
     spec = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     cfg = load_models_config(ROOT / "config")
     symbols = list(cfg.symbols)[:15] if smoke else list(cfg.symbols)
@@ -89,15 +104,20 @@ def main(smoke: bool = False) -> int:
         model = get_classifier(name, random_state=int(spec["training"]["random_state"]))
         model.fit(x_train, y_train)
         entry = {}
+        series_records = {}
         for split_name, frame in (("val", val), ("test", test)):
             scores = model.predict_proba(frame[data.feature_columns])[:, 1]
-            entry[split_name] = _evaluate(frame, scores, quantile)
-            s = entry[split_name]
+            summary, series = _evaluate(frame, scores, quantile)
+            entry[split_name] = summary
+            series_records[split_name] = series.to_dict("records")
+            s = summary
             print(
                 f"    {split_name}: IC {s['ic_mean']:.4f} (t {s['ic_t']}) "
                 f"top-excess {s['top_excess_mean']:.5f} (t {s['top_excess_t']}) "
                 f"LS {s['long_short_mean']:.5f}"
             )
+        if save_series:
+            entry["series"] = series_records
         v = entry["val"]
         confirmed = (
             v["ic_mean"] > 0
@@ -109,9 +129,9 @@ def main(smoke: bool = False) -> int:
         out["models"][name] = entry
 
     REPORTS.mkdir(parents=True, exist_ok=True)
-    suffix = "_smoke" if smoke else ""
+    suffix = "_smoke" if smoke else ("_series" if save_series else "")
     (REPORTS / f"p6_cross_section{suffix}.json").write_text(
-        json.dumps(out, indent=2), encoding="utf-8"
+        json.dumps(out, indent=2, default=str), encoding="utf-8"
     )
     (REPORTS / f"p6_cross_section{suffix}.md").write_text(render(out), encoding="utf-8")
     print(f"written: {REPORTS / f'p6_cross_section{suffix}.md'}")
@@ -148,4 +168,4 @@ def render(out: dict) -> str:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(smoke="--smoke" in sys.argv))
+    raise SystemExit(main(smoke="--smoke" in sys.argv, save_series="--series" in sys.argv))

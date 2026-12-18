@@ -1,0 +1,60 @@
+# P9 - Statistical validation (pre-registration)
+# Campaign: QUANTEDGE AI 2.0 / Phase 9
+# Registered: 2026-12-18 (before the P9 analysis was run)
+#
+# PURPOSE
+# Put uncertainty and multiple-testing controls on the campaign's only
+# confirmed signal (P6 cross-sectional ranking, LightGBM) before anyone
+# believes it, and build the same tools for every future promotion attempt.
+#
+# INPUTS (existing artifacts only - no refitting)
+# - experiments/2.0_phase1/reports/p6_cross_section_series.json
+#   (P6 rerun that persists per-date rank IC, top-excess and long-short
+#    returns at quantiles 0.05/0.10/0.20/0.30 for LR and LGBM)
+# - the latest positional backtest report (per-trade PnL series)
+
+design:
+  block_bootstrap:
+    block: 10            # 2x the 5-day label horizon: captures overlap dependence
+    n_boot: 2000
+    alpha: 0.05
+    seed: 42
+    statistics:
+      - mean rank IC
+      - mean top-quintile excess return
+      - mean long-short return (q=0.20)
+      - annualized Sharpe of the long-short series (252 periods/year)
+  deflated_sharpe:
+    series: [long_short_q20, top_excess]
+    periods_per_year: 252
+    n_trials: 30
+    n_trials_justification: >
+      Multiple-testing ledger: every strategy/model experiment recorded in
+      EXPERIMENT_REGISTER.md before this phase, counting one trial per
+      hypothesis tested (infra-only entries excluded):
+      B1-B13 = 13; C25-E1..E4 = 4; C26, C30, C32, C34 = 4;
+      2.0-P1-B, 2.0-P3-B, 2.0-P3-C, 2.0-P4-B, 2.0-P6-B = 5. Total = 30.
+      This is a conservative count of FAMILIES, not of every model/config
+      fit inside them.
+  pbo:
+    method: CSCV (Bailey et al. 2017), n_blocks 10
+    matrix: "8 configs = quantiles {0.05,0.10,0.20,0.30} x models {LR, LGBM}, per-date long-short returns"
+    splits: [val, test]
+
+decision_rules:
+  - "This phase is measurement only: it can downgrade confidence, never promote."
+  - "A signal 'survives' only if its 95% block-bootstrap CI excludes zero AND DSR >= 0.95 at the ledger count."
+  - "Otherwise it is labelled FRAGILE and the register says so (never removed)."
+  - "PBO >= 0.5 means the config-selection process is no better than chance on this matrix."
+  - "No parameter or threshold is changed after seeing these numbers."
+
+caveats:
+  - "Overlapping 5-day labels: block length 10 is the mitigation, not a fix."
+  - "The P6 model was selected after seeing its val+test screen; DSR at n_trials=30 partially discounts that."
+  - "The PBO matrix configs are correlated portfolio variants, not independent strategies."
+
+outputs:
+  report: experiments/2.0_phase1/reports/p9_statistical_validation.md
+  machine_readable: experiments/2.0_phase1/reports/p9_statistical_validation.json
+  script: scripts/p9_statistical_validation.py
+  toolkit: src/quantedge/research/validation_stats.py
