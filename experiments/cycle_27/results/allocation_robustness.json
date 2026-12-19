@@ -1,0 +1,166 @@
+{
+  "n_trials": 8,
+  "ew_baseline_sharpe": 0.81,
+  "variants": {
+    "minvar_k10_w252": {
+      "cagr_pct": 12.22,
+      "sharpe_annual": 0.903,
+      "sortino_annual": 1.495,
+      "calmar": 0.388,
+      "max_drawdown_pct": -31.52,
+      "turnover_per_year": 0.83,
+      "cost_drag_pct_per_year": 0.43,
+      "excess_ci_pct": [
+        -0.353,
+        0.377
+      ],
+      "excess_thirds_pct": [
+        0.14,
+        -0.412,
+        0.349
+      ],
+      "dsr": 0.9591
+    },
+    "minvar_k5_w252": {
+      "cagr_pct": 10.58,
+      "sharpe_annual": 0.782,
+      "sortino_annual": 1.233,
+      "calmar": 0.298,
+      "max_drawdown_pct": -35.52,
+      "turnover_per_year": 0.17,
+      "cost_drag_pct_per_year": 0.1,
+      "excess_ci_pct": [
+        -0.557,
+        0.341
+      ],
+      "excess_thirds_pct": [
+        0.17,
+        -0.38,
+        -0.071
+      ],
+      "dsr": 0.8947
+    },
+    "minvar_k20_w252": {
+      "cagr_pct": 9.77,
+      "sharpe_annual": 0.714,
+      "sortino_annual": 1.117,
+      "calmar": 0.246,
+      "max_drawdown_pct": -39.71,
+      "turnover_per_year": 1.73,
+      "cost_drag_pct_per_year": 0.88,
+      "excess_ci_pct": [
+        -0.523,
+        0.225
+      ],
+      "excess_thirds_pct": [
+        0.267,
+        -0.792,
+        0.077
+      ],
+      "dsr": 0.853
+    },
+    "minvar_k10_w126": {
+      "cagr_pct": 12.81,
+      "sharpe_annual": 0.908,
+      "sortino_annual": 1.523,
+      "calmar": 0.343,
+      "max_drawdown_pct": -37.39,
+      "turnover_per_year": 1.02,
+      "cost_drag_pct_per_year": 0.47,
+      "excess_ci_pct": [
+        -0.312,
+        0.421
+      ],
+      "excess_thirds_pct": [
+        0.082,
+        -0.156,
+        0.303
+      ],
+      "dsr": 0.9604
+    },
+    "minvar_k10_w504": {
+      "cagr_pct": 10.87,
+      "sharpe_annual": 0.806,
+      "sortino_annual": 1.283,
+      "calmar": 0.306,
+      "max_drawdown_pct": -35.54,
+      "turnover_per_year": 0.63,
+      "cost_drag_pct_per_year": 0.35,
+      "excess_ci_pct": [
+        -0.471,
+        0.323
+      ],
+      "excess_thirds_pct": [
+        0.022,
+        -0.514,
+        0.275
+      ],
+      "dsr": 0.9164
+    },
+    "riskparity_k10_w252": {
+      "cagr_pct": 12.5,
+      "sharpe_annual": 0.884,
+      "sortino_annual": 1.513,
+      "calmar": 0.357,
+      "max_drawdown_pct": -35.0,
+      "turnover_per_year": 0.1,
+      "cost_drag_pct_per_year": 0.11,
+      "excess_ci_pct": [
+        -0.28,
+        0.377
+      ],
+      "excess_thirds_pct": [
+        -0.015,
+        -0.127,
+        0.303
+      ],
+      "dsr": 0.9574
+    },
+    "invvol_k10_w252": {
+      "cagr_pct": 12.1,
+      "sharpe_annual": 0.861,
+      "sortino_annual": 1.468,
+      "calmar": 0.344,
+      "max_drawdown_pct": -35.2,
+      "turnover_per_year": 0.09,
+      "cost_drag_pct_per_year": 0.11,
+      "excess_ci_pct": [
+        -0.318,
+        0.349
+      ],
+      "excess_thirds_pct": [
+        -0.025,
+        -0.157,
+        0.253
+      ],
+      "dsr": 0.9511
+    },
+    "minvar_shrunk_k10_w252": {
+      "cagr_pct": 10.82,
+      "sharpe_annual": 0.805,
+      "sortino_annual": 1.286,
+      "calmar": 0.302,
+      "max_drawdown_pct": -35.84,
+      "turnover_per_year": 0.52,
+      "cost_drag_pct_per_year": 0.32,
+      "excess_ci_pct": [
+        -0.427,
+        0.248
+      ],
+      "excess_thirds_pct": [
+        0.045,
+        -0.504,
+        0.227
+      ],
+      "dsr": 0.9135
+    }
+  },
+  "summary": {
+    "variants_beating_ew": 4,
+    "median_dsr": 0.9337,
+    "reference_dsr": 0.9591,
+    "spec_robust": false,
+    "deflated_significant": true
+  },
+  "family_label": "KILLED"
+}

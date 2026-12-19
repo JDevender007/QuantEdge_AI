@@ -1,0 +1,37 @@
+# Allocation robustness battery - Cycle 27 follow-up (pre-registration)
+# Registered: 2026-12-19, before the run.
+#
+# QUESTION
+# Is the risk-based allocation improvement (Phase 1: min-variance Sharpe 0.960
+# vs EW 0.810, DSR 0.916 at n_trials=22, PBO 0.371) a stable family result or a
+# lucky specification? This is the LAST step of the cycle and cannot promote:
+# it either supports the family label or kills it.
+#
+# VARIANTS (exactly 8, fixed in advance; monthly rebalance, Rs 100k,
+# combined-factor top-K, verified delivery costs, NIFTY 50 benchmark)
+# 1. minvar_k10_w252   (reference = Phase 1 w_min_variance)
+# 2. minvar_k5_w252
+# 3. minvar_k20_w252
+# 4. minvar_k10_w126
+# 5. minvar_k10_w504
+# 6. riskparity_k10_w252
+# 7. invvol_k10_w252
+# 8. minvar_shrunk_k10_w252
+#
+# METRICS
+# CAGR, Sharpe, Sortino, Calmar, max DD, turnover/yr, cost drag/yr, DSR with
+# n_trials = 8, and 3 independent period thirds. EW baseline for comparison:
+# Sharpe 0.810 (Phase 1).
+#
+# DECISION RULES (fixed in advance)
+# - "SPEC-ROBUST" only if >= 6 of 8 variants have Sharpe > the EW baseline
+#   (0.810) AND the median variant DSR >= 0.90.
+# - "DEFLATED-SIGNIFICANT" only if the reference variant has DSR >= 0.95 at
+#   n_trials = 8 (a lenient count; the campaign-wide count is higher).
+# - Final family label: ESTABLISHED only if both hold; otherwise PROMISING-AT-BEST
+#   (kept in the register) or KILLED if SPEC-ROBUST fails.
+# - No variant is added or removed after seeing results.
+#
+# outputs:
+#   results: experiments/cycle_27/results/allocation_robustness.json
+#   report: appended to CYCLE_27_COMPARISON.md

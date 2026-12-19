@@ -83,3 +83,22 @@ Nothing was promoted; the paper session continues; live trading stays disabled.
 `CYCLE_27_BASELINE.md` · `CYCLE_27_EXPERIMENT_REGISTER.md` · `PORTFOLIO_ALLOCATION_RESEARCH.md` ·
 `VOLATILITY_FORECASTING_RESEARCH.md` · `PORTFOLIO_RISK_RESEARCH.md` · `DERIVATIVES_DATA_AUDIT.md` ·
 `CYCLE_27_COMPARISON.md` · results in `experiments/cycle_27/results/`.
+
+## Follow-up: allocation robustness battery (pre-registered)
+
+8 fixed variants, DSR at n_trials = 8, EW baseline Sharpe 0.81.
+
+| Variant | CAGR | Sharpe | Sortino | Calmar | Max DD | Turnover/yr | Cost/yr | DSR |
+|---|---|---|---|---|---|---|---|---|
+| minvar_k10_w252 | 12.22% | 0.903 | 1.495 | 0.388 | -31.52% | 0.83x | 0.43% | 0.9591 |
+| minvar_k5_w252 | 10.58% | 0.782 | 1.233 | 0.298 | -35.52% | 0.17x | 0.1% | 0.8947 |
+| minvar_k20_w252 | 9.77% | 0.714 | 1.117 | 0.246 | -39.71% | 1.73x | 0.88% | 0.853 |
+| minvar_k10_w126 | 12.81% | 0.908 | 1.523 | 0.343 | -37.39% | 1.02x | 0.47% | 0.9604 |
+| minvar_k10_w504 | 10.87% | 0.806 | 1.283 | 0.306 | -35.54% | 0.63x | 0.35% | 0.9164 |
+| riskparity_k10_w252 | 12.5% | 0.884 | 1.513 | 0.357 | -35.0% | 0.1x | 0.11% | 0.9574 |
+| invvol_k10_w252 | 12.1% | 0.861 | 1.468 | 0.344 | -35.2% | 0.09x | 0.11% | 0.9511 |
+| minvar_shrunk_k10_w252 | 10.82% | 0.805 | 1.286 | 0.302 | -35.84% | 0.52x | 0.32% | 0.9135 |
+
+- Variants beating EW Sharpe: 4/8 · median DSR 0.9337 · reference DSR 0.9591
+- Spec-robust: False · Deflated-significant (reference): True
+- **Family label: KILLED**

@@ -96,5 +96,22 @@ Final deliverables: `CYCLE_27_BASELINE.md`, `PORTFOLIO_ALLOCATION_RESEARCH.md`,
 `DERIVATIVES_DATA_AUDIT.md`, `CYCLE_27_COMPARISON.md`, this register; artifacts under
 `experiments/cycle_27/`.
 
+## Follow-up - allocation robustness battery
+
+Pre-registration: `experiments/cycle_27/configs/p1b_allocation_robustness.yaml` (8 fixed
+variants, DSR at n_trials = 8, EW baseline Sharpe 0.810).
+
+| ID | Hypothesis | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C27-F1 | The risk-based allocation family is specification-robust | **KILLED** (family) | Only **4/8** variants beat the EW Sharpe: minvar w252 0.903, w126 0.908, risk parity 0.884, invvol 0.861 vs minvar K5 0.782, K20 0.714, w504 0.806, shrunk 0.805. Median DSR 0.9337. Reference DSR (n=8) 0.9591 >= 0.95, but spec-robustness fails -> family label KILLED. K is the sensitive choice | `experiments/cycle_27/results/allocation_robustness.json`, `scripts/cycle27_allocation_robustness.py`, appended to `CYCLE_27_COMPARISON.md` |
+
+Deviation (recorded, not hidden): the reference variant used a 60-row minimum for the
+covariance history instead of Phase 1's 126, so it reproduces the family rather than the
+exact Phase 1 config (Sharpe 0.903 vs 0.960). The family conclusion is driven by the K
+sensitivity, which is independent of that guard.
+
+**Cycle 27 is now closed:** no direction passed its pre-registered rule, and the strongest
+one (risk-based allocation) is not specification-robust.
+
 Volatility forecasting, portfolio risk intelligence, derivatives data audit, regime-aware
 allocation and final validation are not started (execution control: one phase at a time).
