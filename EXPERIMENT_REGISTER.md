@@ -111,6 +111,13 @@ now explicitly FRAGILE under multiple-testing adjustment; no strategy or paper d
 |---|---|---|---|---|
 | 2.0-P10-A | Paper session vs backtest expectation: audit every deviation | TRACKED (no verdict possible) | 5 sessions: equity INR 99,967.72 (−0.032%), cash 67,019.22, 7 positions, 30 orders (13 filled, 14 pending exits, 3 cancelled, 0 rejected). Equity change reconciled exactly (realized+unrealized 29.23 − open entry costs 61.51 = −32.28). D1 MEDIUM: fills costed with the pre-2.0 schedule (buys 18.75 vs verified 11.87 bps; sells 17.25 vs 36.5 bps once DP is included). D2 LOW: fill-vs-close proxy noisy (+15.8 bps mean, 13 fills). D3 HIGH: paper ~33% invested vs backtest ~7% (3–9% by fold). D4 HIGH: 5 sessions cannot say anything about edge | `experiments/2.0_phase1/reports/p10_paper_deviation.{md,json}`, `scripts/p10_paper_deviation.py`, `reports/paper_trading/clock_state.json` |
 
+## Era: 2.0 Phase 7 (news corpus unblock)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| 2.0-P7-A | Unblock the news corpus (was 106 articles) | PASS (INFRA) | NSE announcements API supports date ranges: backfilled 2019-01..2026-12 filtered to the 50 universe symbols -> **66,715 articles**, all 50 symbols attributed. Root cause of the tiny corpus: `match_entities` silently dropped provider symbols outside the 5-entry alias map (fixed + tested). Forward collection scheduled weekdays 08:00/18:00 IST | `scripts/p7_news_backfill.py`, `scripts/news_collect.ps1`, `src/quantedge/news/schemas.py`, `tests/unit/test_news.py`, `experiments/2.0_phase1/reports/p7_news_backfill.json` |
+| 2.0-P7-B | Incremental value of sentiment features (existing protocol) | KILL | Now EVALUATED with real coverage (val 26,502/38,511 rows with news): sentiment LOWERS val balanced accuracy 0.3708 vs 0.3750 (−0.0042) and PF 1.063 vs 1.137; test also worse (0.3682 vs 0.3711, PF 0.848 vs 0.898). Corpus limit removed, signal absent | `experiments/2.0_phase1/reports/p7_news_corpus.md`, `experiments/2.0_phase1/reports/p7_incremental_value.json` |
+
 ## Open slots (pre-registered before running, per roadmap)
 
 `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·

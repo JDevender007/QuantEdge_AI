@@ -53,8 +53,12 @@ def match_entities(text: str, extra_symbols: list[str] | None = None) -> list[st
                 symbols.add(symbol)
                 break
     for raw in extra_symbols or []:
-        cleaned = raw.upper().replace(".NS", "").replace(".BO", "")
-        if cleaned in ENTITY_ALIASES:
+        # Provider-supplied symbols come from the source's own metadata
+        # (NSE symbol field, Yahoo tickers) and are authoritative: trust
+        # them even when absent from ENTITY_ALIASES (2.0 P7 fix - the old
+        # gate silently dropped 45 of the 50 universe names).
+        cleaned = str(raw).upper().replace(".NS", "").replace(".BO", "").strip()
+        if cleaned:
             symbols.add(cleaned)
     return sorted(symbols)
 

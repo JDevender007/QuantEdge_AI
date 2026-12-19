@@ -1,0 +1,69 @@
+# P7 - News Corpus Unblock & Incremental-Value Test
+
+Pre-registration context: `RESEARCH_ROADMAP.md` P7 was BLOCKED on corpus size
+(106 scored articles in cycle 25 E5). This phase removes that block and runs
+the existing incremental-value protocol for the first time on real coverage.
+
+## 1. What unblocked it
+
+1. **NSE corporate-announcements API supports date ranges.** The collector only
+   fetched the latest list; `scripts/p7_news_backfill.py` backfills month by
+   month (2019-01 .. 2026-12), filtering to the 50 configured universe symbols,
+   scoring with the lexicon scorer, and appending through `NewsStore`
+   (append-only, dedupe by `article_id`, existing articles never removed).
+2. **Symbol attribution bug fixed.** `match_entities` only accepted a
+   provider-supplied symbol if it was already in the 5-entry `ENTITY_ALIASES`
+   map, so NSE announcements for 45 of 50 names were silently discarded.
+   Provider symbols are now authoritative (`src/quantedge/news/schemas.py`,
+   unit-tested).
+3. **Forward collection scheduled**: automation `quantedge-news-collect-weekdays`
+   runs `scripts/news_collect.ps1` weekdays 08:00 and 18:00 IST.
+
+## 2. Corpus (after backfill)
+
+- **66,715 articles**, 2019-01-01 .. 2026-12-19, **all 50 symbols** attributed.
+- By year: 2019 6,167 · 2020 6,560 · 2021 7,923 · 2022 8,743 · 2023 10,153 ·
+  2024 11,401 · 2025 8,025 · 2026 7,743.
+- Event categories: other 46,232 · regulatory 8,101 · earnings 4,998 ·
+  management_change 3,106 · deal 2,324 · corporate_action 1,393 · contract 324 ·
+  litigation 212.
+- Scorer: lexicon fallback 66,609 · FinBERT 106 (bulk FinBERT re-scoring is a
+  possible later step; `scorer_name` is stored per article).
+- Source: NSE announcements (public, free) + the existing RSS/Yahoo feeds.
+
+Sentiment feature files were rebuilt for all 50 symbols: **41.62%** of
+193,207 bars have news in the trailing 7 days (80,407 rows).
+
+## 3. Incremental-value protocol (the actual P7 test)
+
+`quantedge news evaluate-incremental` - same purged splits, Logistic
+Regression, features vs features+sentiment (`p7_incremental_value.json`):
+
+| Split | Coverage (news rows / rows) | Without sentiment bacc | With sentiment bacc | Delta |
+|---|---|---|---|---|
+| train | 8,368 / 83,335 | | | |
+| val | 26,502 / 38,511 | 0.3750 (PF 1.137) | 0.3708 (PF 1.063) | **−0.0042** |
+| test | 31,797 / 39,282 | 0.3711 (PF 0.898) | 0.3682 (PF 0.848) | −0.0029 |
+
+**Verdict: KILL.** Sentiment features lower balanced accuracy on validation
+(pre-registered selection split) and on test; profit factor drops in both.
+The corpus limit is gone, but the sentiment signal does not add value in this
+protocol.
+
+## 4. Caveats / what could change the verdict
+
+- 99.8% of scores come from the lexicon fallback, not FinBERT - a re-score with
+  FinBERT is the obvious next variant.
+- NSE filings are mostly routine ("other"); an earnings/guidance-only slice is
+  a different, narrower hypothesis.
+- Aggregation is a 1d/7d window per symbol; event-window features may behave
+  differently.
+- One protocol (LR, all features) - but the direction is consistent across
+  val and test, so it is not a borderline call.
+
+## 5. Artifacts
+
+- `scripts/p7_news_backfill.py`, `scripts/news_collect.ps1`
+- `experiments/2.0_phase1/reports/p7_news_backfill.json` (per-month log)
+- `experiments/2.0_phase1/reports/p7_incremental_value.json` (protocol output)
+- `src/quantedge/news/schemas.py` (attribution fix) + `tests/unit/test_news.py`

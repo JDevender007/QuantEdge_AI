@@ -1,0 +1,684 @@
+{
+  "generated_at": "2026-12-19T07:39:57.868783+00:00",
+  "range": [
+    "2019-01",
+    "2026-12"
+  ],
+  "universe_size": 50,
+  "store_before": 15015,
+  "added_total": 51700,
+  "months": {
+    "2019-01": {
+      "fetched": 5286,
+      "in_universe": 408,
+      "added": 301,
+      "status": "ok",
+      "duplicates_skipped": 107
+    },
+    "2019-02": {
+      "fetched": 8457,
+      "in_universe": 572,
+      "added": 431,
+      "status": "ok",
+      "duplicates_skipped": 141
+    },
+    "2019-03": {
+      "fetched": 5233,
+      "in_universe": 496,
+      "added": 398,
+      "status": "ok",
+      "duplicates_skipped": 98
+    },
+    "2019-04": {
+      "fetched": 8998,
+      "in_universe": 555,
+      "added": 409,
+      "status": "ok",
+      "duplicates_skipped": 146
+    },
+    "2019-05": {
+      "fetched": 11065,
+      "in_universe": 617,
+      "added": 495,
+      "status": "ok",
+      "duplicates_skipped": 122
+    },
+    "2019-06": {
+      "fetched": 7098,
+      "in_universe": 570,
+      "added": 398,
+      "status": "ok",
+      "duplicates_skipped": 144
+    },
+    "2019-07": {
+      "fetched": 7659,
+      "in_universe": 544,
+      "added": 424,
+      "status": "ok",
+      "duplicates_skipped": 120
+    },
+    "2019-08": {
+      "fetched": 10615,
+      "in_universe": 580,
+      "added": 446,
+      "status": "ok",
+      "duplicates_skipped": 134
+    },
+    "2019-09": {
+      "fetched": 8021,
+      "in_universe": 404,
+      "added": 296,
+      "status": "ok",
+      "duplicates_skipped": 108
+    },
+    "2019-10": {
+      "fetched": 6578,
+      "in_universe": 479,
+      "added": 335,
+      "status": "ok",
+      "duplicates_skipped": 144
+    },
+    "2019-11": {
+      "fetched": 9120,
+      "in_universe": 519,
+      "added": 374,
+      "status": "ok",
+      "duplicates_skipped": 145
+    },
+    "2019-12": {
+      "fetched": 6113,
+      "in_universe": 449,
+      "added": 325,
+      "status": "ok",
+      "duplicates_skipped": 124
+    },
+    "2020-01": {
+      "fetched": 6415,
+      "in_universe": 432,
+      "added": 312,
+      "status": "ok",
+      "duplicates_skipped": 120
+    },
+    "2020-02": {
+      "fetched": 8558,
+      "in_universe": 532,
+      "added": 422,
+      "status": "ok",
+      "duplicates_skipped": 110
+    },
+    "2020-03": {
+      "fetched": 6587,
+      "in_universe": 533,
+      "added": 403,
+      "status": "ok",
+      "duplicates_skipped": 130
+    },
+    "2020-04": {
+      "fetched": 4343,
+      "in_universe": 377,
+      "added": 267,
+      "status": "ok",
+      "duplicates_skipped": 110
+    },
+    "2020-05": {
+      "fetched": 6139,
+      "in_universe": 501,
+      "added": 349,
+      "status": "ok",
+      "duplicates_skipped": 152
+    },
+    "2020-06": {
+      "fetched": 11342,
+      "in_universe": 674,
+      "added": 507,
+      "status": "ok",
+      "duplicates_skipped": 167
+    },
+    "2020-07": {
+      "fetched": 10500,
+      "in_universe": 645,
+      "added": 480,
+      "status": "ok",
+      "duplicates_skipped": 165
+    },
+    "2020-08": {
+      "fetched": 10671,
+      "in_universe": 636,
+      "added": 493,
+      "status": "ok",
+      "duplicates_skipped": 143
+    },
+    "2020-09": {
+      "fetched": 11355,
+      "in_universe": 549,
+      "added": 414,
+      "status": "ok",
+      "duplicates_skipped": 135
+    },
+    "2020-10": {
+      "fetched": 7956,
+      "in_universe": 564,
+      "added": 382,
+      "status": "ok",
+      "duplicates_skipped": 182
+    },
+    "2020-11": {
+      "fetched": 10068,
+      "in_universe": 574,
+      "added": 424,
+      "status": "ok",
+      "duplicates_skipped": 150
+    },
+    "2020-12": {
+      "fetched": 7540,
+      "in_universe": 541,
+      "added": 380,
+      "status": "ok",
+      "duplicates_skipped": 161
+    },
+    "2021-01": {
+      "fetched": 7414,
+      "in_universe": 537,
+      "added": 408,
+      "status": "ok",
+      "duplicates_skipped": 129
+    },
+    "2021-02": {
+      "fetched": 9687,
+      "in_universe": 660,
+      "added": 522,
+      "status": "ok",
+      "duplicates_skipped": 138
+    },
+    "2021-03": {
+      "fetched": 7388,
+      "in_universe": 656,
+      "added": 493,
+      "status": "ok",
+      "duplicates_skipped": 163
+    },
+    "2021-04": {
+      "fetched": 9907,
+      "in_universe": 624,
+      "added": 455,
+      "status": "ok",
+      "duplicates_skipped": 169
+    },
+    "2021-05": {
+      "fetched": 7704,
+      "in_universe": 572,
+      "added": 449,
+      "status": "ok",
+      "duplicates_skipped": 123
+    },
+    "2021-06": {
+      "fetched": 11558,
+      "in_universe": 718,
+      "added": 537,
+      "status": "ok",
+      "duplicates_skipped": 181
+    },
+    "2021-07": {
+      "fetched": 11131,
+      "in_universe": 680,
+      "added": 490,
+      "status": "ok",
+      "duplicates_skipped": 190
+    },
+    "2021-08": {
+      "fetched": 13043,
+      "in_universe": 719,
+      "added": 553,
+      "status": "ok",
+      "duplicates_skipped": 166
+    },
+    "2021-09": {
+      "fetched": 11402,
+      "in_universe": 705,
+      "added": 498,
+      "status": "ok",
+      "duplicates_skipped": 207
+    },
+    "2021-10": {
+      "fetched": 9625,
+      "in_universe": 660,
+      "added": 473,
+      "status": "ok",
+      "duplicates_skipped": 187
+    },
+    "2021-11": {
+      "fetched": 10324,
+      "in_universe": 741,
+      "added": 584,
+      "status": "ok",
+      "duplicates_skipped": 157
+    },
+    "2021-12": {
+      "fetched": 7918,
+      "in_universe": 651,
+      "added": 468,
+      "status": "ok",
+      "duplicates_skipped": 183
+    },
+    "2022-01": {
+      "fetched": 8312,
+      "in_universe": 612,
+      "added": 439,
+      "status": "ok",
+      "duplicates_skipped": 173
+    },
+    "2022-02": {
+      "fetched": 10906,
+      "in_universe": 753,
+      "added": 575,
+      "status": "ok",
+      "duplicates_skipped": 178
+    },
+    "2022-03": {
+      "fetched": 8395,
+      "in_universe": 646,
+      "added": 480,
+      "status": "ok",
+      "duplicates_skipped": 166
+    },
+    "2022-04": {
+      "fetched": 11508,
+      "in_universe": 740,
+      "added": 535,
+      "status": "ok",
+      "duplicates_skipped": 205
+    },
+    "2022-05": {
+      "fetched": 15738,
+      "in_universe": 894,
+      "added": 750,
+      "status": "ok",
+      "duplicates_skipped": 144
+    },
+    "2022-06": {
+      "fetched": 11421,
+      "in_universe": 768,
+      "added": 624,
+      "status": "ok",
+      "duplicates_skipped": 144
+    },
+    "2022-07": {
+      "fetched": 11031,
+      "in_universe": 769,
+      "added": 608,
+      "status": "ok",
+      "duplicates_skipped": 161
+    },
+    "2022-08": {
+      "fetched": 14578,
+      "in_universe": 781,
+      "added": 626,
+      "status": "ok",
+      "duplicates_skipped": 155
+    },
+    "2022-09": {
+      "fetched": 13267,
+      "in_universe": 689,
+      "added": 507,
+      "status": "ok",
+      "duplicates_skipped": 182
+    },
+    "2022-10": {
+      "fetched": 8893,
+      "in_universe": 619,
+      "added": 440,
+      "status": "ok",
+      "duplicates_skipped": 179
+    },
+    "2022-11": {
+      "fetched": 14142,
+      "in_universe": 821,
+      "added": 635,
+      "status": "ok",
+      "duplicates_skipped": 186
+    },
+    "2022-12": {
+      "fetched": 8704,
+      "in_universe": 651,
+      "added": 484,
+      "status": "ok",
+      "duplicates_skipped": 167
+    },
+    "2023-01": {
+      "fetched": 10100,
+      "in_universe": 756,
+      "added": 571,
+      "status": "ok",
+      "duplicates_skipped": 185
+    },
+    "2023-02": {
+      "fetched": 13478,
+      "in_universe": 830,
+      "added": 649,
+      "status": "ok",
+      "duplicates_skipped": 181
+    },
+    "2023-03": {
+      "fetched": 9341,
+      "in_universe": 630,
+      "added": 470,
+      "status": "ok",
+      "duplicates_skipped": 160
+    },
+    "2023-04": {
+      "fetched": 10180,
+      "in_universe": 688,
+      "added": 488,
+      "status": "ok",
+      "duplicates_skipped": 200
+    },
+    "2023-05": {
+      "fetched": 21418,
+      "in_universe": 1026,
+      "added": 810,
+      "status": "ok",
+      "duplicates_skipped": 216
+    },
+    "2023-06": {
+      "fetched": 11861,
+      "in_universe": 788,
+      "added": 605,
+      "status": "ok",
+      "duplicates_skipped": 183
+    },
+    "2023-07": {
+      "fetched": 14530,
+      "in_universe": 979,
+      "added": 733,
+      "status": "ok",
+      "duplicates_skipped": 246
+    },
+    "2023-08": {
+      "fetched": 17787,
+      "in_universe": 947,
+      "added": 740,
+      "status": "ok",
+      "duplicates_skipped": 207
+    },
+    "2023-09": {
+      "fetched": 15086,
+      "in_universe": 791,
+      "added": 587,
+      "status": "ok",
+      "duplicates_skipped": 204
+    },
+    "2023-10": {
+      "fetched": 12163,
+      "in_universe": 948,
+      "added": 716,
+      "status": "ok",
+      "duplicates_skipped": 232
+    },
+    "2023-11": {
+      "fetched": 15431,
+      "in_universe": 1018,
+      "added": 809,
+      "status": "ok",
+      "duplicates_skipped": 209
+    },
+    "2023-12": {
+      "fetched": 10321,
+      "in_universe": 750,
+      "added": 565,
+      "status": "ok",
+      "duplicates_skipped": 185
+    },
+    "2024-01": {
+      "fetched": 12764,
+      "in_universe": 995,
+      "added": 776,
+      "status": "ok",
+      "duplicates_skipped": 219
+    },
+    "2024-02": {
+      "fetched": 16520,
+      "in_universe": 1022,
+      "added": 828,
+      "status": "ok",
+      "duplicates_skipped": 194
+    },
+    "2024-03": {
+      "fetched": 11927,
+      "in_universe": 846,
+      "added": 656,
+      "status": "ok",
+      "duplicates_skipped": 190
+    },
+    "2024-04": {
+      "fetched": 13214,
+      "in_universe": 981,
+      "added": 751,
+      "status": "ok",
+      "duplicates_skipped": 230
+    },
+    "2024-05": {
+      "fetched": 22129,
+      "in_universe": 1208,
+      "added": 977,
+      "status": "ok",
+      "duplicates_skipped": 231
+    },
+    "2024-06": {
+      "fetched": 11978,
+      "in_universe": 882,
+      "added": 693,
+      "status": "ok",
+      "duplicates_skipped": 189
+    },
+    "2024-07": {
+      "fetched": 16397,
+      "in_universe": 987,
+      "added": 796,
+      "status": "ok",
+      "duplicates_skipped": 191
+    },
+    "2024-08": {
+      "fetched": 21798,
+      "in_universe": 1137,
+      "added": 920,
+      "status": "ok",
+      "duplicates_skipped": 217
+    },
+    "2024-09": {
+      "fetched": 16126,
+      "in_universe": 871,
+      "added": 654,
+      "status": "ok",
+      "duplicates_skipped": 217
+    },
+    "2024-10": {
+      "fetched": 14453,
+      "in_universe": 1002,
+      "added": 742,
+      "status": "ok",
+      "duplicates_skipped": 260
+    },
+    "2024-11": {
+      "fetched": 15922,
+      "in_universe": 901,
+      "added": 707,
+      "status": "ok",
+      "duplicates_skipped": 194
+    },
+    "2024-12": {
+      "fetched": 10303,
+      "in_universe": 553,
+      "added": 408,
+      "status": "ok",
+      "duplicates_skipped": 145
+    },
+    "2025-01": {
+      "fetched": 13514,
+      "in_universe": 679,
+      "added": 550,
+      "status": "ok",
+      "duplicates_skipped": 129
+    },
+    "2025-02": {
+      "fetched": 16951,
+      "in_universe": 670,
+      "added": 563,
+      "status": "ok",
+      "duplicates_skipped": 107
+    },
+    "2025-03": {
+      "fetched": 10705,
+      "in_universe": 547,
+      "added": 455,
+      "status": "ok",
+      "duplicates_skipped": 92
+    },
+    "2025-04": {
+      "fetched": 11116,
+      "in_universe": 580,
+      "added": 445,
+      "status": "ok",
+      "duplicates_skipped": 135
+    },
+    "2025-05": {
+      "fetched": 20170,
+      "in_universe": 919,
+      "added": 791,
+      "status": "ok",
+      "duplicates_skipped": 128
+    },
+    "2025-06": {
+      "fetched": 12326,
+      "in_universe": 624,
+      "added": 513,
+      "status": "ok",
+      "duplicates_skipped": 111
+    },
+    "2025-07": {
+      "fetched": 16228,
+      "in_universe": 819,
+      "added": 679,
+      "status": "ok",
+      "duplicates_skipped": 140
+    },
+    "2025-08": {
+      "fetched": 20403,
+      "in_universe": 728,
+      "added": 609,
+      "status": "ok",
+      "duplicates_skipped": 119
+    },
+    "2025-09": {
+      "fetched": 16338,
+      "in_universe": 546,
+      "added": 439,
+      "status": "ok",
+      "duplicates_skipped": 107
+    },
+    "2025-10": {
+      "fetched": 11395,
+      "in_universe": 564,
+      "added": 447,
+      "status": "ok",
+      "duplicates_skipped": 117
+    },
+    "2025-11": {
+      "fetched": 16587,
+      "in_universe": 738,
+      "added": 620,
+      "status": "ok",
+      "duplicates_skipped": 118
+    },
+    "2025-12": {
+      "fetched": 10353,
+      "in_universe": 610,
+      "added": 496,
+      "status": "ok",
+      "duplicates_skipped": 114
+    },
+    "2026-01": {
+      "fetched": 12731,
+      "in_universe": 638,
+      "added": 530,
+      "status": "ok",
+      "duplicates_skipped": 108
+    },
+    "2026-02": {
+      "fetched": 16398,
+      "in_universe": 668,
+      "added": 573,
+      "status": "ok",
+      "duplicates_skipped": 95
+    },
+    "2026-03": {
+      "fetched": 11065,
+      "in_universe": 554,
+      "added": 463,
+      "status": "ok",
+      "duplicates_skipped": 91
+    },
+    "2026-04": {
+      "fetched": 12545,
+      "in_universe": 648,
+      "added": 506,
+      "status": "ok",
+      "duplicates_skipped": 142
+    },
+    "2026-05": {
+      "fetched": 20761,
+      "in_universe": 794,
+      "added": 698,
+      "status": "ok",
+      "duplicates_skipped": 96
+    },
+    "2026-06": {
+      "fetched": 14595,
+      "in_universe": 709,
+      "added": 590,
+      "status": "ok",
+      "duplicates_skipped": 119
+    },
+    "2026-07": {
+      "fetched": 16985,
+      "in_universe": 842,
+      "added": 725,
+      "status": "ok",
+      "duplicates_skipped": 117
+    },
+    "2026-08": {
+      "fetched": 21059,
+      "in_universe": 679,
+      "added": 568,
+      "status": "ok",
+      "duplicates_skipped": 111
+    },
+    "2026-09": {
+      "fetched": 17172,
+      "in_universe": 509,
+      "added": 421,
+      "status": "ok",
+      "duplicates_skipped": 88
+    },
+    "2026-10": {
+      "fetched": 14059,
+      "in_universe": 626,
+      "added": 518,
+      "status": "ok",
+      "duplicates_skipped": 108
+    },
+    "2026-11": {
+      "fetched": 15706,
+      "in_universe": 560,
+      "added": 492,
+      "status": "ok",
+      "duplicates_skipped": 68
+    },
+    "2026-12": {
+      "fetched": 6060,
+      "in_universe": 306,
+      "added": 260,
+      "status": "ok",
+      "duplicates_skipped": 46
+    }
+  }
+}

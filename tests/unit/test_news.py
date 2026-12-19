@@ -21,6 +21,9 @@ INGEST = datetime(2026, 12, 11, 12, 0, tzinfo=UTC)
 def test_match_entities_and_event_classification():
     assert match_entities("Reliance Industries announced a dividend") == ["RELIANCE"]
     assert match_entities("Infosys and ICICI Bank signed a contract") == ["ICICIBANK", "INFY"]
+    # Provider-supplied symbols are authoritative even outside the alias map.
+    assert match_entities("routine filing", ["ADANIENT"]) == ["ADANIENT"]
+    assert match_entities("x", ["M&M.NS", ""]) == ["M&M"]
     assert classify_event("Board approved quarterly results and dividend") == "earnings"
     assert classify_event("CFO resignation tendered") == "management_change"
 
