@@ -18,9 +18,12 @@ import pandas as pd
 MIN_NAMES_PER_DATE = 10
 
 
-def _clean(frame: pd.DataFrame, score_col: str, return_col: str) -> pd.DataFrame:
-    work = frame[["timestamp", score_col, return_col]].dropna()
-    return work.replace([np.inf, -np.inf], np.nan).dropna()
+def _clean(
+    frame: pd.DataFrame, score_col: str, return_col: str, extra_cols: tuple[str, ...] = ()
+) -> pd.DataFrame:
+    cols = list(dict.fromkeys(["timestamp", score_col, return_col, *extra_cols]))
+    work = frame[cols].replace([np.inf, -np.inf], np.nan)
+    return work.dropna(subset=["timestamp", score_col, return_col])
 
 
 def rank_ic(
@@ -89,6 +92,13 @@ def non_overlapping(series: pd.Series, every: int = 5) -> pd.Series:
     return series.sort_index().iloc[::every]
 
 
+def percentile_rank(
+    frame: pd.DataFrame, score_col: str, date_col: str = "timestamp"
+) -> pd.Series:
+    """Within-date percentile rank in (0, 1] - scale-free ensemble input."""
+    return frame.groupby(date_col)[score_col].rank(pct=True)
+
+
 def cohort_returns(
     frame: pd.DataFrame,
     score_col: str,
@@ -96,28 +106,38 @@ def cohort_returns(
     k: int = 10,
     cost: float = 0.00378,
     min_names: int = MIN_NAMES_PER_DATE,
+    weight_col: str | None = None,
 ) -> pd.DataFrame:
     """Per-date economics of a top-K cohort held for the label horizon.
 
     Gross excess = mean forward return of the top-K names minus the
     equal-weight universe; net excess subtracts one round trip of cost per
     cohort (a cohort is fully turned over at the end of its holding period).
+    With ``weight_col`` the cohort mean is weight-proportional (e.g. inverse
+    volatility) instead of equal-weight.
     """
-    work = _clean(frame, score_col, return_col)
+    work = _clean(frame, score_col, return_col, extra_cols=(weight_col,) if weight_col else ())
+    if weight_col is not None:
+        work = work.dropna(subset=[weight_col])
     rows = []
     for date, group in work.groupby("timestamp", sort=True):
         if len(group) < max(min_names, k):
             continue
         ranked = group.sort_values(score_col)
-        top = float(ranked[return_col].iloc[-k:].mean())
+        top = ranked.iloc[-k:]
+        if weight_col is not None:
+            weights = 1.0 / top[weight_col].clip(lower=1e-6)
+            top_mean = float((top[return_col] * weights).sum() / weights.sum())
+        else:
+            top_mean = float(top[return_col].mean())
         universe = float(ranked[return_col].mean())
         rows.append(
             {
                 "timestamp": date,
-                "top_mean": top,
+                "top_mean": top_mean,
                 "universe_mean": universe,
-                "gross_excess": top - universe,
-                "net_excess": top - universe - cost,
+                "gross_excess": top_mean - universe,
+                "net_excess": top_mean - universe - cost,
             }
         )
     return pd.DataFrame(rows)

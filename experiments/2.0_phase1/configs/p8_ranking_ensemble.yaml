@@ -1,0 +1,38 @@
+# P8 revisit - ranking ensemble & portfolio construction (pre-registration)
+# Campaign: QUANTEDGE AI 2.0 / Phase 8 revisit
+# Registered: 2026-12-19 (before the run)
+#
+# PURPOSE
+# P8 was closed as "exhausted" with the note "only revisit with a new primary
+# signal". P6 produced the first statistically confirmed ranking signal, so
+# this revisit asks a narrow question: can ENSEMBLING the ranking models or
+# WEIGHTING the top cohort turn that signal's economics positive?
+#
+# REFERENCE (from P6b, already measured)
+# LightGBM, EW top-10, H=5: val net excess -30.9 bps (t -3.04) at 37.8 bps cost.
+#
+# VARIANTS (exactly two, fixed in advance)
+# A. ensemble: mean of the per-date percentile ranks of LR and LGBM scores
+#    (both trained on the same top-vs-bottom tercile labels), EW top-10.
+# B. inverse-vol weights: LGBM score, top-10, weights proportional to
+#    1/realized_vol_20 within the cohort (EW where vol is missing).
+#
+# PROTOCOL
+# Same 50 symbols, purged splits, H=5 forward return, cost 37.8 bps per
+# cohort, non-overlapping cohorts (every 5th date), val for the decision,
+# test reported only.
+#
+# DECISION RULES
+# - A variant is USEFUL only if val net excess > 0 AND val net t > 2.24
+#   (Bonferroni, 2 variants, alpha 0.05 two-sided). Otherwise KILL.
+# - No variant is added after seeing results; no K or H is changed.
+#
+# LEAKAGE GUARDS
+# - future_return_5 is evaluation-only (asserted not a feature).
+# - Rank percentiles are computed within each date; weights use the same
+#   date's causal realized_vol_20.
+#
+# outputs:
+#   report: experiments/2.0_phase1/reports/p8_ranking_ensemble.md
+#   machine_readable: experiments/2.0_phase1/reports/p8_ranking_ensemble.json
+#   script: scripts/p8_ranking_ensemble.py

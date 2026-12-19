@@ -1,0 +1,50 @@
+{
+  "t_star_bonferroni": 2.241,
+  "variants": {
+    "ensemble_ic": {
+      "val": {
+        "mean": 0.03301,
+        "t": 5.385
+      },
+      "test": {
+        "mean": 0.02493,
+        "t": 4.508
+      }
+    },
+    "A_ensemble_ew_top10": {
+      "val": {
+        "n_cohorts": 163,
+        "gross_excess_mean": 0.000873,
+        "gross_t": 0.845,
+        "net_excess_mean": -0.002907,
+        "net_t": -2.814
+      },
+      "test": {
+        "n_cohorts": 166,
+        "gross_excess_mean": 0.001465,
+        "gross_t": 1.961,
+        "net_excess_mean": -0.002315,
+        "net_t": -3.099
+      },
+      "verdict": "KILL"
+    },
+    "B_lgbm_invvol_top10": {
+      "val": {
+        "n_cohorts": 163,
+        "gross_excess_mean": 0.000172,
+        "gross_t": 0.182,
+        "net_excess_mean": -0.003608,
+        "net_t": -3.81
+      },
+      "test": {
+        "n_cohorts": 166,
+        "gross_excess_mean": 0.001564,
+        "gross_t": 1.934,
+        "net_excess_mean": -0.002216,
+        "net_t": -2.742
+      },
+      "verdict": "KILL"
+    }
+  },
+  "reference": "P6b LGBM EW top-10 H=5: val net -30.9 bps (t -3.04)"
+}

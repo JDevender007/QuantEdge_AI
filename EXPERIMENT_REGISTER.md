@@ -120,6 +120,12 @@ now explicitly FRAGILE under multiple-testing adjustment; no strategy or paper d
 | 2.0-P7-C | FinBERT re-score variant (all 66,715 articles) | KILL | FinBERT re-scored corpus saved to a NEW file (original untouched); protocol re-run in memory: val bacc 0.3703 vs 0.3750 (−0.0047), val PF 1.006 vs 1.137; test 0.3680 / PF 0.844. Worse than the lexicon on PF - the scorer is not the limiter | `scripts/p7b_finbert_rescore.py`, `experiments/2.0_phase1/reports/p7b_finbert_incremental.json` |
 | 2.0-P7-D | Event-window sentiment variant (earnings/guidance only) | KILL | 4,998 earnings + 25 guidance articles; val coverage 4,914 rows. val bacc 0.3755 vs 0.3750 (+0.0005) but val PF 1.095 vs 1.137 (−0.042); test bacc 0.3724 vs 0.3711, PF 0.895 vs 0.898. Accuracy ticks up, PF falls - the pre-registered rule requires both | `experiments/2.0_phase1/configs/p7c_event_sentiment.yaml`, `experiments/2.0_phase1/reports/p7c_event_sentiment.json`, `scripts/p7c_event_sentiment.py` |
 
+## Era: 2.0 Phase 8 revisit (ensemble & portfolio construction on the ranking signal)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| 2.0-P8-A | Does ensembling or weighting turn the P6 ranking economics positive? (2 pre-registered variants, t* 2.24) | KILL | Ensemble (mean LR/LGBM percentile rank, EW top-10): val gross 8.7 bps (t 0.84), net −29.1 bps (t −2.81); test net −23.2. Inverse-vol top-10: val gross 1.7 bps (t 0.18), net −36.1 bps (t −3.81). Reference LGBM EW was −30.9 bps. Ensemble is marginally less bad, inverse-vol worse; both still far below the 37.8 bps cost | `experiments/2.0_phase1/configs/p8_ranking_ensemble.yaml`, `experiments/2.0_phase1/reports/p8_ranking_ensemble.{md,json}`, `scripts/p8_ranking_ensemble.py` |
+
 ## Open slots (pre-registered before running, per roadmap)
 
 `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·

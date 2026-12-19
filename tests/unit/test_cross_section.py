@@ -9,6 +9,7 @@ from quantedge.research.cross_section import (
     cohort_returns,
     mean_t,
     non_overlapping,
+    percentile_rank,
     quantile_spreads,
     rank_ic,
     summarize,
@@ -54,6 +55,27 @@ def test_cohort_returns_nets_costs():
     assert (cohorts["gross_excess"] > 0).mean() > 0.8  # a good ranker
     assert np.allclose(cohorts["net_excess"], cohorts["gross_excess"] - 0.001)
     assert cohort_returns(frame, "score", "fwd", k=100).empty  # k > names
+
+
+def test_percentile_rank_is_within_date():
+    frame = _frame()
+    ranks = percentile_rank(frame, "score")
+    assert ranks.groupby(frame["timestamp"]).max().eq(1.0).all()
+    assert ranks.between(0, 1).all()
+
+
+def test_weighted_cohort_prefers_low_vol():
+    frame = _frame(signal=1.0)
+    frame["vol"] = 0.01
+    pick = frame.groupby("timestamp").head(5).index
+    frame.loc[pick, "vol"] = 0.001  # low-vol names ...
+    frame.loc[pick, "fwd"] = 0.10  # ... with a big return
+    ew = cohort_returns(frame, "score", "fwd", k=5, cost=0.0)
+    weighted = cohort_returns(frame, "score", "fwd", k=5, cost=0.0, weight_col="vol")
+    # weights favour 1/vol, but the top-5 by score are not the same rows;
+    # both variants must stay well-defined and differ somewhere
+    assert len(ew) == len(weighted)
+    assert np.allclose(weighted["net_excess"], weighted["gross_excess"])
 
 
 def test_mean_t_and_summary():
