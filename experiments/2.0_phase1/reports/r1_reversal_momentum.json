@@ -1,0 +1,51 @@
+{
+  "signals": {
+    "reversal": {
+      "val": {
+        "n_dates": 807,
+        "ic_mean": 0.02849,
+        "ic_t": 3.665,
+        "n_cohorts": 162,
+        "gross_excess_mean": 0.000156,
+        "gross_t": 0.142,
+        "net_excess_mean": -0.003624,
+        "net_t": -3.31
+      },
+      "test": {
+        "n_dates": 823,
+        "ic_mean": 0.01847,
+        "ic_t": 2.555,
+        "n_cohorts": 165,
+        "gross_excess_mean": 0.000819,
+        "gross_t": 0.912,
+        "net_excess_mean": -0.002961,
+        "net_t": -3.295
+      },
+      "verdict": "KILL"
+    },
+    "momentum": {
+      "val": {
+        "n_dates": 560,
+        "ic_mean": 0.00806,
+        "ic_t": 0.795,
+        "n_cohorts": 112,
+        "gross_excess_mean": 0.000184,
+        "gross_t": 0.114,
+        "net_excess_mean": -0.003596,
+        "net_t": -2.217
+      },
+      "test": {
+        "n_dates": 576,
+        "ic_mean": 0.0027,
+        "ic_t": 0.354,
+        "n_cohorts": 116,
+        "gross_excess_mean": -0.00055,
+        "gross_t": -0.592,
+        "net_excess_mean": -0.00433,
+        "net_t": -4.657
+      },
+      "verdict": "KILL"
+    }
+  },
+  "t_star_bonferroni": 2.241
+}

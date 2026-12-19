@@ -126,6 +126,16 @@ now explicitly FRAGILE under multiple-testing adjustment; no strategy or paper d
 |---|---|---|---|---|
 | 2.0-P8-A | Does ensembling or weighting turn the P6 ranking economics positive? (2 pre-registered variants, t* 2.24) | KILL | Ensemble (mean LR/LGBM percentile rank, EW top-10): val gross 8.7 bps (t 0.84), net −29.1 bps (t −2.81); test net −23.2. Inverse-vol top-10: val gross 1.7 bps (t 0.18), net −36.1 bps (t −3.81). Reference LGBM EW was −30.9 bps. Ensemble is marginally less bad, inverse-vol worse; both still far below the 37.8 bps cost | `experiments/2.0_phase1/configs/p8_ranking_ensemble.yaml`, `experiments/2.0_phase1/reports/p8_ranking_ensemble.{md,json}`, `scripts/p8_ranking_ensemble.py` |
 
+## Era: post-roadmap research extension (R-series)
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| R1 | Cross-sectional reversal (5d) vs 12-1 momentum control, rule-based (pre-registered, 2 signals, t* 2.24) | KILL | Reversal: val IC 0.0285 (t 3.66) and test 0.0185 (t 2.55) - a real ranking signal - but the tradable top-10 cohort captures almost none: val gross 1.6 bps (t 0.14), net −36.2 bps (t −3.31); test gross 8.2, net −29.6. Momentum: val IC 0.0081 (t 0.80), net −36.0; test net −43.3. The IC lives in the broad cross-section, not in the long-only top cohort | `experiments/2.0_phase1/configs/r1_reversal_momentum.yaml`, `experiments/2.0_phase1/reports/r1_reversal_momentum.{md,json}`, `scripts/r1_reversal_momentum.py` |
+
+Note R1: profitable-looking IC without economic capture repeats the P6 pattern. A long-short
+implementation (where the IC actually lives) doubles costs and is left for a future pre-registered
+test, not added post-hoc.
+
 ## Open slots (pre-registered before running, per roadmap)
 
 `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·

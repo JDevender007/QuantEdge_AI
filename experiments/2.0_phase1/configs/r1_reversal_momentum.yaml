@@ -1,0 +1,34 @@
+# R1 - Cross-sectional reversal vs momentum (pre-registration)
+# Campaign: QUANTEDGE AI 2.0 / post-roadmap research extension
+# Registered: 2026-12-19 (before the run)
+#
+# PURPOSE
+# Short-horizon reversal is one of the most robust equity anomalies and has
+# never been tested in this project (B8 tested momentum/low-vol/value with
+# PIT factor portfolios; reversal was not among them). This is a rule-based
+# signal, no model fit, using the P6/P6b cross-sectional toolkit.
+#
+# SIGNALS (both causal, per symbol, from closes up to t)
+# - reversal: score = -(close/close.shift(5) - 1)      (long recent losers)
+# - control momentum: score = close.shift(21)/close.shift(252) - 1  (12-1)
+#
+# EVALUATION (identical for both)
+# - 50 symbols, v4 features, purged chronological splits, no PIT expansion.
+# - Forward return: future_return_5 (EVALUATION ONLY).
+# - Rank IC per date; top-10 cohort economics at 37.8 bps round-trip cost;
+#   non-overlapping cohorts (every 5th date) for the t-stat.
+# - Val is the decision split; test is reported only.
+#
+# DECISION RULES
+# - A signal is USEFUL only if val net excess > 0 AND val net t > 2.24
+#   (Bonferroni for 2 signals, alpha 0.05 two-sided). Otherwise KILL.
+# - No parameter (lookback, K, cost) changes after seeing results.
+#
+# LEAKAGE GUARDS
+# - Scores use only past closes; future_return_5 is never a feature.
+# - Same split machinery as every model experiment.
+#
+# outputs:
+#   report: experiments/2.0_phase1/reports/r1_reversal_momentum.md
+#   machine_readable: experiments/2.0_phase1/reports/r1_reversal_momentum.json
+#   script: scripts/r1_reversal_momentum.py
