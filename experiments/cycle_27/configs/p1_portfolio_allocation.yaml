@@ -1,0 +1,48 @@
+# Cycle 27 Phase 1 - Portfolio allocation intelligence (pre-registration)
+# Registered: 2026-12-19, before any Phase 1 run.
+#
+# QUESTION
+# Does smarter capital allocation add more value than more directional models?
+# Compare weighting schemes, factors, rebalance frequencies, adaptive overlays
+# and capital tiers on the SAME PIT panel, with the verified cost model.
+#
+# DATA & RULES
+# - PIT NIFTY-50 membership (universe_history.csv), v4 adjusted daily prices.
+# - Top-10 selection by cross-sectional factor rank unless stated.
+# - Covariance: trailing 252 daily returns of the selected names (min 126),
+#   Ledoit-Wolf shrinkage where specified; single-name weight cap 25%.
+# - Rebalance: monthly month-end (primary); delta-based trading (no full
+#   liquidation) with the verified delivery schedule + 7 bps/side slippage
+#   and the per-scrip DP charge on sells.
+# - Benchmark: NIFTY 50 buy & hold. Capital Rs 100,000 unless stated.
+# - Value factor NOT available (no PIT valuation data) - documented, not faked.
+#
+# PRE-REGISTERED MATRIX (exact)
+# G1 weighting on the combined-factor top-10, monthly:
+#    ew, invvol, risk_parity, min_variance, min_variance_shrunk, hrp,
+#    ew_all_members, invvol_all_members
+# G2 single factors (EW top-10, monthly): momentum, low_vol, quality,
+#    earnings_growth, combined   (value unavailable)
+# G3 rebalance frequency on combined EW: weekly, monthly, quarterly, semiannual
+# G4 adaptive overlays on combined EW monthly:
+#    vol_target_15pct, drawdown_cut_10pct, regime_half_in_high_vol, cash_20pct
+# G5 capital tiers on combined EW monthly: Rs 20k, 50k, 100k, 500k
+# Total distinct configurations: 8 + 4 + 3 + 4 + 3 = 22 (genuinely distinct
+# configs executed; repeats of the same config are not re-counted).
+#
+# METRICS (per config)
+# CAGR, Sharpe, Sortino, Calmar, max drawdown, turnover/yr, cost drag/yr,
+# total net return, average exposure, excess vs NIFTY (mean + bootstrap CI),
+# Deflated Sharpe (n_trials = 22), 3 independent period thirds.
+#
+# DECISION RULE (fixed in advance)
+# A config is PROMISING only if
+#   CAGR > NIFTY CAGR AND Sharpe > NIFTY Sharpe AND DSR >= 0.95 AND
+#   at least 2 of 3 period thirds have positive excess.
+# Otherwise KILL. Every config is recorded; none is deleted.
+# No weight, window or parameter is changed after seeing results.
+#
+# outputs:
+#   results: experiments/cycle_27/results/portfolio_allocation.json
+#   equity: experiments/cycle_27/results/portfolio_allocation_equity.parquet
+#   report: PORTFOLIO_ALLOCATION_RESEARCH.md
