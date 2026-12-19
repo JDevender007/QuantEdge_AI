@@ -76,6 +76,15 @@ def test_simulator_tracks_weights_without_cost():
     assert out["traded"].tolist() == pytest.approx([1000.0, 0.0, 0.0])  # delta only
 
 
+def test_simulator_ignores_non_finite_weights():
+    dates = [pd.Timestamp("2024-01-28", tz="UTC")]
+    prices = pd.DataFrame({"A": [100.0]}, index=dates)
+    weights = {"A": float("nan")}
+    out = simulate_rebalanced_portfolio(dates, prices, lambda d, v: weights, capital=1000.0)
+    assert out["equity"].iloc[0] == pytest.approx(1000.0)  # nothing traded
+    assert out["traded"].iloc[0] == 0.0
+
+
 def test_simulator_compounds_and_charges_costs():
     dates = [pd.Timestamp(f"2024-0{i}-28", tz="UTC") for i in (1, 2)]
     prices = pd.DataFrame({"A": [100.0, 110.0]}, index=dates)

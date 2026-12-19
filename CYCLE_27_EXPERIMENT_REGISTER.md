@@ -32,7 +32,26 @@ Process notes (recorded, not hidden):
 - `value` factor is NOT tested: the project has no PIT valuation data. `NIFTY 500` is not
   available; NIFTY 50 is the benchmark. Survivorship caveat inherited.
 
-## Phase 2+ - PENDING
+## Phase 2 - volatility forecasting
+
+Pre-registration: `experiments/cycle_27/configs/p2_volatility.yaml`.
+50 symbols, target RV_5 (variance units), baselines hist20/hist60/EWMA-94, GARCH(1,1)/EGARCH/GJR
+(fit on train, fixed parameters, causal recursion), RF/LightGBM regressors, quantile LGBM (10%),
+split-conformal 90% intervals. Selection on validation; test reported.
+
+| ID | Hypothesis | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C27-P2 | Better volatility forecasts than a simple baseline (by >2% QLIKE, CI excluding 0) and better allocation | **KILL** (no model meets the improvement rule; allocation killed) | Best val baseline EWMA-94 QLIKE −5.2815 vs GJR-GARCH −5.2942 (diff −0.0073, CI [−0.0393, 0.0227]); test EGARCH −5.6402 vs EWMA −5.6016 (diff −0.0387, CI [−0.0717, −0.0090] excludes 0 but is only 0.69% < 2%). GARCH beats hist20 on QLIKE at 1-day and 20-day horizons. Portfolio 5-day vol MAE 0.00778 (GARCH) vs 0.00799 (trailing). Allocation with GARCH 5-day vol: CAGR 5.80%, Sharpe 0.662 vs trailing-20-day vol 14.95%, Sharpe 1.025 -> GARCH vol HURTS. Conformal 90% coverage 0.904 (val) / 0.898 (test); 10% quantile coverage 0.108/0.121. 150/150 GARCH fits converged | `experiments/cycle_27/results/volatility_forecasting.json`, `VOLATILITY_FORECASTING_RESEARCH.md`, `src/quantedge/research/volatility.py`, `tests/unit/test_volatility.py`, `scripts/cycle27_volatility.py` |
+
+Process notes (recorded, not hidden):
+- Fixed before the final run: a NaN-weight guard in the rebalanced simulator (NaN passes a
+  `<= 0` check), and the 2%-improvement flag (QLIKE is negative here, so the relative check
+  must use absolute values).
+- Side observation worth keeping: inverse-vol weighting on TRAILING 20-DAY vol (Sharpe 1.025,
+  CAGR 14.95%) beat the Phase 1 inverse-vol variant on 252-day covariance vol (Sharpe 0.858).
+  That is a post-hoc observation from a killed test, not a promoted result.
+
+## Phase 3+ - PENDING
 
 Volatility forecasting, portfolio risk intelligence, derivatives data audit, regime-aware
 allocation and final validation are not started (execution control: one phase at a time).

@@ -1,0 +1,51 @@
+# Cycle 27 Phase 2 - Volatility forecasting (pre-registration)
+# Registered: 2026-12-19, before any Phase 2 run.
+#
+# QUESTION
+# Can volatility be forecast better than a simple historical baseline, and do
+# better forecasts improve allocation/risk? (Never assumed to improve profit.)
+#
+# DATA
+# 50 configured symbols, v4 daily adjusted prices, chronological splits.
+# Training window: the train split. Evaluation: val (selection) and test
+# (reported only).
+#
+# TARGET (variance units)
+# Primary: RV_5 = sum of squared daily returns over the next 5 sessions.
+# Secondary: RV_1, RV_20 (baselines + GARCH only), downside semi-variance over
+# the next 5 sessions (quantile model only), and 5-day EW portfolio variance.
+#
+# MODELS (every family required by the prompt)
+# Baselines: histvol_20, histvol_60 (rolling variance x h), ewma_94.
+# GARCH family (arch 9.0.0, Normal, constant mean, fit on TRAIN per symbol,
+#   parameters FIXED, variance recursion applied causally to val/test):
+#   garch11, egarch11, gjr_garch11.
+# ML regressors (pooled across symbols, target log(RV_5+eps)):
+#   random_forest, lightgbm.
+# Quantile: lightgbm quantile regression alpha=0.10 (downside proxy).
+# Conformal: split-conformal on the last 20% of train around the LGBM point
+#   forecast, 90% interval.
+#
+# MULTI-STEP
+# h-day variance forecast = sum of h one-step variance recursions
+# (E[r^2] = sigma^2 for the expected path; GARCH/GJR iterate the linear
+# recursion, EGARCH iterates with E|z| = sqrt(2/pi), E[z^2] = 1).
+#
+# METRICS
+# QLIKE (primary, variance), MSE (variance), MAE and RMSE (volatility),
+# quantile loss and empirical coverage (90% conformal interval; 10% quantile),
+# paired comparisons against the best baseline with a block bootstrap CI
+# (block = 5 sessions per symbol, clustered by date).
+#
+# DECISION RULES
+# - "Forecast improves" only if QLIKE is lower than the best baseline by
+#   more than 2% AND the paired bootstrap CI of the QLIKE difference excludes 0.
+# - Portfolio-vol test: MAE of forecast vs realized 5-day EW portfolio vol.
+# - Allocation test (2 configs): inverse-vol weights using GARCH 5-day vol vs
+#   trailing 20-day vol; "PROMISING" only if Sharpe improves AND DSR (n=2)
+#   >= 0.95. Otherwise KILL.
+# - No parameter is changed after seeing results; no profitability claim.
+#
+# outputs:
+#   results: experiments/cycle_27/results/volatility_forecasting.json
+#   report: VOLATILITY_FORECASTING_RESEARCH.md

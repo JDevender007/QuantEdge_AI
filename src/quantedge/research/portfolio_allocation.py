@@ -165,7 +165,12 @@ def simulate_rebalanced_portfolio(
         costs = 0.0
         for symbol, weight in weights.items():
             price = float(px.get(symbol, np.nan))
-            if not np.isfinite(price) or price <= 0 or weight <= 0:
+            if (
+                not np.isfinite(price)
+                or price <= 0
+                or not np.isfinite(float(weight))
+                or float(weight) <= 0
+            ):
                 continue
             target_shares = value * float(weight) / price
             delta = target_shares - holdings.get(symbol, 0.0)
