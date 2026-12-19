@@ -85,7 +85,16 @@ Side observation: the transition cut (R4) and regime weighting (R3) had the best
 while the simple defensive mapping (R2) was the worst - consistent with "reduce exposure
 around regime changes" rather than "hold cash in bad regimes".
 
-## Phase 6 - statistical validation / comparison - next
+## Phase 6 - statistical validation / comparison
+
+| ID | Item | Status | Result |
+|---|---|---|---|
+| C27-P6 | Apply the validation toolkit to the cycle matrix | DONE - no survivor | PBO over the 23-config Phase 1 matrix (monthly portfolio returns) = **0.371** (< 0.5, selection not overfit). Cost sensitivity of min-variance: Sharpe 0.940/0.913/0.886 at 0x/1x/2x costs. DSR per config at each phase's trial count (22/3/6): none >= 0.95. No config had all three period thirds positive. Nothing to re-validate because nothing passed. |
+
+Final deliverables: `CYCLE_27_BASELINE.md`, `PORTFOLIO_ALLOCATION_RESEARCH.md`,
+`VOLATILITY_FORECASTING_RESEARCH.md`, `PORTFOLIO_RISK_RESEARCH.md`,
+`DERIVATIVES_DATA_AUDIT.md`, `CYCLE_27_COMPARISON.md`, this register; artifacts under
+`experiments/cycle_27/`.
 
 Volatility forecasting, portfolio risk intelligence, derivatives data audit, regime-aware
 allocation and final validation are not started (execution control: one phase at a time).

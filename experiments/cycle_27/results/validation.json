@@ -1,0 +1,60 @@
+{
+  "pbo_phase1_matrix": {
+    "pbo": 0.3714,
+    "n_combinations": 70,
+    "median_logit": 1.1575,
+    "n_configs": 23,
+    "t_obs": 174,
+    "n_blocks": 8,
+    "unit": "monthly portfolio returns"
+  },
+  "cost_sensitivity": {
+    "w_min_variance_shrunk": {
+      "zero_cost": {
+        "sharpe_annual": 0.94,
+        "cagr_pct": 12.28
+      },
+      "as_run": {
+        "sharpe_annual": 0.913,
+        "cagr_pct": 11.88
+      },
+      "double_cost": {
+        "sharpe_annual": 0.886,
+        "cagr_pct": 11.48
+      },
+      "avg_cost_bps_per_month": 3.0
+    },
+    "w_ew": {
+      "zero_cost": {
+        "sharpe_annual": 0.82,
+        "cagr_pct": 11.79
+      },
+      "as_run": {
+        "sharpe_annual": 0.806,
+        "cagr_pct": 11.57
+      },
+      "double_cost": {
+        "sharpe_annual": 0.793,
+        "cagr_pct": 11.35
+      },
+      "avg_cost_bps_per_month": 1.67
+    },
+    "f_combined": {
+      "zero_cost": {
+        "sharpe_annual": 0.82,
+        "cagr_pct": 11.79
+      },
+      "as_run": {
+        "sharpe_annual": 0.806,
+        "cagr_pct": 11.57
+      },
+      "double_cost": {
+        "sharpe_annual": 0.793,
+        "cagr_pct": 11.35
+      },
+      "avg_cost_bps_per_month": 1.67
+    }
+  },
+  "survivors": [],
+  "note": "No Cycle 27 candidate passed its pre-registered rule, so there is nothing to re-validate; PBO and cost sensitivity are reported for the matrix."
+}
