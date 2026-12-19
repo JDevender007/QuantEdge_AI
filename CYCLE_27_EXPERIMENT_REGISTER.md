@@ -62,7 +62,16 @@ unchanged; descriptive/stress measurement only.
 | C27-P3-B | Volatility targeting improves the risk-weighted config | **KILL** | Baseline Sharpe 0.913. Targets 10/12/15%: Sharpe 0.805/0.830/0.868 (all lower), max DD −28.0%/−29.8%/−29.8% vs −29.8%. DSR high but the Sharpe rule fails -> vol targeting does NOT help here | same |
 | C27-P3-C | Stress scenarios on the paper book (existing limits) | BOUNDED MEASUREMENT | Gross 32.96%. Gap crash: −5% → −1.65%, −10% → −3.30%, −20% → **−6.59% (breaches the 5% shutdown)**, −30% → −9.89%. At max risk (₹100/trade on ₹20k): daily limit after 2 losses, weekly after 4, drawdown shutdown after 10. Correlation spike 1.56× portfolio vol (mean pairwise 0.32). ATR ×3 shrinks exposure 33%→11%. Liquidity not binding even at 1/10 volume. Sector concentration NOT TESTABLE (no sector mapping); largest name 16.1% | same |
 
-## Phase 4+ - PENDING
+## Phase 4 - derivatives data feasibility audit
+
+Read-only audit (no purchases, no fabrication, no equity-price substitution): full table in
+`DERIVATIVES_DATA_AUDIT.md`.
+
+| ID | Item | Status | Key result |
+|---|---|---|---|
+| C27-P4 | NSE/index futures, OI, basis, rollover, expiry, options IV/OI, bid-ask, depth | AVAILABLE (daily) / BLOCKED (tick) | NSE UDiFF F&O bhavcopy verified live (HTTP 200) for 2024-01-01 and 2026-12-01; a 2026-12-01 sample has 38,004 contracts with OHLC, settlement, underlying price, OI, expiry, strike, option type (index + stock futures/options). Continuous futures, basis, rollover, expiry calendar and IV are constructible from it for free. Bid-ask/depth need a paid live feed or broker API -> BLOCKED. Pre-UDiFF history unverified (legacy archive paths 503/404). |
+
+## Phase 5+ - PENDING
 
 Volatility forecasting, portfolio risk intelligence, derivatives data audit, regime-aware
 allocation and final validation are not started (execution control: one phase at a time).
