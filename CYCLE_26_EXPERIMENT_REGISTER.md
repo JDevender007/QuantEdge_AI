@@ -62,4 +62,25 @@ No hypothesis passed; nothing is promoted. Report: `INTRADAY_EVENT_RESEARCH.md`.
 
 ## Phase 3 - long-horizon portfolio construction
 
-PENDING (execution control: not started until Phase 2 is reported and approved).
+Pre-registration: `experiments/cycle_26/configs/p3_factor_portfolio.yaml`.
+PIT NIFTY-50 membership + announced fundamentals; factors momentum_12_1, low_vol_252,
+quality_margin, earnings_growth; equal-weight combined ranks; top-10 EW and inverse-vol;
+holdings 1/3/6/12 months; benchmark NIFTY 50; 37.8 bps round trip per cohort; 3 independent
+periods. Not available (documented): NIFTY 500, sector mapping, PIT valuation, delisted names.
+
+| ID | Hypothesis | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C26-P3-1 | Combined factor ranking beats NIFTY 50 | KILL | 12 configs. Only `h6_invvol` passes the mechanical rule: +1.77%/6mo excess, t 2.006, but one period is negative and Bonferroni t* for 16 tests is 2.87. `h1` is negative (−0.24..−0.26%/mo). | `experiments/cycle_26/results/p3_factor_portfolio.json`, `LONG_HORIZON_PORTFOLIO.md` |
+| C26-P3-2 | Single-factor rankings (3-month hold) | KILL | Momentum +1.20% excess (t 1.958, 3/3 periods positive - most consistent); low-vol +0.08% (t 0.16); quality −0.07% (t −0.09); earnings growth +0.49% (t 0.54) | same |
+
+**Verdict:** nothing survives multiple testing; survivorship bias favors these numbers.
+P3 is the only direction with a plausible positive pattern, so any follow-up must be a
+new pre-registered confirmation, not a promotion.
+
+## Phase 4/5/6 - validation, selection, deliverables
+
+| ID | Item | Status | Result |
+|---|---|---|---|
+| C26-VAL | Statistical validation of survivors | NONE SURVIVED | No hypothesis in Cycle 26 met its pre-registered bar, so DSR/PBO/multiple-testing apply only as the Bonferroni checks already reported (P5: CIs; P3: t* 2.87). |
+| C26-SEL | Phase 5 ranking | DONE | See `CYCLE_26_COMPARISON.md`: P3 first (borderline), P5 second (no repeatable gain), P2 third (reliably negative). |
+| C26-DEL | Final deliverables | DONE | `P5_META_LABELING.md`, `INTRADAY_EVENT_RESEARCH.md`, `LONG_HORIZON_PORTFOLIO.md`, `CYCLE_26_COMPARISON.md`, this register; artifacts under `experiments/cycle_26/` |

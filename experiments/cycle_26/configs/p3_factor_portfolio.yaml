@@ -1,0 +1,44 @@
+# P3 long-horizon portfolio construction - Cycle 26 Phase 3 (pre-registration)
+# Registered: 2026-12-19, before the run.
+#
+# QUESTION
+# Do simple, PIT long-only factor portfolios beat NIFTY 50 over long holding
+# periods, after realistic rebalancing costs?
+#
+# AVAILABLE PIT DATA (and what is NOT available)
+# - PIT NIFTY-50 membership: config/universe_history.csv
+# - Announced fundamentals: data/external/fundamentals_{annual,quarterly}.parquet
+#   + announcement dates (merged by the existing loader)
+# - Adjusted daily prices: data/features/*_1d_v4.parquet (adj_close)
+# NOT available (documented, not faked): NIFTY 500 bars, sector mapping,
+# PIT valuation multiples, delisted-security prices.
+#
+# FACTORS (cross-sectional percentile ranks, combined with EQUAL weights -
+# never optimized on returns)
+# - momentum_12_1: adj_close[t-21]/adj_close[t-252] - 1
+# - low_vol_252: -std(log_ret_1, 252)
+# - quality_margin: fund_op_margin_a (latest announced)
+# - earnings_growth: fund_eps_growth_yoy_q (latest announced)
+# - combined: mean of the available ranks
+#
+# PORTFOLIOS
+# - top 10 names by rank, equal weight (EW) and inverse-volatility weight
+# - holding periods 1/3/6/12 months == rebalance every 1/3/6/12 months
+#   (non-overlapping cohorts; no overlap inflation)
+# - benchmark: NIFTY 50 over the same window; EW universe reported too
+# - costs: 37.8 bps round trip per cohort (verified all-in at Rs 100k, P2)
+#
+# WALK-FORWARD
+# The full cohort series is split into 3 chronological thirds; each is an
+# independent period. No parameter is fitted, so there is no train step.
+#
+# DECISION RULE (fixed in advance)
+# A (factor set, holding, weighting) combo is PROMISING only if
+#   overall mean excess vs NIFTY > 0  AND t > 2  AND
+#   at least 2 of 3 independent periods have positive mean excess.
+# Otherwise KILL. Even PROMISING would only earn walk-forward validation;
+# it is never a "profitable strategy" claim.
+#
+# outputs:
+#   results: experiments/cycle_26/results/p3_factor_portfolio.json
+#   report: LONG_HORIZON_PORTFOLIO.md

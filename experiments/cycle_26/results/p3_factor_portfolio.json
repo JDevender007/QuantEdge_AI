@@ -1,0 +1,546 @@
+{
+  "cost_per_cohort": 0.00378,
+  "top_k": 10,
+  "configs": {
+    "combined_h1_ew": {
+      "overall": {
+        "n_cohorts": 170,
+        "mean_excess": -0.00259,
+        "t": -1.304,
+        "win_rate_vs_bench": 0.524,
+        "portfolio_mean": 0.00744,
+        "benchmark_mean": 0.01004
+      },
+      "periods": [
+        {
+          "n_cohorts": 57,
+          "mean_excess": -0.00074,
+          "t": -0.187,
+          "win_rate_vs_bench": 0.579,
+          "portfolio_mean": 0.01031,
+          "benchmark_mean": 0.01106
+        },
+        {
+          "n_cohorts": 57,
+          "mean_excess": -0.00491,
+          "t": -1.323,
+          "win_rate_vs_bench": 0.491,
+          "portfolio_mean": 0.00597,
+          "benchmark_mean": 0.01087
+        },
+        {
+          "n_cohorts": 56,
+          "mean_excess": -0.00213,
+          "t": -0.861,
+          "win_rate_vs_bench": 0.5,
+          "portfolio_mean": 0.00603,
+          "benchmark_mean": 0.00816
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 170,
+        "mean_excess": 0.00276,
+        "t": 2.77,
+        "win_rate_vs_bench": 0.588,
+        "portfolio_mean": 0.01279,
+        "benchmark_mean": 0.01004
+      },
+      "verdict": "KILL"
+    },
+    "combined_h1_invvol": {
+      "overall": {
+        "n_cohorts": 170,
+        "mean_excess": -0.0024,
+        "t": -1.202,
+        "win_rate_vs_bench": 0.535,
+        "portfolio_mean": 0.00763,
+        "benchmark_mean": 0.01004
+      },
+      "periods": [
+        {
+          "n_cohorts": 57,
+          "mean_excess": -0.00032,
+          "t": -0.082,
+          "win_rate_vs_bench": 0.596,
+          "portfolio_mean": 0.01073,
+          "benchmark_mean": 0.01106
+        },
+        {
+          "n_cohorts": 57,
+          "mean_excess": -0.00493,
+          "t": -1.295,
+          "win_rate_vs_bench": 0.509,
+          "portfolio_mean": 0.00594,
+          "benchmark_mean": 0.01087
+        },
+        {
+          "n_cohorts": 56,
+          "mean_excess": -0.00195,
+          "t": -0.803,
+          "win_rate_vs_bench": 0.5,
+          "portfolio_mean": 0.00621,
+          "benchmark_mean": 0.00816
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 170,
+        "mean_excess": 0.00276,
+        "t": 2.77,
+        "win_rate_vs_bench": 0.588,
+        "portfolio_mean": 0.01279,
+        "benchmark_mean": 0.01004
+      },
+      "verdict": "KILL"
+    },
+    "combined_h3_ew": {
+      "overall": {
+        "n_cohorts": 56,
+        "mean_excess": 0.00606,
+        "t": 1.096,
+        "win_rate_vs_bench": 0.571,
+        "portfolio_mean": 0.03379,
+        "benchmark_mean": 0.02774
+      },
+      "periods": [
+        {
+          "n_cohorts": 19,
+          "mean_excess": 0.01285,
+          "t": 1.06,
+          "win_rate_vs_bench": 0.579,
+          "portfolio_mean": 0.04608,
+          "benchmark_mean": 0.03324
+        },
+        {
+          "n_cohorts": 19,
+          "mean_excess": -0.0029,
+          "t": -0.357,
+          "win_rate_vs_bench": 0.526,
+          "portfolio_mean": 0.02851,
+          "benchmark_mean": 0.03141
+        },
+        {
+          "n_cohorts": 18,
+          "mean_excess": 0.00834,
+          "t": 1.065,
+          "win_rate_vs_bench": 0.611,
+          "portfolio_mean": 0.0264,
+          "benchmark_mean": 0.01806
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 56,
+        "mean_excess": 0.00781,
+        "t": 2.623,
+        "win_rate_vs_bench": 0.625,
+        "portfolio_mean": 0.03555,
+        "benchmark_mean": 0.02774
+      },
+      "verdict": "KILL"
+    },
+    "combined_h3_invvol": {
+      "overall": {
+        "n_cohorts": 56,
+        "mean_excess": 0.00619,
+        "t": 1.131,
+        "win_rate_vs_bench": 0.554,
+        "portfolio_mean": 0.03393,
+        "benchmark_mean": 0.02774
+      },
+      "periods": [
+        {
+          "n_cohorts": 19,
+          "mean_excess": 0.01348,
+          "t": 1.132,
+          "win_rate_vs_bench": 0.632,
+          "portfolio_mean": 0.04671,
+          "benchmark_mean": 0.03324
+        },
+        {
+          "n_cohorts": 19,
+          "mean_excess": -0.00271,
+          "t": -0.316,
+          "win_rate_vs_bench": 0.474,
+          "portfolio_mean": 0.0287,
+          "benchmark_mean": 0.03141
+        },
+        {
+          "n_cohorts": 18,
+          "mean_excess": 0.00788,
+          "t": 1.087,
+          "win_rate_vs_bench": 0.556,
+          "portfolio_mean": 0.02595,
+          "benchmark_mean": 0.01806
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 56,
+        "mean_excess": 0.00781,
+        "t": 2.623,
+        "win_rate_vs_bench": 0.625,
+        "portfolio_mean": 0.03555,
+        "benchmark_mean": 0.02774
+      },
+      "verdict": "KILL"
+    },
+    "combined_h6_ew": {
+      "overall": {
+        "n_cohorts": 28,
+        "mean_excess": 0.01803,
+        "t": 1.982,
+        "win_rate_vs_bench": 0.607,
+        "portfolio_mean": 0.07407,
+        "benchmark_mean": 0.05604
+      },
+      "periods": [
+        {
+          "n_cohorts": 10,
+          "mean_excess": 0.03759,
+          "t": 2.139,
+          "win_rate_vs_bench": 0.7,
+          "portfolio_mean": 0.10297,
+          "benchmark_mean": 0.06538
+        },
+        {
+          "n_cohorts": 9,
+          "mean_excess": -0.00394,
+          "t": -0.373,
+          "win_rate_vs_bench": 0.444,
+          "portfolio_mean": 0.06179,
+          "benchmark_mean": 0.06573
+        },
+        {
+          "n_cohorts": 9,
+          "mean_excess": 0.01826,
+          "t": 1.136,
+          "win_rate_vs_bench": 0.667,
+          "portfolio_mean": 0.05424,
+          "benchmark_mean": 0.03598
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 28,
+        "mean_excess": 0.01636,
+        "t": 2.435,
+        "win_rate_vs_bench": 0.643,
+        "portfolio_mean": 0.07241,
+        "benchmark_mean": 0.05604
+      },
+      "verdict": "KILL"
+    },
+    "combined_h6_invvol": {
+      "overall": {
+        "n_cohorts": 28,
+        "mean_excess": 0.01771,
+        "t": 2.006,
+        "win_rate_vs_bench": 0.643,
+        "portfolio_mean": 0.07376,
+        "benchmark_mean": 0.05604
+      },
+      "periods": [
+        {
+          "n_cohorts": 10,
+          "mean_excess": 0.03837,
+          "t": 2.208,
+          "win_rate_vs_bench": 0.7,
+          "portfolio_mean": 0.10375,
+          "benchmark_mean": 0.06538
+        },
+        {
+          "n_cohorts": 9,
+          "mean_excess": -0.00463,
+          "t": -0.454,
+          "win_rate_vs_bench": 0.444,
+          "portfolio_mean": 0.0611,
+          "benchmark_mean": 0.06573
+        },
+        {
+          "n_cohorts": 9,
+          "mean_excess": 0.01711,
+          "t": 1.165,
+          "win_rate_vs_bench": 0.778,
+          "portfolio_mean": 0.05309,
+          "benchmark_mean": 0.03598
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 28,
+        "mean_excess": 0.01636,
+        "t": 2.435,
+        "win_rate_vs_bench": 0.643,
+        "portfolio_mean": 0.07241,
+        "benchmark_mean": 0.05604
+      },
+      "verdict": "PROMISING"
+    },
+    "combined_h12_ew": {
+      "overall": {
+        "n_cohorts": 13,
+        "mean_excess": 0.01922,
+        "t": 0.84,
+        "win_rate_vs_bench": 0.538,
+        "portfolio_mean": 0.14277,
+        "benchmark_mean": 0.12356
+      },
+      "periods": [
+        {
+          "n_cohorts": 5,
+          "mean_excess": 0.04823,
+          "t": 1.262,
+          "win_rate_vs_bench": 0.6,
+          "portfolio_mean": 0.17822,
+          "benchmark_mean": 0.12999
+        },
+        {
+          "n_cohorts": 4,
+          "mean_excess": -0.01934,
+          "t": -0.447,
+          "win_rate_vs_bench": 0.5,
+          "portfolio_mean": 0.12716,
+          "benchmark_mean": 0.14651
+        },
+        {
+          "n_cohorts": 4,
+          "mean_excess": 0.02152,
+          "t": 0.529,
+          "win_rate_vs_bench": 0.5,
+          "portfolio_mean": 0.11408,
+          "benchmark_mean": 0.09256
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 13,
+        "mean_excess": 0.04549,
+        "t": 2.246,
+        "win_rate_vs_bench": 0.692,
+        "portfolio_mean": 0.16905,
+        "benchmark_mean": 0.12356
+      },
+      "verdict": "KILL"
+    },
+    "combined_h12_invvol": {
+      "overall": {
+        "n_cohorts": 13,
+        "mean_excess": 0.01887,
+        "t": 0.859,
+        "win_rate_vs_bench": 0.615,
+        "portfolio_mean": 0.14242,
+        "benchmark_mean": 0.12356
+      },
+      "periods": [
+        {
+          "n_cohorts": 5,
+          "mean_excess": 0.04731,
+          "t": 1.319,
+          "win_rate_vs_bench": 0.6,
+          "portfolio_mean": 0.1773,
+          "benchmark_mean": 0.12999
+        },
+        {
+          "n_cohorts": 4,
+          "mean_excess": -0.01915,
+          "t": -0.446,
+          "win_rate_vs_bench": 0.5,
+          "portfolio_mean": 0.12736,
+          "benchmark_mean": 0.14651
+        },
+        {
+          "n_cohorts": 4,
+          "mean_excess": 0.02133,
+          "t": 0.559,
+          "win_rate_vs_bench": 0.75,
+          "portfolio_mean": 0.11389,
+          "benchmark_mean": 0.09256
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 13,
+        "mean_excess": 0.04549,
+        "t": 2.246,
+        "win_rate_vs_bench": 0.692,
+        "portfolio_mean": 0.16905,
+        "benchmark_mean": 0.12356
+      },
+      "verdict": "KILL"
+    },
+    "momentum_12_1_h3_ew": {
+      "overall": {
+        "n_cohorts": 54,
+        "mean_excess": 0.01197,
+        "t": 1.958,
+        "win_rate_vs_bench": 0.648,
+        "portfolio_mean": 0.03969,
+        "benchmark_mean": 0.02772
+      },
+      "periods": [
+        {
+          "n_cohorts": 18,
+          "mean_excess": 0.01976,
+          "t": 1.988,
+          "win_rate_vs_bench": 0.778,
+          "portfolio_mean": 0.05313,
+          "benchmark_mean": 0.03337
+        },
+        {
+          "n_cohorts": 18,
+          "mean_excess": 0.00772,
+          "t": 0.669,
+          "win_rate_vs_bench": 0.611,
+          "portfolio_mean": 0.03944,
+          "benchmark_mean": 0.03173
+        },
+        {
+          "n_cohorts": 18,
+          "mean_excess": 0.00844,
+          "t": 0.795,
+          "win_rate_vs_bench": 0.556,
+          "portfolio_mean": 0.02651,
+          "benchmark_mean": 0.01806
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 54,
+        "mean_excess": 0.00811,
+        "t": 2.634,
+        "win_rate_vs_bench": 0.63,
+        "portfolio_mean": 0.03583,
+        "benchmark_mean": 0.02772
+      },
+      "verdict": "KILL"
+    },
+    "low_vol_252_h3_ew": {
+      "overall": {
+        "n_cohorts": 56,
+        "mean_excess": 0.0008,
+        "t": 0.16,
+        "win_rate_vs_bench": 0.429,
+        "portfolio_mean": 0.02854,
+        "benchmark_mean": 0.02774
+      },
+      "periods": [
+        {
+          "n_cohorts": 19,
+          "mean_excess": 0.01074,
+          "t": 1.203,
+          "win_rate_vs_bench": 0.579,
+          "portfolio_mean": 0.04398,
+          "benchmark_mean": 0.03324
+        },
+        {
+          "n_cohorts": 19,
+          "mean_excess": -0.00627,
+          "t": -0.632,
+          "win_rate_vs_bench": 0.368,
+          "portfolio_mean": 0.02514,
+          "benchmark_mean": 0.03141
+        },
+        {
+          "n_cohorts": 18,
+          "mean_excess": -0.00223,
+          "t": -0.346,
+          "win_rate_vs_bench": 0.333,
+          "portfolio_mean": 0.01583,
+          "benchmark_mean": 0.01806
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 56,
+        "mean_excess": 0.00781,
+        "t": 2.623,
+        "win_rate_vs_bench": 0.625,
+        "portfolio_mean": 0.03555,
+        "benchmark_mean": 0.02774
+      },
+      "verdict": "KILL"
+    },
+    "quality_margin_h3_ew": {
+      "overall": {
+        "n_cohorts": 39,
+        "mean_excess": -0.0007,
+        "t": -0.094,
+        "win_rate_vs_bench": 0.513,
+        "portfolio_mean": 0.0273,
+        "benchmark_mean": 0.02799
+      },
+      "periods": [
+        {
+          "n_cohorts": 13,
+          "mean_excess": -0.0267,
+          "t": -2.173,
+          "win_rate_vs_bench": 0.385,
+          "portfolio_mean": -0.01271,
+          "benchmark_mean": 0.01399
+        },
+        {
+          "n_cohorts": 13,
+          "mean_excess": 0.00883,
+          "t": 0.776,
+          "win_rate_vs_bench": 0.615,
+          "portfolio_mean": 0.06533,
+          "benchmark_mean": 0.0565
+        },
+        {
+          "n_cohorts": 13,
+          "mean_excess": 0.01579,
+          "t": 1.272,
+          "win_rate_vs_bench": 0.538,
+          "portfolio_mean": 0.02927,
+          "benchmark_mean": 0.01348
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 39,
+        "mean_excess": 0.00571,
+        "t": 1.491,
+        "win_rate_vs_bench": 0.615,
+        "portfolio_mean": 0.03371,
+        "benchmark_mean": 0.02799
+      },
+      "verdict": "KILL"
+    },
+    "earnings_growth_h3_ew": {
+      "overall": {
+        "n_cohorts": 28,
+        "mean_excess": 0.00489,
+        "t": 0.54,
+        "win_rate_vs_bench": 0.5,
+        "portfolio_mean": 0.03136,
+        "benchmark_mean": 0.02647
+      },
+      "periods": [
+        {
+          "n_cohorts": 10,
+          "mean_excess": -0.00961,
+          "t": -0.609,
+          "win_rate_vs_bench": 0.4,
+          "portfolio_mean": 0.03199,
+          "benchmark_mean": 0.0416
+        },
+        {
+          "n_cohorts": 9,
+          "mean_excess": 0.00714,
+          "t": 0.394,
+          "win_rate_vs_bench": 0.444,
+          "portfolio_mean": 0.05144,
+          "benchmark_mean": 0.0443
+        },
+        {
+          "n_cohorts": 9,
+          "mean_excess": 0.01876,
+          "t": 1.437,
+          "win_rate_vs_bench": 0.667,
+          "portfolio_mean": 0.01059,
+          "benchmark_mean": -0.00817
+        }
+      ],
+      "ew_universe_excess": {
+        "n_cohorts": 28,
+        "mean_excess": 0.01119,
+        "t": 2.692,
+        "win_rate_vs_bench": 0.679,
+        "portfolio_mean": 0.03767,
+        "benchmark_mean": 0.02647
+      },
+      "verdict": "KILL"
+    }
+  }
+}
