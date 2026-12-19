@@ -67,3 +67,22 @@ protocol.
 - `experiments/2.0_phase1/reports/p7_news_backfill.json` (per-month log)
 - `experiments/2.0_phase1/reports/p7_incremental_value.json` (protocol output)
 - `src/quantedge/news/schemas.py` (attribution fix) + `tests/unit/test_news.py`
+
+## 6. FinBERT re-score variant (P7b)
+
+All 66,715 articles were re-scored with FinBERT on the RTX 3050 and saved to a
+NEW file (`data/news/scored_articles_finbert_v1.parquet`); the lexicon-scored
+store was not modified. The incremental-value protocol was re-run in memory
+(`scripts/p7b_finbert_rescore.py`, `p7b_finbert_incremental.json`):
+
+| Split | Without sentiment | Lexicon sentiment | FinBERT sentiment |
+|---|---|---|---|
+| val bacc | 0.3750 | 0.3708 | 0.3703 |
+| val PF | 1.137 | 1.063 | 1.006 |
+| test bacc | 0.3711 | 0.3682 | 0.3680 |
+| test PF | 0.898 | 0.848 | 0.844 |
+
+**FinBERT does not rescue the signal**: the delta is still negative
+(val balanced accuracy −0.0047) and slightly worse than the lexicon on PF.
+The P7 verdict remains KILL with both scorers.
+

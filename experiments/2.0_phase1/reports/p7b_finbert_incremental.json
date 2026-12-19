@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-19T08:01:07.201283+00:00",
+  "scorer": "finbert",
+  "rescored_articles": 66715,
+  "rescored_path": "D:\\Projects\\QuantEdge-AI\\data\\news\\scored_articles_finbert_v1.parquet",
+  "original_store": "D:\\Projects\\QuantEdge-AI\\data\\news\\scored_articles.parquet",
+  "protocol": {
+    "status": "EVALUATED",
+    "coverage": {
+      "train": {
+        "rows": 83335,
+        "with_news_7d": 8368
+      },
+      "val": {
+        "rows": 38511,
+        "with_news_7d": 26502
+      },
+      "test": {
+        "rows": 39282,
+        "with_news_7d": 31797
+      }
+    },
+    "without_sentiment": {
+      "val": {
+        "balanced_accuracy": 0.3749734325706253,
+        "macro_f1": 0.32816500344057503,
+        "sim_net": 0.49231908162784954,
+        "sim_pf": 1.1371976522578982
+      },
+      "test": {
+        "balanced_accuracy": 0.3710825104903816,
+        "macro_f1": 0.33037515787315896,
+        "sim_net": -0.1176628121958967,
+        "sim_pf": 0.8982858359781789
+      }
+    },
+    "with_sentiment": {
+      "val": {
+        "balanced_accuracy": 0.37030068805003363,
+        "macro_f1": 0.32812034176711946,
+        "sim_net": -0.03916234400743601,
+        "sim_pf": 1.0061433306901981
+      },
+      "test": {
+        "balanced_accuracy": 0.3679661431824431,
+        "macro_f1": 0.3223943156568008,
+        "sim_net": -0.1657587006798077,
+        "sim_pf": 0.8436755336790891
+      }
+    },
+    "val_balanced_accuracy_delta": -0.004672744520591687,
+    "note": "selection on validation only; test reported untouched"
+  }
+}

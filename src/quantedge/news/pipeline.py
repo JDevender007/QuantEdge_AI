@@ -180,11 +180,17 @@ def evaluate_incremental_value(
     target: str = "direction_5",
     min_rows_per_split: int = 30,
     random_state: int = 42,
+    articles: pd.DataFrame | None = None,
 ) -> dict:
     """Protocol: same purged splits + Logistic Regression, features vs
     features+sentiment. Requires enough sentiment-covered rows in EVERY
     split; otherwise returns INCONCLUSIVE with coverage counts (the
-    honest result when only recent news is available)."""
+    honest result when only recent news is available).
+
+    ``articles``: optional pre-scored article frame (e.g. FinBERT re-score).
+    When given, sentiment features are built in memory from it instead of
+    reading the on-disk lexicon feature files; the stored corpus is never
+    modified."""
     from sklearn.impute import SimpleImputer
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import Pipeline
@@ -199,10 +205,22 @@ def evaluate_incremental_value(
     panel, _ = load_panel(base, symbols, split_config=SplitConfig())
     # merge sentiment features per symbol
     sent_frames = []
-    for symbol in symbols:
-        p = base / "features" / f"{symbol}_1d_sentiment_v1.parquet"
-        if p.is_file():
-            sent_frames.append(pd.read_parquet(p, engine="pyarrow"))
+    if articles is not None:
+        from quantedge.news.features import build_sentiment_features
+
+        for symbol in symbols:
+            bars_path = (
+                base / "processed" / "bars" / f"{symbol.replace('^', 'IDX_')}_1d.parquet"
+            )
+            if not bars_path.is_file():
+                continue
+            bars = pd.read_parquet(bars_path, engine="pyarrow")[["timestamp"]]
+            sent_frames.append(build_sentiment_features(bars, articles, symbol))
+    else:
+        for symbol in symbols:
+            p = base / "features" / f"{symbol}_1d_sentiment_v1.parquet"
+            if p.is_file():
+                sent_frames.append(pd.read_parquet(p, engine="pyarrow"))
     if not sent_frames:
         return {
             "status": "INCONCLUSIVE",
