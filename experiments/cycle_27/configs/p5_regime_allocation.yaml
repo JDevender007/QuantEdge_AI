@@ -1,0 +1,41 @@
+# Cycle 27 Phase 5 - Regime-aware portfolio allocation (pre-registration)
+# Registered: 2026-12-19, before any Phase 5 run.
+#
+# QUESTION
+# Do market regimes improve portfolio decisions (exposure, cash, weighting)
+# versus the static allocation measured in Phase 1?
+#
+# CRITICAL LEAKAGE RULE
+# The production `regime_rule` column is NOT used for allocation: its vol
+# thresholds are fit on the whole panel (future information). This phase uses
+# the CAUSAL expanding-window labels already cached as mkt_regime_* one-hots
+# in experiments/2.0_phase1/inputs/market_features_v1.parquet. Unlabeled days
+# (early history) are "no evidence" -> exposure 1.0, matching the causal rule
+# contract.
+#
+# BASE PORTFOLIO
+# Combined-factor top-10, monthly month-end rebalance, delta-rebalanced with
+# the verified delivery costs (same as Phase 1's f_combined / w_ew).
+#
+# CONFIGS (exactly 6, exposure maps fixed in advance)
+# R0 static            : exposure 1.0 everywhere (reference)
+# R1 trend_exposure    : BULL 1.0 · SIDEWAYS 0.5 · BEAR 0.25 · HIGH_VOL 0.5 · LOW_VOL 1.0
+# R2 defensive_cash    : BULL 1.0 · SIDEWAYS 0.5 · BEAR 0.0  · HIGH_VOL 0.0 · LOW_VOL 1.0
+# R3 regime_weight_switch : EW weights normally; minimum-variance (shrinkage)
+#                        weights when the label is HIGH_VOLATILITY or BEAR_TREND
+# R4 transition_cut    : exposure 0.5 for 5 sessions after any label change, else 1.0
+# R5 low_vol_boost     : BULL 1.0 · SIDEWAYS 1.0 · BEAR 0.25 · HIGH_VOL 0.25 · LOW_VOL 1.0
+#
+# METRICS (same as Phase 1)
+# CAGR, Sharpe, Sortino, Calmar, max DD, turnover/yr, cost drag/yr, average
+# gross exposure, excess vs NIFTY (bootstrap CI), Deflated Sharpe with
+# n_trials = 6, 3 independent period thirds.
+#
+# DECISION RULE (fixed in advance)
+# PROMISING only if CAGR > NIFTY AND Sharpe > NIFTY AND DSR >= 0.95 AND at
+# least 2 of 3 period thirds have positive excess. Otherwise KILL.
+# No exposure map is changed after seeing results.
+#
+# outputs:
+#   results: experiments/cycle_27/results/regime_allocation.json
+#   report: section appended to CYCLE_27_COMPARISON.md at the end of the cycle

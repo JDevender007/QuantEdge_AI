@@ -71,7 +71,21 @@ Read-only audit (no purchases, no fabrication, no equity-price substitution): fu
 |---|---|---|---|
 | C27-P4 | NSE/index futures, OI, basis, rollover, expiry, options IV/OI, bid-ask, depth | AVAILABLE (daily) / BLOCKED (tick) | NSE UDiFF F&O bhavcopy verified live (HTTP 200) for 2024-01-01 and 2026-12-01; a 2026-12-01 sample has 38,004 contracts with OHLC, settlement, underlying price, OI, expiry, strike, option type (index + stock futures/options). Continuous futures, basis, rollover, expiry calendar and IV are constructible from it for free. Bid-ask/depth need a paid live feed or broker API -> BLOCKED. Pre-UDiFF history unverified (legacy archive paths 503/404). |
 
-## Phase 5+ - PENDING
+## Phase 5 - regime-aware portfolio allocation
+
+Pre-registration: `experiments/cycle_27/configs/p5_regime_allocation.yaml`.
+Uses the CAUSAL expanding-window regime labels (93.1% of sessions labeled), never the
+production `regime_rule` (look-ahead thresholds). 6 fixed configs, DSR at n_trials = 6.
+
+| ID | Hypothesis | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C27-P5 | Regime-aware exposure/cash/weighting beats static allocation | **KILL** (all 6) | R0 static: CAGR 11.58%, Sharpe 0.802, DD −40.8%, DSR 0.9446. R1 trend exposure: 11.54%, 0.822, DD −33.6%, DSR 0.9295. R2 defensive cash: 11.16%, 0.788, −40.7%, 0.9348. R3 regime weight switch: 11.21%, 0.828, −37.7%, 0.9375. R4 transition cut: 11.63%, **0.836**, −35.0%, **0.9463**. R5 low-vol boost: 10.02%, 0.787, −30.9%, 0.9246. Every config beat NIFTY Sharpe (0.761) but none reached DSR 0.95. Regime overlays cut drawdowns (best −30.9% vs −40.8% static) without adding enough risk-adjusted return | `experiments/cycle_27/results/regime_allocation.json`, `scripts/cycle27_regime_allocation.py` |
+
+Side observation: the transition cut (R4) and regime weighting (R3) had the best Sharpe,
+while the simple defensive mapping (R2) was the worst - consistent with "reduce exposure
+around regime changes" rather than "hold cash in bad regimes".
+
+## Phase 6 - statistical validation / comparison - next
 
 Volatility forecasting, portfolio risk intelligence, derivatives data audit, regime-aware
 allocation and final validation are not started (execution control: one phase at a time).

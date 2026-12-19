@@ -1,0 +1,156 @@
+{
+  "n_trials": 6,
+  "regime_coverage_pct": 93.11,
+  "configs": {
+    "R0_static": {
+      "n_periods": 176,
+      "total_return_pct": 392.48,
+      "cagr_pct": 11.58,
+      "nifty_cagr_pct": 11.53,
+      "sharpe_annual": 0.802,
+      "nifty_sharpe_annual": 0.764,
+      "sortino_annual": 1.338,
+      "calmar": 0.284,
+      "max_drawdown_pct": -40.78,
+      "avg_gross_exposure_pct": 96.5,
+      "turnover_per_year": 0.09,
+      "cost_drag_pct_per_year": 0.15,
+      "monthly_excess_ci_pct": [
+        -0.378,
+        0.355
+      ],
+      "excess_thirds_mean_pct": [
+        -0.049,
+        -0.317,
+        0.346
+      ],
+      "dsr": 0.9446,
+      "verdict": "KILL"
+    },
+    "R1_trend_exposure": {
+      "n_periods": 176,
+      "total_return_pct": 389.47,
+      "cagr_pct": 11.54,
+      "nifty_cagr_pct": 11.53,
+      "sharpe_annual": 0.822,
+      "nifty_sharpe_annual": 0.764,
+      "sortino_annual": 1.306,
+      "calmar": 0.343,
+      "max_drawdown_pct": -33.59,
+      "avg_gross_exposure_pct": 94.7,
+      "turnover_per_year": 0.46,
+      "cost_drag_pct_per_year": 0.23,
+      "monthly_excess_ci_pct": [
+        -0.308,
+        0.285
+      ],
+      "excess_thirds_mean_pct": [
+        0.148,
+        -0.298,
+        0.102
+      ],
+      "dsr": 0.9295,
+      "verdict": "KILL"
+    },
+    "R2_defensive_cash": {
+      "n_periods": 176,
+      "total_return_pct": 365.97,
+      "cagr_pct": 11.16,
+      "nifty_cagr_pct": 11.53,
+      "sharpe_annual": 0.788,
+      "nifty_sharpe_annual": 0.764,
+      "sortino_annual": 1.293,
+      "calmar": 0.274,
+      "max_drawdown_pct": -40.69,
+      "avg_gross_exposure_pct": 96.4,
+      "turnover_per_year": 0.15,
+      "cost_drag_pct_per_year": 0.1,
+      "monthly_excess_ci_pct": [
+        -0.377,
+        0.299
+      ],
+      "excess_thirds_mean_pct": [
+        -0.029,
+        -0.448,
+        0.354
+      ],
+      "dsr": 0.9348,
+      "verdict": "KILL"
+    },
+    "R5_low_vol_boost": {
+      "n_periods": 176,
+      "total_return_pct": 301.07,
+      "cagr_pct": 10.02,
+      "nifty_cagr_pct": 11.53,
+      "sharpe_annual": 0.787,
+      "nifty_sharpe_annual": 0.764,
+      "sortino_annual": 1.242,
+      "calmar": 0.325,
+      "max_drawdown_pct": -30.87,
+      "avg_gross_exposure_pct": 90.9,
+      "turnover_per_year": 0.79,
+      "cost_drag_pct_per_year": 0.39,
+      "monthly_excess_ci_pct": [
+        -0.469,
+        0.174
+      ],
+      "excess_thirds_mean_pct": [
+        -0.029,
+        -0.465,
+        0.056
+      ],
+      "dsr": 0.9246,
+      "verdict": "KILL"
+    },
+    "R3_regime_weight_switch": {
+      "n_periods": 176,
+      "total_return_pct": 368.9,
+      "cagr_pct": 11.21,
+      "nifty_cagr_pct": 11.53,
+      "sharpe_annual": 0.828,
+      "nifty_sharpe_annual": 0.764,
+      "sortino_annual": 1.302,
+      "calmar": 0.297,
+      "max_drawdown_pct": -37.74,
+      "avg_gross_exposure_pct": 96.3,
+      "turnover_per_year": 0.27,
+      "cost_drag_pct_per_year": 0.25,
+      "monthly_excess_ci_pct": [
+        -0.394,
+        0.294
+      ],
+      "excess_thirds_mean_pct": [
+        0.082,
+        -0.523,
+        0.301
+      ],
+      "dsr": 0.9375,
+      "verdict": "KILL"
+    },
+    "R4_transition_cut": {
+      "n_periods": 176,
+      "total_return_pct": 395.71,
+      "cagr_pct": 11.63,
+      "nifty_cagr_pct": 11.53,
+      "sharpe_annual": 0.836,
+      "nifty_sharpe_annual": 0.764,
+      "sortino_annual": 1.372,
+      "calmar": 0.332,
+      "max_drawdown_pct": -35.03,
+      "avg_gross_exposure_pct": 96.4,
+      "turnover_per_year": 0.16,
+      "cost_drag_pct_per_year": 0.15,
+      "monthly_excess_ci_pct": [
+        -0.308,
+        0.281
+      ],
+      "excess_thirds_mean_pct": [
+        0.061,
+        -0.277,
+        0.182
+      ],
+      "dsr": 0.9463,
+      "verdict": "KILL"
+    }
+  }
+}
