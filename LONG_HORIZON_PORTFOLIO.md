@@ -85,3 +85,28 @@ Decision rule: PROMISING only if mean excess > 0, t > 2 and at least 2 of 3 peri
   multiple-testing adjustment** and the survivorship bias works in FAVOR of
   these numbers. No configuration is promoted.
 
+
+## Validation battery (Cycle 26 follow-up, pre-registered)
+
+Deflated Sharpe uses n_trials = 16; PBO uses the 6-config H=3 matrix.
+
+| Lead | Cohorts | Mean excess | Bootstrap 95% CI | CI > 0 | DSR | DSR >= 0.95 | Final |
+|---|---|---|---|---|---|---|---|
+| L1_momentum_h3 | 54 | +0.0120 | [+0.0007, +0.0240] | True | 0.957 | True | INVITE_DEEPER_VALIDATION |
+| L2_combined_h6_invvol | 28 | +0.0177 | [+0.0008, +0.0363] | True | 0.8699 | False | KILL |
+
+PBO (H=3 matrix): **0.271** over 70 combinations (6 configs x 56 cohorts).
+
+Specification curve (momentum):
+
+| Variant | Cohorts | Mean excess | t |
+|---|---|---|---|
+| V1_base | 54 | +0.0120 | 1.958 |
+| V2_k5 | 54 | +0.0092 | 0.989 |
+| V3_k20 | 54 | +0.0065 | 1.597 |
+| V4_bench_ew | 54 | +0.0039 | 0.639 |
+| V5_h6 | 27 | +0.0245 | 2.129 |
+| V6_month_start | 43 | +0.0046 | 0.56 |
+| V7_invvol | 54 | +0.0116 | 2.07 |
+
+Specification robustness: 7/7 variants positive, median t 1.597 -> **SPEC-ROBUST**.

@@ -84,3 +84,20 @@ new pre-registered confirmation, not a promotion.
 | C26-VAL | Statistical validation of survivors | NONE SURVIVED | No hypothesis in Cycle 26 met its pre-registered bar, so DSR/PBO/multiple-testing apply only as the Bonferroni checks already reported (P5: CIs; P3: t* 2.87). |
 | C26-SEL | Phase 5 ranking | DONE | See `CYCLE_26_COMPARISON.md`: P3 first (borderline), P5 second (no repeatable gain), P2 third (reliably negative). |
 | C26-DEL | Final deliverables | DONE | `P5_META_LABELING.md`, `INTRADAY_EVENT_RESEARCH.md`, `LONG_HORIZON_PORTFOLIO.md`, `CYCLE_26_COMPARISON.md`, this register; artifacts under `experiments/cycle_26/` |
+
+## Follow-up - P3 validation battery
+
+Pre-registration: `experiments/cycle_26/configs/p3_validation.yaml`. Block-bootstrap
+CIs, Deflated Sharpe with n_trials = 16, PBO (CSCV, 8 blocks) over the H=3 matrix and a
+7-variant specification curve for momentum.
+
+| ID | Hypothesis | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C26-F1 | Do the two borderline P3 leads survive deflation? | **L1 PASSES** / L2 KILL | L1 momentum h3: mean excess +1.20%/quarter, bootstrap CI [+0.07%, +2.40%] excludes 0, **DSR 0.957** (>= 0.95), PBO 0.271, specification curve 7/7 variants positive (median t 1.60) -> INVITE_DEEPER_VALIDATION. L2 combined h6 invvol: CI excludes 0 but DSR 0.870 -> KILL | `experiments/cycle_26/results/p3_validation.json`, `p3_cohorts.parquet`, section appended to `LONG_HORIZON_PORTFOLIO.md` |
+
+**Caveats for C26-F1 (do not over-read):** DSR 0.957 is just above the bar; the universe has
+survivorship bias (current constituents applied historically), which can inflate momentum;
+n = 54 quarterly cohorts; PBO used fillna(0) for configs without a valid cohort that date
+(documenting a deviation from the literal pre-registration, which could not know the shape).
+"Invite deeper validation" means a broader-universe, portfolio-level walk-forward - NOT paper
+trading and NOT a profitable-strategy claim.

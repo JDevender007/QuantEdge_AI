@@ -49,3 +49,14 @@ cross-fitting, next-bar execution, factor tooling, robustness statistics) is reu
 and every failed experiment is preserved with its reason for rejection. The paper-trading
 session continues independently; nothing here changes strategy selection, risk controls
 or live-trading permissions.
+
+## Follow-up (2026-12-19): momentum validation battery
+
+A pre-registered battery (`experiments/cycle_26/configs/p3_validation.yaml`) on the two
+borderline leads changed one row of the picture: **momentum 12-1, 3-month hold, EW top-10**
+has a bootstrap CI excluding zero, **DSR 0.957** at n_trials = 16, PBO 0.271 and 7/7
+specification variants positive - the first configuration in this campaign to survive a
+full deflation battery. The combined 6-month lead failed (DSR 0.870). Survivorship bias
+and a barely-over-threshold DSR keep this at "invite deeper validation", not a profitable
+strategy: the next step would be a broader-universe, portfolio-level walk-forward.
+

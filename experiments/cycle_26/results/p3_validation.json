@@ -1,0 +1,88 @@
+{
+  "n_trials": 16,
+  "leads": {
+    "L1_momentum_h3": {
+      "n_cohorts": 54,
+      "mean_excess": 0.01197,
+      "bootstrap_ci": [
+        0.00067,
+        0.024
+      ],
+      "ci_excludes_zero": true,
+      "dsr": 0.957,
+      "sharpe_annual": 0.998,
+      "deflated_significant": true,
+      "final": "INVITE_DEEPER_VALIDATION"
+    },
+    "L2_combined_h6_invvol": {
+      "n_cohorts": 28,
+      "mean_excess": 0.01771,
+      "bootstrap_ci": [
+        0.00075,
+        0.03634
+      ],
+      "ci_excludes_zero": true,
+      "dsr": 0.8699,
+      "sharpe_annual": 1.35,
+      "deflated_significant": false,
+      "final": "KILL"
+    }
+  },
+  "pbo_h3": {
+    "pbo": 0.2714,
+    "n_combinations": 70,
+    "median_logit": 0.3365,
+    "n_configs": 6,
+    "t_obs": 56,
+    "n_blocks": 8
+  },
+  "specification_curve": {
+    "variants": [
+      {
+        "variant": "V1_base",
+        "n_cohorts": 54,
+        "mean_excess": 0.01197,
+        "t": 1.958
+      },
+      {
+        "variant": "V2_k5",
+        "n_cohorts": 54,
+        "mean_excess": 0.00916,
+        "t": 0.989
+      },
+      {
+        "variant": "V3_k20",
+        "n_cohorts": 54,
+        "mean_excess": 0.00652,
+        "t": 1.597
+      },
+      {
+        "variant": "V4_bench_ew",
+        "n_cohorts": 54,
+        "mean_excess": 0.00386,
+        "t": 0.639
+      },
+      {
+        "variant": "V5_h6",
+        "n_cohorts": 27,
+        "mean_excess": 0.02449,
+        "t": 2.129
+      },
+      {
+        "variant": "V6_month_start",
+        "n_cohorts": 43,
+        "mean_excess": 0.00458,
+        "t": 0.56
+      },
+      {
+        "variant": "V7_invvol",
+        "n_cohorts": 54,
+        "mean_excess": 0.01161,
+        "t": 2.07
+      }
+    ],
+    "positive_variants": 7,
+    "median_t": 1.597,
+    "spec_robust": true
+  }
+}

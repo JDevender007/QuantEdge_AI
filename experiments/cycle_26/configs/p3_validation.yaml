@@ -1,0 +1,36 @@
+# P3 validation battery - Cycle 26 follow-up (pre-registration)
+# Registered: 2026-12-19, before the run.
+#
+# PURPOSE
+# The Cycle 26 factor study produced two borderline leads that did not survive
+# multiple testing:
+#   L1 momentum_12_1, 3-month hold, EW top-10   (t 1.958, 3/3 periods positive)
+#   L2 combined ranking, 6-month hold, inverse-vol (t 2.006, 1 negative period)
+# This battery decides whether either deserves further work. It can only
+# downgrade; it cannot promote.
+#
+# DESIGN (all fixed in advance)
+# 1. Block-bootstrap 95% CI of the mean excess return per cohort
+#    (block = 2 cohorts; non-overlapping cohorts already).
+# 2. Deflated Sharpe Ratio on the portfolio net returns with n_trials = 16
+#    (the configurations already tested in Cycle 26 Phase 3).
+# 3. PBO (CSCV, 8 blocks) on the H=3 configuration matrix
+#    (combined EW/invvol + 4 single factors = 6 configs x 54 cohorts).
+# 4. Specification curve for momentum, 7 pre-registered variants:
+#    V1 base (h3, K10, EW, NIFTY benchmark, month-end)
+#    V2 K=5 · V3 K=20 · V4 benchmark = EW universe · V5 H=6
+#    V6 month-start rebalance · V7 inverse-vol weights
+#
+# DECISION RULES
+# - A lead is "NOT ROBUST" unless its bootstrap CI lower bound > 0.
+# - A lead is "NOT DEFLATED-SIGNIFICANT" unless DSR >= 0.95.
+# - Momentum is "SPEC-ROBUST" only if >= 5 of 7 variants have positive mean
+#   excess AND the median variant t > 1.0; otherwise "SPEC-FRAGILE".
+# - Final: a lead is INVITED to deeper validation only if ALL checks pass
+#   (CI > 0, DSR >= 0.95, PBO < 0.5, spec-robust for momentum). Otherwise the
+#   direction is KILLED.
+#
+# outputs:
+#   results: experiments/cycle_26/results/p3_validation.json
+#   cohorts: experiments/cycle_26/results/p3_cohorts.parquet
+#   report: appended to LONG_HORIZON_PORTFOLIO.md
