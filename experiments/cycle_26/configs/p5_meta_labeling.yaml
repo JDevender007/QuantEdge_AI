@@ -1,0 +1,51 @@
+# P5 meta-labeling - Cycle 26 Phase 1 (pre-registration)
+# Registered: 2026-12-19, before any run. Frozen for this phase.
+#
+# QUESTION
+# Does a secondary model that predicts "will this primary trade be profitable
+# after costs" improve the net economics of the primary direction signal?
+#
+# PRIMARY SIGNAL (the only family with a full reproducible pipeline + gate)
+# model: logistic_regression on direction_5 (3 classes -1/0/1)
+# candidates: rows where the predicted class != 0; side = predicted class
+# cross-fitting: 4 purged chronological folds inside TRAIN, 35-day embargo
+# (the primary score used to build meta-labels is always out-of-fold).
+
+primary:
+  model: logistic_regression
+  target: direction_5
+  cross_fit_splits: 4
+  embargo_days: 35
+
+secondary:
+  label: "1 if side * future_return_5 > 0.00378 else 0"
+  label_note: "0.00378 = verified all-in round trip at Rs 100k (P2)"
+  features: "model feature columns + primary_proba + primary_margin + side"
+  models: [logistic_regression, lightgbm, catboost]
+  calibration: "CalibratedClassifierCV(sigmoid, cv=3) fit on TRAIN OOF candidates"
+  random_state: 42
+
+thresholds:
+  grid: [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90]
+  min_retained: 100
+  selection: "max VAL mean net bps per retained trade among eligible; ties -> higher threshold"
+  forbidden: "test outcomes are never used to choose a threshold"
+
+evaluation:
+  cost_per_round_trip: 0.00378
+  metrics: [n_trades, win_rate, profit_factor, mean_net_bps, total_net_pct,
+            max_drawdown_pct, sharpe_per_date]
+  confidence_interval: "cluster bootstrap by date, 2000 draws, 95%"
+
+decision_rules:
+  - "USEFUL only if at the val-selected threshold: val mean net > primary-only val mean net AND val PF > primary-only val PF AND test PF >= primary-only test PF."
+  - "If every secondary model has val AUC <= 0.5, the primary signal lacks exploitable information: document and STOP this branch."
+  - "No feature, threshold or model change after seeing results."
+  - "A statistically significant improvement is not automatically a profitable strategy; the 37.8 bps cost floor still applies."
+
+artifacts:
+  results: experiments/cycle_26/results/p5_meta_labeling.json
+  predictions: experiments/cycle_26/predictions/
+  models: experiments/cycle_26/models/
+  report: P5_META_LABELING.md
+  register: CYCLE_26_EXPERIMENT_REGISTER.md

@@ -136,6 +136,14 @@ Note R1: profitable-looking IC without economic capture repeats the P6 pattern. 
 implementation (where the IC actually lives) doubles costs and is left for a future pre-registered
 test, not added post-hoc.
 
+## Era: Cycle 26 (branch `research/cycle-26`)
+
+Cycle 26 has its own detailed register: `CYCLE_26_EXPERIMENT_REGISTER.md`.
+
+| ID | Hypothesis / experiment | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C26-P5 | Meta-labeling of the direction primary (LR/LGBM/CatBoost secondaries) | STOPPED (no repeatable improvement) | Mechanical val screen passed for all 3, but retained test expectancy is negative (LR −22 bps, CI −42..−1.5) or indistinguishable from zero on 23–77 trades (LGBM/CatBoost, CIs include 0). Primary PF 0.987 val / 0.815 test. Branch closed; see the cycle register | `CYCLE_26_EXPERIMENT_REGISTER.md`, `P5_META_LABELING.md`, `experiments/cycle_26/` |
+
 ## Open slots (pre-registered before running, per roadmap)
 
 `2.0-P3 regime/breadth features` · `2.0-P4 liquidity` ·

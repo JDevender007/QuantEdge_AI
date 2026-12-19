@@ -1,0 +1,618 @@
+{
+  "pre_registration": "experiments\\cycle_26\\configs\\p5_meta_labeling.yaml",
+  "cost_per_round_trip": 0.00378,
+  "primary_only": {
+    "val": {
+      "n_trades": 25825,
+      "win_rate": 0.4827,
+      "profit_factor": 0.9873,
+      "mean_net_bps": -2.081,
+      "total_net_pct": -537.415,
+      "max_drawdown_pct": -284.537,
+      "sharpe_per_date": -0.1561
+    },
+    "test": {
+      "n_trades": 29268,
+      "win_rate": 0.4562,
+      "profit_factor": 0.8148,
+      "mean_net_bps": -27.606,
+      "total_net_pct": -8079.761,
+      "max_drawdown_pct": -6107.246,
+      "sharpe_per_date": -3.8999
+    },
+    "val_ci": {
+      "point": -0.00020809879640145467,
+      "lo": -0.0012417384422527863,
+      "hi": 0.0008784152813722111,
+      "n_clusters": 1427,
+      "n_values": 25825
+    },
+    "test_ci": {
+      "point": -0.0027606126124814227,
+      "lo": -0.0035554726090912835,
+      "hi": -0.002004969052659804,
+      "n_clusters": 828,
+      "n_values": 29268
+    }
+  },
+  "secondary": {
+    "logistic_regression": {
+      "val_auc": 0.5483,
+      "val": {
+        "retained": {
+          "n_trades": 827,
+          "win_rate": 0.5369,
+          "profit_factor": 1.7219,
+          "mean_net_bps": 138.221,
+          "total_net_pct": 1143.091,
+          "max_drawdown_pct": -35.647,
+          "sharpe_per_date": 1.5554
+        },
+        "retained_ci": {
+          "point": 0.013822136822975117,
+          "lo": 0.0022130805465022624,
+          "hi": 0.02570944565346147,
+          "n_clusters": 428,
+          "n_values": 827
+        },
+        "rejected": {
+          "n_trades": 24998,
+          "win_rate": 0.4809,
+          "profit_factor": 0.9589,
+          "mean_net_bps": -6.723,
+          "total_net_pct": -1680.506,
+          "max_drawdown_pct": -410.996,
+          "sharpe_per_date": -0.56
+        }
+      },
+      "test_auc": 0.5085,
+      "test": {
+        "retained": {
+          "n_trades": 1523,
+          "win_rate": 0.4728,
+          "profit_factor": 0.8656,
+          "mean_net_bps": -21.978,
+          "total_net_pct": -334.728,
+          "max_drawdown_pct": -290.439,
+          "sharpe_per_date": -1.4972
+        },
+        "retained_ci": {
+          "point": -0.0021978211977470054,
+          "lo": -0.004198134139083335,
+          "hi": -0.0001533498584400573,
+          "n_clusters": 508,
+          "n_values": 1523
+        },
+        "rejected": {
+          "n_trades": 27745,
+          "win_rate": 0.4553,
+          "profit_factor": 0.8118,
+          "mean_net_bps": -27.915,
+          "total_net_pct": -7745.033,
+          "max_drawdown_pct": -5855.954,
+          "sharpe_per_date": -3.8815
+        }
+      },
+      "threshold": 0.5,
+      "scan": [
+        {
+          "threshold": 0.3,
+          "retained": 25825,
+          "rejected": 0,
+          "mean_net_bps_retained": -2.0809879640145468,
+          "pf_retained": 0.9873484446359281,
+          "mean_net_bps_rejected": NaN,
+          "total_net_pct": -537.4151417067567,
+          "eligible": true
+        },
+        {
+          "threshold": 0.35,
+          "retained": 25825,
+          "rejected": 0,
+          "mean_net_bps_retained": -2.0809879640145468,
+          "pf_retained": 0.9873484446359281,
+          "mean_net_bps_rejected": NaN,
+          "total_net_pct": -537.4151417067567,
+          "eligible": true
+        },
+        {
+          "threshold": 0.4,
+          "retained": 25817,
+          "rejected": 8,
+          "mean_net_bps_retained": -2.138077417685679,
+          "pf_retained": 0.9870049192058528,
+          "mean_net_bps_rejected": 182.15381521443229,
+          "total_net_pct": -551.9874469239118,
+          "eligible": true
+        },
+        {
+          "threshold": 0.45,
+          "retained": 22583,
+          "rejected": 3242,
+          "mean_net_bps_retained": 6.334942743653947,
+          "pf_retained": 1.03954196919104,
+          "mean_net_bps_rejected": -60.7043572333784,
+          "total_net_pct": 1430.620119799371,
+          "eligible": true
+        },
+        {
+          "threshold": 0.5,
+          "retained": 827,
+          "rejected": 24998,
+          "mean_net_bps_retained": 138.22136822975116,
+          "pf_retained": 1.721913735335488,
+          "mean_net_bps_rejected": -6.722561232765817,
+          "total_net_pct": 1143.0907152600423,
+          "eligible": true
+        },
+        {
+          "threshold": 0.55,
+          "retained": 55,
+          "rejected": 25770,
+          "mean_net_bps_retained": 816.8995153519141,
+          "pf_retained": 7.9770159664363876,
+          "mean_net_bps_rejected": -3.8289091003116407,
+          "total_net_pct": 449.29473344355284,
+          "eligible": false
+        },
+        {
+          "threshold": 0.6,
+          "retained": 2,
+          "rejected": 25823,
+          "mean_net_bps_retained": 2655.2188358052986,
+          "pf_retained": Infinity,
+          "mean_net_bps_rejected": -2.286796725488374,
+          "total_net_pct": 53.104376716105975,
+          "eligible": false
+        },
+        {
+          "threshold": 0.65,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.7,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.75,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.8,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.85,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.9,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        }
+      ],
+      "verdict": "USEFUL"
+    },
+    "lightgbm": {
+      "val_auc": 0.5548,
+      "val": {
+        "retained": {
+          "n_trades": 138,
+          "win_rate": 0.7609,
+          "profit_factor": 5.8746,
+          "mean_net_bps": 562.884,
+          "total_net_pct": 776.78,
+          "max_drawdown_pct": -7.854,
+          "sharpe_per_date": 7.1132
+        },
+        "retained_ci": {
+          "point": 0.056288386703650085,
+          "lo": 0.031142694986465495,
+          "hi": 0.07898405352214152,
+          "n_clusters": 39,
+          "n_values": 138
+        },
+        "rejected": {
+          "n_trades": 25687,
+          "win_rate": 0.4812,
+          "profit_factor": 0.9689,
+          "mean_net_bps": -5.116,
+          "total_net_pct": -1314.195,
+          "max_drawdown_pct": -386.38,
+          "sharpe_per_date": -0.409
+        }
+      },
+      "test_auc": 0.5175,
+      "test": {
+        "retained": {
+          "n_trades": 23,
+          "win_rate": 0.6957,
+          "profit_factor": 3.4304,
+          "mean_net_bps": 132.14,
+          "total_net_pct": 30.392,
+          "max_drawdown_pct": -10.599,
+          "sharpe_per_date": 5.0977
+        },
+        "retained_ci": {
+          "point": 0.013214029856768908,
+          "lo": -0.0026420991415756403,
+          "hi": 0.027234229538452778,
+          "n_clusters": 18,
+          "n_values": 23
+        },
+        "rejected": {
+          "n_trades": 29245,
+          "win_rate": 0.456,
+          "profit_factor": 0.8141,
+          "mean_net_bps": -27.732,
+          "total_net_pct": -8110.153,
+          "max_drawdown_pct": -6130.063,
+          "sharpe_per_date": -3.9234
+        }
+      },
+      "threshold": 0.6,
+      "scan": [
+        {
+          "threshold": 0.3,
+          "retained": 25824,
+          "rejected": 1,
+          "mean_net_bps_retained": -2.0814523947490855,
+          "pf_retained": 0.9873461110920804,
+          "mean_net_bps_rejected": 9.912471324716789,
+          "total_net_pct": -537.5142664200039,
+          "eligible": true
+        },
+        {
+          "threshold": 0.35,
+          "retained": 25719,
+          "rejected": 106,
+          "mean_net_bps_retained": -1.8024055006677338,
+          "pf_retained": 0.9890451168915688,
+          "mean_net_bps_rejected": -69.67402923587048,
+          "total_net_pct": -463.5606707167344,
+          "eligible": true
+        },
+        {
+          "threshold": 0.4,
+          "retained": 24584,
+          "rejected": 1241,
+          "mean_net_bps_retained": -0.059944931239445436,
+          "pf_retained": 0.9996360768731134,
+          "mean_net_bps_rejected": -42.117508445677004,
+          "total_net_pct": -14.736861895905268,
+          "eligible": true
+        },
+        {
+          "threshold": 0.45,
+          "retained": 16850,
+          "rejected": 8975,
+          "mean_net_bps_retained": 22.557724171711246,
+          "pf_retained": 1.1406619747151934,
+          "mean_net_bps_rejected": -48.33862578986186,
+          "total_net_pct": 3800.9765229333448,
+          "eligible": true
+        },
+        {
+          "threshold": 0.5,
+          "retained": 5155,
+          "rejected": 20670,
+          "mean_net_bps_retained": 107.233763157164,
+          "pf_retained": 1.7302511540233096,
+          "mean_net_bps_rejected": -29.343568613732756,
+          "total_net_pct": 5527.900490751805,
+          "eligible": true
+        },
+        {
+          "threshold": 0.55,
+          "retained": 906,
+          "rejected": 24919,
+          "mean_net_bps_retained": 312.7110891957975,
+          "pf_retained": 3.5787680493411402,
+          "mean_net_bps_rejected": -13.526135117062012,
+          "total_net_pct": 2833.162468113925,
+          "eligible": true
+        },
+        {
+          "threshold": 0.6,
+          "retained": 138,
+          "rejected": 25687,
+          "mean_net_bps_retained": 562.8838670365009,
+          "pf_retained": 5.87456701744422,
+          "mean_net_bps_rejected": -5.1161867022895935,
+          "total_net_pct": 776.7797365103712,
+          "eligible": true
+        },
+        {
+          "threshold": 0.65,
+          "retained": 9,
+          "rejected": 25816,
+          "mean_net_bps_retained": 1567.6784569884278,
+          "pf_retained": 148.60913658948635,
+          "mean_net_bps_rejected": -2.628239087526013,
+          "total_net_pct": 141.0910611289585,
+          "eligible": false
+        },
+        {
+          "threshold": 0.7,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.75,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.8,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.85,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.9,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        }
+      ],
+      "verdict": "USEFUL"
+    },
+    "catboost": {
+      "val_auc": 0.5609,
+      "val": {
+        "retained": {
+          "n_trades": 535,
+          "win_rate": 0.7121,
+          "profit_factor": 3.563,
+          "mean_net_bps": 337.727,
+          "total_net_pct": 1806.837,
+          "max_drawdown_pct": -15.09,
+          "sharpe_per_date": 6.8401
+        },
+        "retained_ci": {
+          "point": 0.033772656813468645,
+          "lo": 0.020695704893050317,
+          "hi": 0.04641325586559838,
+          "n_clusters": 87,
+          "n_values": 535
+        },
+        "rejected": {
+          "n_trades": 25290,
+          "win_rate": 0.4779,
+          "profit_factor": 0.9439,
+          "mean_net_bps": -9.269,
+          "total_net_pct": -2344.252,
+          "max_drawdown_pct": -492.599,
+          "sharpe_per_date": -0.7874
+        }
+      },
+      "test_auc": 0.5286,
+      "test": {
+        "retained": {
+          "n_trades": 77,
+          "win_rate": 0.4805,
+          "profit_factor": 1.6799,
+          "mean_net_bps": 92.433,
+          "total_net_pct": 71.173,
+          "max_drawdown_pct": -22.243,
+          "sharpe_per_date": 2.9429
+        },
+        "retained_ci": {
+          "point": 0.0092432732632398,
+          "lo": -0.00673193623039149,
+          "hi": 0.030795495853468635,
+          "n_clusters": 30,
+          "n_values": 77
+        },
+        "rejected": {
+          "n_trades": 29191,
+          "win_rate": 0.4562,
+          "profit_factor": 0.8128,
+          "mean_net_bps": -27.923,
+          "total_net_pct": -8150.934,
+          "max_drawdown_pct": -6160.678,
+          "sharpe_per_date": -3.989
+        }
+      },
+      "threshold": 0.55,
+      "scan": [
+        {
+          "threshold": 0.3,
+          "retained": 25825,
+          "rejected": 0,
+          "mean_net_bps_retained": -2.0809879640145468,
+          "pf_retained": 0.9873484446359281,
+          "mean_net_bps_rejected": NaN,
+          "total_net_pct": -537.4151417067567,
+          "eligible": true
+        },
+        {
+          "threshold": 0.35,
+          "retained": 25825,
+          "rejected": 0,
+          "mean_net_bps_retained": -2.0809879640145468,
+          "pf_retained": 0.9873484446359281,
+          "mean_net_bps_rejected": NaN,
+          "total_net_pct": -537.4151417067567,
+          "eligible": true
+        },
+        {
+          "threshold": 0.4,
+          "retained": 25210,
+          "rejected": 615,
+          "mean_net_bps_retained": -1.1250234559941341,
+          "pf_retained": 0.9931664300038897,
+          "mean_net_bps_rejected": -41.26776072368066,
+          "total_net_pct": -283.6184132561212,
+          "eligible": true
+        },
+        {
+          "threshold": 0.45,
+          "retained": 17093,
+          "rejected": 8732,
+          "mean_net_bps_retained": 24.216059719517126,
+          "pf_retained": 1.14956681187845,
+          "mean_net_bps_rejected": -53.557790077460126,
+          "total_net_pct": 4139.251087857063,
+          "eligible": true
+        },
+        {
+          "threshold": 0.5,
+          "retained": 4570,
+          "rejected": 21255,
+          "mean_net_bps_retained": 126.17970423045263,
+          "pf_retained": 1.8581177481996833,
+          "mean_net_bps_rejected": -29.65809280187458,
+          "total_net_pct": 5766.4124833316855,
+          "eligible": true
+        },
+        {
+          "threshold": 0.55,
+          "retained": 535,
+          "rejected": 25290,
+          "mean_net_bps_retained": 337.72656813468643,
+          "pf_retained": 3.562970254824628,
+          "mean_net_bps_rejected": -9.269483120709094,
+          "total_net_pct": 1806.8371395205722,
+          "eligible": true
+        },
+        {
+          "threshold": 0.6,
+          "retained": 2,
+          "rejected": 25823,
+          "mean_net_bps_retained": 946.8092009444007,
+          "pf_retained": Infinity,
+          "mean_net_bps_rejected": -2.154479826997812,
+          "total_net_pct": 18.936184018888014,
+          "eligible": false
+        },
+        {
+          "threshold": 0.65,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.7,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.75,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.8,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.85,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        },
+        {
+          "threshold": 0.9,
+          "retained": 0,
+          "rejected": 25825,
+          "mean_net_bps_retained": NaN,
+          "pf_retained": NaN,
+          "mean_net_bps_rejected": -2.0809879640145468,
+          "total_net_pct": 0.0,
+          "eligible": false
+        }
+      ],
+      "verdict": "USEFUL"
+    }
+  },
+  "status": "EVALUATED",
+  "note": "threshold selected on validation only; test reported untouched"
+}

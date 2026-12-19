@@ -1,0 +1,111 @@
+{
+  "primary_only": {
+    "val": {
+      "n": 25825,
+      "mean_bps": -2.08,
+      "median_bps": -14.24,
+      "winsorized_mean_bps": -3.36,
+      "profit_factor": 0.987,
+      "top1pct_share_of_total": -8.672,
+      "win_rate": 0.483
+    },
+    "test": {
+      "n": 29268,
+      "mean_bps": -27.61,
+      "median_bps": -32.91,
+      "winsorized_mean_bps": -26.76,
+      "profit_factor": 0.815,
+      "top1pct_share_of_total": -0.428,
+      "win_rate": 0.456
+    }
+  },
+  "retained": {
+    "logistic_regression": {
+      "threshold": 0.5,
+      "val": {
+        "n": 827,
+        "mean_bps": 138.22,
+        "median_bps": 47.34,
+        "winsorized_mean_bps": 133.35,
+        "profit_factor": 1.722,
+        "top1pct_share_of_total": 0.25,
+        "win_rate": 0.537,
+        "mean_ci_bps": [
+          22.1,
+          257.1
+        ]
+      },
+      "test": {
+        "n": 1523,
+        "mean_bps": -21.98,
+        "median_bps": -28.23,
+        "winsorized_mean_bps": -20.47,
+        "profit_factor": 0.866,
+        "top1pct_share_of_total": -0.526,
+        "win_rate": 0.473,
+        "mean_ci_bps": [
+          -42.0,
+          -1.5
+        ]
+      }
+    },
+    "lightgbm": {
+      "threshold": 0.6,
+      "val": {
+        "n": 138,
+        "mean_bps": 562.88,
+        "median_bps": 515.15,
+        "winsorized_mean_bps": 562.69,
+        "profit_factor": 5.875,
+        "top1pct_share_of_total": 0.042,
+        "win_rate": 0.761,
+        "mean_ci_bps": [
+          311.4,
+          789.8
+        ]
+      },
+      "test": {
+        "n": 23,
+        "mean_bps": 132.14,
+        "median_bps": 105.94,
+        "winsorized_mean_bps": 132.21,
+        "profit_factor": 3.43,
+        "top1pct_share_of_total": 0.225,
+        "win_rate": 0.696,
+        "mean_ci_bps": [
+          -26.4,
+          272.3
+        ]
+      }
+    },
+    "catboost": {
+      "threshold": 0.55,
+      "val": {
+        "n": 535,
+        "mean_bps": 337.73,
+        "median_bps": 302.65,
+        "winsorized_mean_bps": 338.28,
+        "profit_factor": 3.563,
+        "top1pct_share_of_total": 0.084,
+        "win_rate": 0.712,
+        "mean_ci_bps": [
+          207.0,
+          464.1
+        ]
+      },
+      "test": {
+        "n": 77,
+        "mean_bps": 92.43,
+        "median_bps": -37.8,
+        "winsorized_mean_bps": 95.31,
+        "profit_factor": 1.68,
+        "top1pct_share_of_total": 0.194,
+        "win_rate": 0.481,
+        "mean_ci_bps": [
+          -67.3,
+          308.0
+        ]
+      }
+    }
+  }
+}
