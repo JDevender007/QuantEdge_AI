@@ -11,6 +11,7 @@ from quantedge.research.factor_portfolio import (
     cross_sectional_rank,
     month_end_dates,
     select_members,
+    simulate_overlapping_tranches,
     summarize_cohorts,
 )
 
@@ -77,3 +78,31 @@ def test_summarize_cohorts_detects_consistent_excess():
     assert out["overall"]["mean_excess"] > 0
     assert out["overall"]["t"] > 2
     assert len(out["periods"]) == 3
+
+
+def test_overlapping_tranches_compound_without_costs():
+    dates = [pd.Timestamp(f"2024-0{i}-28", tz="UTC") for i in (1, 2, 3)]
+    prices = pd.DataFrame(
+        {"A": [100.0, 110.0, 121.0]}, index=dates
+    )
+    selections = {d: ["A"] for d in dates}
+    equity = simulate_overlapping_tranches(
+        dates, prices, selections, holding=1, capital=1000.0
+    )
+    assert equity["equity"].tolist() == pytest.approx([1000.0, 1100.0, 1210.0])
+    assert equity["costs"].sum() == 0.0
+
+
+def test_overlapping_tranches_deduct_costs():
+    dates = [pd.Timestamp(f"2024-0{i}-28", tz="UTC") for i in (1, 2)]
+    prices = pd.DataFrame({"A": [100.0, 110.0]}, index=dates)
+    selections = {d: ["A"] for d in dates}
+    cost_fn = lambda notional, side, price: 0.01 * notional  # noqa: E731
+    equity = simulate_overlapping_tranches(
+        dates, prices, selections, holding=1, capital=1000.0, cost_fn=cost_fn
+    )
+    # day 0: buy 1000 -> cost 10 -> invested 990, equity 990
+    assert equity["equity"].iloc[0] == pytest.approx(990.0)
+    # day 1: value 990*1.1 = 1089; sell 1089 (cost 10.89); buy 1089 (cost 10.89)
+    assert equity["costs"].sum() == pytest.approx(10 + 10.89 + 10.89)
+    assert equity["equity"].iloc[1] == pytest.approx(1089 - 10.89 - 10.89)

@@ -1,0 +1,52 @@
+{
+  "capital_inr": 1000000.0,
+  "n_trials": 16,
+  "variants": {
+    "tranches_3": {
+      "months": 176,
+      "total_return_pct": 249.05,
+      "cagr_pct": 8.9,
+      "nifty_cagr_pct": 11.43,
+      "sharpe_annual": 0.592,
+      "nifty_sharpe_annual": 0.761,
+      "sortino_annual": 0.889,
+      "max_drawdown_pct": -31.31,
+      "monthly_excess_ci_pct": [
+        -0.624,
+        0.285
+      ],
+      "excess_thirds_mean_pct": [
+        -0.196,
+        -0.242,
+        -0.095
+      ],
+      "dsr": 0.6071,
+      "cost_drag_pct_per_year": 1.49,
+      "turnover_per_year": 7.74,
+      "verdict": "KILL"
+    },
+    "tranches_6": {
+      "months": 176,
+      "total_return_pct": 258.22,
+      "cagr_pct": 9.09,
+      "nifty_cagr_pct": 11.43,
+      "sharpe_annual": 0.6,
+      "nifty_sharpe_annual": 0.761,
+      "sortino_annual": 0.899,
+      "max_drawdown_pct": -32.29,
+      "monthly_excess_ci_pct": [
+        -0.622,
+        0.3
+      ],
+      "excess_thirds_mean_pct": [
+        -0.109,
+        -0.271,
+        -0.104
+      ],
+      "dsr": 0.6124,
+      "cost_drag_pct_per_year": 0.78,
+      "turnover_per_year": 3.85,
+      "verdict": "KILL"
+    }
+  }
+}

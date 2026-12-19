@@ -124,3 +124,77 @@ def summarize_cohorts(
     chunks = np.array_split(work, periods)
     out["periods"] = [_block(chunk) for chunk in chunks if len(chunk)]
     return out
+
+
+def simulate_overlapping_tranches(
+    dates: list[pd.Timestamp],
+    prices: pd.DataFrame,
+    selections: dict,
+    holding: int,
+    capital: float = 1_000_000.0,
+    cost_fn=None,
+) -> pd.DataFrame:
+    """Monthly rebalance into ``holding`` overlapping EW tranches.
+
+    Each rebalance opens one tranche = equity/holding in the selected names;
+    the oldest tranche is sold when the book is full. ``cost_fn(notional,
+    side, price)`` returns the cost in INR. Fractional shares (a study).
+    """
+    cash = float(capital)
+    tranches: list[dict[str, float]] = []
+    rows = []
+    for date in dates:
+        if date not in prices.index:
+            continue
+        px = prices.loc[date]
+        value = _book_value(px, tranches) + cash
+        traded = 0.0
+        costs = 0.0
+        if len(tranches) >= holding:
+            old = tranches.pop(0)
+            for symbol, shares in old.items():
+                price = float(px.get(symbol, np.nan))
+                if not np.isfinite(price):
+                    continue
+                notional = shares * price
+                cost = cost_fn(notional, "sell", price) if cost_fn else 0.0
+                cash += notional - cost
+                costs += cost
+                traded += notional
+        names = [
+            n for n in selections.get(date, []) if np.isfinite(float(px.get(n, np.nan)))
+        ]
+        if names and holding >= 1:
+            budget = value / holding
+            per_name = budget / len(names)
+            tranche: dict[str, float] = {}
+            for symbol in names:
+                price = float(px[symbol])
+                cost = cost_fn(per_name, "buy", price) if cost_fn else 0.0
+                spend = min(per_name, max(0.0, cash - cost))
+                if spend <= 0:
+                    continue
+                cash -= spend + cost
+                costs += cost
+                traded += spend
+                tranche[symbol] = tranche.get(symbol, 0.0) + spend / price
+            tranches.append(tranche)
+        rows.append(
+            {
+                "timestamp": date,
+                "equity": _book_value(px, tranches) + cash,
+                "traded": traded,
+                "costs": costs,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _book_value(px: pd.Series, tranches: list[dict[str, float]]) -> float:
+    total = 0.0
+    for tranche in tranches:
+        for symbol, shares in tranche.items():
+            price = float(px.get(symbol, np.nan))
+            if np.isfinite(price):
+                total += shares * price
+    return total

@@ -101,3 +101,11 @@ n = 54 quarterly cohorts; PBO used fillna(0) for configs without a valid cohort 
 (documenting a deviation from the literal pre-registration, which could not know the shape).
 "Invite deeper validation" means a broader-universe, portfolio-level walk-forward - NOT paper
 trading and NOT a profitable-strategy claim.
+
+| C26-F2 | Portfolio-level walk-forward of the momentum signal (compounded, overlapping 3- and 6-tranche books, verified per-trade costs incl. DP) | KILL | 176 months (2012-2026). 3 tranches: CAGR 8.90% vs NIFTY 11.43%, Sharpe 0.59 vs 0.76, max DD −31.3%, DSR 0.607, cost drag 1.49%/yr, turnover 7.7×/yr; monthly excess CI [−0.62%, +0.29%], all 3 period thirds negative. 6 tranches: CAGR 9.09%, Sharpe 0.60, DSR 0.612, cost drag 0.78%/yr, thirds also negative. The validated cohort signal does NOT survive portfolio construction against NIFTY 50 | `experiments/cycle_26/configs/p3_momentum_portfolio.yaml`, `experiments/cycle_26/results/p3_momentum_portfolio.json`, `p3_momentum_equity.parquet`, section appended to `LONG_HORIZON_PORTFOLIO.md` |
+
+**C26-F2 conclusion:** the cohort-level DSR pass did not survive compounding, per-name DP costs
+and volatility drag - the portfolio underperforms NIFTY 50 on both CAGR and Sharpe, and the
+excess is indistinguishable from zero with every period third negative. The momentum direction
+is now KILLED at the portfolio level; no further work is justified without a broader universe
+and a fundamentally better signal.

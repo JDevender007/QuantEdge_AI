@@ -1,0 +1,38 @@
+# Momentum portfolio walk-forward - Cycle 26 follow-up (pre-registration)
+# Registered: 2026-12-19, before the run.
+#
+# PURPOSE
+# The momentum signal (12-1, top-10, 3-month hold) passed the deflation
+# battery on COHORT averages. Can it be invested in as a real, compounded
+# portfolio with overlapping tranches and per-trade costs?
+#
+# CONSTRUCTION (fixed in advance)
+# - Rebalance every month-end. Each rebalance opens one tranche = 1/H of the
+#   current equity invested EW in the top-10 momentum names.
+# - Tranches expire after H months (H=3 primary, H=6 secondary), so the book
+#   always holds H overlapping tranches. Fractional shares (a study, not lots).
+# - Costs per trade, from the VERIFIED delivery schedule at the actual trade
+#   notional: statutory charges + brokerage via cost_model.calculate_costs,
+#   plus 7 bps slippage/side, plus the per-scrip DP charge on sells (already in
+#   calculate_costs). This is deliberately harsh for small positions.
+# - Benchmark: NIFTY 50 buy-and-hold over the same window.
+#
+# DATA
+# PIT NIFTY-50 membership, v4 adjusted daily prices, 2012-04..2026-12.
+# Survivorship caveat inherited (current constituents applied historically).
+#
+# METRICS
+# CAGR, annualized Sharpe (monthly), Sortino, max drawdown, turnover and cost
+# drag, monthly excess vs NIFTY with a block-bootstrap CI, Deflated Sharpe
+# (n_trials = 16, the Cycle 26 ledger), and 3 independent period thirds.
+#
+# DECISION RULE (fixed in advance)
+# A variant is INVESTABLE_CANDIDATE only if
+#   net CAGR > NIFTY CAGR AND Sharpe > NIFTY Sharpe AND DSR >= 0.95.
+# Otherwise KILL. Even a candidate is not a profitable-strategy claim - it
+# would need live-cost validation and the paper session.
+#
+# outputs:
+#   results: experiments/cycle_26/results/p3_momentum_portfolio.json
+#   equity: experiments/cycle_26/results/p3_momentum_equity.parquet
+#   report: appended to LONG_HORIZON_PORTFOLIO.md

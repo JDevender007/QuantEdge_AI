@@ -110,3 +110,13 @@ Specification curve (momentum):
 | V7_invvol | 54 | +0.0116 | 2.07 |
 
 Specification robustness: 7/7 variants positive, median t 1.597 -> **SPEC-ROBUST**.
+
+## Momentum portfolio walk-forward (compounded, overlapping tranches)
+
+Capital Rs 1,000,000, monthly rebalance, top-10 EW, verified delivery
+costs per trade (incl. DP), DSR at n_trials = 16.
+
+| Variant | Months | Total | CAGR | NIFTY CAGR | Sharpe | NIFTY Sharpe | Sortino | Max DD | DSR | Cost drag/yr | Turnover/yr | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tranches_3 | 176 | 249.05% | 8.9% | 11.43% | 0.592 | 0.761 | 0.889 | -31.31% | 0.6071 | 1.49% | 7.74x | KILL |
+| tranches_6 | 176 | 258.22% | 9.09% | 11.43% | 0.6 | 0.761 | 0.899 | -32.29% | 0.6124 | 0.78% | 3.85x | KILL |

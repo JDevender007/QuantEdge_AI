@@ -60,3 +60,9 @@ full deflation battery. The combined 6-month lead failed (DSR 0.870). Survivorsh
 and a barely-over-threshold DSR keep this at "invite deeper validation", not a profitable
 strategy: the next step would be a broader-universe, portfolio-level walk-forward.
 
+**Portfolio walk-forward (same day): KILL.** Compounded overlapping books (3 and 6 tranches)
+over 176 months returned CAGR 8.9-9.1% with Sharpe 0.59-0.60 vs NIFTY 50's 11.4% / 0.76;
+max drawdowns −31%; DSR 0.61; monthly excess CI includes zero and all three period thirds are
+negative. The cohort-level result did not survive compounding, per-name DP costs and
+volatility drag. Momentum is closed at the portfolio level.
+
