@@ -1,0 +1,129 @@
+{
+  "tail_metrics_monthly": {
+    "w_ew": {
+      "n": 176,
+      "mean": 0.0101,
+      "vol_annualized": 0.1503,
+      "worst_period": -0.1839,
+      "skew": -0.147,
+      "excess_kurtosis": 3.063,
+      "var95": 0.0528,
+      "cvar95": 0.0871,
+      "var99": 0.0909,
+      "cvar99": 0.154,
+      "parametric_var95": 0.0613,
+      "parametric_cvar95": 0.0794,
+      "max_drawdown": -0.4008
+    },
+    "w_min_variance_shrunk": {
+      "n": 176,
+      "mean": 0.010137,
+      "vol_annualized": 0.1333,
+      "worst_period": -0.1631,
+      "skew": -0.395,
+      "excess_kurtosis": 2.063,
+      "var95": 0.0502,
+      "cvar95": 0.0788,
+      "var99": 0.0823,
+      "cvar99": 0.1287,
+      "parametric_var95": 0.0531,
+      "parametric_cvar95": 0.0692,
+      "max_drawdown": -0.2978
+    },
+    "NIFTY": {
+      "n": 203,
+      "mean": 0.009359,
+      "vol_annualized": 0.1658,
+      "worst_period": -0.2325,
+      "skew": -0.405,
+      "excess_kurtosis": 2.774,
+      "var95": 0.0616,
+      "cvar95": 0.0929,
+      "var99": 0.1023,
+      "cvar99": 0.1493,
+      "parametric_var95": 0.0694,
+      "parametric_cvar95": 0.0894,
+      "max_drawdown": -0.2934
+    }
+  },
+  "vol_targeting": {
+    "baseline": {
+      "sharpe": 0.913,
+      "max_drawdown": -0.2978
+    },
+    "target_10pct": {
+      "sharpe": 0.805,
+      "max_drawdown": -0.2801,
+      "mean_exposure": 0.802,
+      "dsr_n3": 0.9739,
+      "verdict": "KILL"
+    },
+    "target_12pct": {
+      "sharpe": 0.83,
+      "max_drawdown": -0.2978,
+      "mean_exposure": 0.886,
+      "dsr_n3": 0.9774,
+      "verdict": "KILL"
+    },
+    "target_15pct": {
+      "sharpe": 0.868,
+      "max_drawdown": -0.2978,
+      "mean_exposure": 0.937,
+      "dsr_n3": 0.9849,
+      "verdict": "KILL"
+    }
+  },
+  "stress_scenarios": {
+    "paper_book": {
+      "positions": 7,
+      "gross_exposure": 0.3296,
+      "equity_inr": 99967.72
+    },
+    "B1_consecutive_losses": {
+      "typical_loss_inr": 50.0,
+      "worst_loss_inr": 100.0,
+      "daily_limit_inr": 200.0,
+      "weekly_limit_inr": 400.0,
+      "drawdown_limit_inr": 1000.0,
+      "losses_to_daily_typical": 4,
+      "losses_to_daily_worst": 2,
+      "losses_to_weekly_worst": 4,
+      "losses_to_drawdown_worst": 10
+    },
+    "B2_gap_crash": {
+      "gap_5pct": {
+        "equity_impact_pct": -1.648,
+        "equity_impact_inr_20k": -329.59
+      },
+      "gap_10pct": {
+        "equity_impact_pct": -3.296,
+        "equity_impact_inr_20k": -659.18
+      },
+      "gap_20pct": {
+        "equity_impact_pct": -6.592,
+        "equity_impact_inr_20k": -1318.37
+      },
+      "gap_30pct": {
+        "equity_impact_pct": -9.888,
+        "equity_impact_inr_20k": -1977.55
+      }
+    },
+    "B3_correlation_spike": {
+      "portfolio_vol_normal": 0.010799,
+      "portfolio_vol_corr_one": 0.016874,
+      "ratio": 1.563,
+      "mean_pairwise_corr": 0.316
+    },
+    "B4_volatility_spike": {
+      "note": "ATR-based sizing is inverse to ATR: a 3x ATR spike shrinks quantity ~3x",
+      "exposure_after": 0.1099
+    },
+    "B5_liquidity_deterioration": {
+      "note": "Cycle 27 P4: Rs 500k needed 0.003 median bars at 5% participation; with volume /10 it is ~0.03 bars - still not binding for NIFTY-50 names"
+    },
+    "B6_sector_concentration": {
+      "status": "NOT TESTABLE - no sector mapping in the project",
+      "name_concentration": 0.1605
+    }
+  }
+}

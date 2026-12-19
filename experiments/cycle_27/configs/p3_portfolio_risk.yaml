@@ -1,0 +1,47 @@
+# Cycle 27 Phase 3 - Portfolio risk intelligence (pre-registration)
+# Registered: 2026-12-19, before any Phase 3 run.
+#
+# QUESTION
+# Can portfolio-level risk controls (tail metrics, volatility targeting,
+# correlation/concentration awareness, stress scenarios) improve risk-adjusted
+# outcomes or at least bound losses - on top of the existing per-trade engine?
+# Existing risk controls are NOT modified. Live trading stays disabled.
+#
+# INPUTS (existing artifacts only)
+# - experiments/cycle_27/results/portfolio_allocation_equity.parquet
+#   (monthly equity curves: w_min_variance_shrunk, w_ew, ...)
+# - NIFTY 50 daily bars (benchmark)
+# - reports/paper_trading/clock_state.json (paper book: 7 positions, ~33% exposed)
+# - config/risk.yaml (Rs 20k, 0.25%/0.5%, 1%/2%/5% limits, 2 positions)
+# - Cycle 27 Phase 1/2 results (drawdown/cash overlays and GARCH allocation are
+#   already tested there and are NOT re-run here).
+#
+# ANALYSES (fixed in advance)
+# A1 Tail metrics of monthly returns for w_min_variance_shrunk, w_ew and NIFTY:
+#    historical VaR/CVaR at 95/99, worst month, skew, excess kurtosis, max DD.
+# A2 Volatility targeting on w_min_variance_shrunk monthly returns:
+#    exposure = min(1, target / trailing 12-month vol) for targets 10/12/15%,
+#    with a one-way cost of 18.9 bps on |exposure change|. Compared with the
+#    un-targeted series (Sharpe, max DD), DSR at n_trials = 3.
+# B  Stress scenarios on the PAPER book (33% gross exposure):
+#    B1 consecutive losses: with Rs 20k equity, count losses at max risk
+#       (0.5% = Rs 100) until daily 1%, weekly 2% and max-DD 5% trip.
+#    B2 gap crash: -5/-10/-20% single-day market gap applied to gross exposure.
+#    B3 correlation spike: portfolio vol normal vs equicorrelation = 1
+#       (upper bound = sum(w_i * sigma_i)) on the paper book's daily returns.
+#    B4 volatility spike: ATR x3 shrinks ATR-based size ~3x (exposure effect).
+#    B5 liquidity deterioration: days-to-fill from Cycle 27 P4 capacity with
+#       volume divided by 10 at Rs 500k.
+#    B6 sector concentration: NOT TESTABLE - no sector mapping in the project
+#       (documented; name concentration reported instead).
+#
+# DECISION RULES
+# - Vol targeting "improves" only if Sharpe is higher than the untargeted series
+#   AND DSR (n=3) >= 0.95 AND max DD is not worse. Otherwise KILL.
+# - Stress scenarios are BOUNDED-MEASUREMENT only: they report which existing
+#   limit trips and when; they cannot pass or fail a strategy.
+# - Tail metrics are descriptive.
+#
+# outputs:
+#   results: experiments/cycle_27/results/portfolio_risk.json
+#   report: PORTFOLIO_RISK_RESEARCH.md

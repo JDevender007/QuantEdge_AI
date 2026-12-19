@@ -51,7 +51,18 @@ Process notes (recorded, not hidden):
   CAGR 14.95%) beat the Phase 1 inverse-vol variant on 252-day covariance vol (Sharpe 0.858).
   That is a post-hoc observation from a killed test, not a promoted result.
 
-## Phase 3+ - PENDING
+## Phase 3 - portfolio risk intelligence
+
+Pre-registration: `experiments/cycle_27/configs/p3_portfolio_risk.yaml`. Existing risk controls
+unchanged; descriptive/stress measurement only.
+
+| ID | Hypothesis | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C27-P3-A | Tail metrics of the allocation equity curves | DESCRIPTIVE (INFER) | Monthly, 176/203 periods: min-variance vol 13.3% / worst −16.3% / CVaR95 7.9% / max DD −29.8% vs EW 15.0% / −18.4% / 8.7% / −40.1% and NIFTY 16.6% / −23.3% / 9.3% / −29.3%. Historical VaR95 is below the normal approximation everywhere (excess kurtosis 2.1-3.1): fat tails are real | `experiments/cycle_27/results/portfolio_risk.json`, `PORTFOLIO_RISK_RESEARCH.md` |
+| C27-P3-B | Volatility targeting improves the risk-weighted config | **KILL** | Baseline Sharpe 0.913. Targets 10/12/15%: Sharpe 0.805/0.830/0.868 (all lower), max DD −28.0%/−29.8%/−29.8% vs −29.8%. DSR high but the Sharpe rule fails -> vol targeting does NOT help here | same |
+| C27-P3-C | Stress scenarios on the paper book (existing limits) | BOUNDED MEASUREMENT | Gross 32.96%. Gap crash: −5% → −1.65%, −10% → −3.30%, −20% → **−6.59% (breaches the 5% shutdown)**, −30% → −9.89%. At max risk (₹100/trade on ₹20k): daily limit after 2 losses, weekly after 4, drawdown shutdown after 10. Correlation spike 1.56× portfolio vol (mean pairwise 0.32). ATR ×3 shrinks exposure 33%→11%. Liquidity not binding even at 1/10 volume. Sector concentration NOT TESTABLE (no sector mapping); largest name 16.1% | same |
+
+## Phase 4+ - PENDING
 
 Volatility forecasting, portfolio risk intelligence, derivatives data audit, regime-aware
 allocation and final validation are not started (execution control: one phase at a time).
