@@ -1,0 +1,42 @@
+# P7c - Event-window sentiment variant (pre-registration)
+# Campaign: QUANTEDGE AI 2.0 / Phase 7 follow-up
+# Registered: 2026-12-19 (before the run)
+#
+# PURPOSE
+# General aggregated sentiment (all filings) did not add value with either
+# the lexicon or FinBERT. Routine filings dominate. This variant isolates
+# MATERIAL events: only announcements classified as earnings or guidance
+# enter the sentiment aggregation, with the same causal 1d/7d windows.
+#
+# HYPOTHESIS
+# H-P7c: event-window sentiment features improve validation balanced
+# accuracy AND profit factor over the no-sentiment baseline (the same
+# incremental-value protocol used for the general variant).
+#
+# INPUTS
+# Corpus: the FinBERT re-scored copy (data/news/scored_articles_finbert_v1.parquet)
+# read-only - the original store is never modified.
+# Event categories fixed in advance: earnings, guidance.
+#
+# FEATURES (all causal, trailing windows ending at bar t)
+# evt_news_count_1d, evt_news_count_7d, evt_news_sentiment_1d,
+# evt_news_sentiment_7d, evt_news_pos_prob_7d, evt_news_neg_prob_7d,
+# evt_hours_since_last_news
+#
+# PROTOCOL
+# Identical to 2.0-P7-B: purged chronological splits, Logistic Regression,
+# features vs features+event-sentiment, min 30 news-covered rows per split.
+#
+# DECISION RULES
+# - USEFUL only if val balanced accuracy AND val PF both exceed the
+#   no-sentiment baseline. Otherwise KILL (recorded, never removed).
+# - Test is reported only.
+# - No category list or window is changed after seeing results.
+#
+# LEAKAGE GUARDS
+# - Category filter uses the stored classification; windows end at t.
+# - Same split/purge machinery as every model experiment.
+#
+# outputs:
+#   report: experiments/2.0_phase1/reports/p7c_event_sentiment.json
+#   script: scripts/p7c_event_sentiment.py

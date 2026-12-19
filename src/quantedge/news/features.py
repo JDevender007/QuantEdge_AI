@@ -14,6 +14,46 @@ import pandas as pd
 DAY = pd.Timedelta(hours=24)
 WEEK = pd.Timedelta(days=7)
 
+# Event-window variant (2.0 P7c): only material event categories, prefixed.
+EVENT_CATEGORIES = ("earnings", "guidance")
+EVENT_SENTIMENT_COLUMNS = [
+    "evt_news_count_1d",
+    "evt_news_count_7d",
+    "evt_news_sentiment_1d",
+    "evt_news_sentiment_7d",
+    "evt_news_pos_prob_7d",
+    "evt_news_neg_prob_7d",
+    "evt_hours_since_last_news",
+]
+_EVT_RENAME = {
+    "news_count_1d": "evt_news_count_1d",
+    "news_count_7d": "evt_news_count_7d",
+    "news_sentiment_1d": "evt_news_sentiment_1d",
+    "news_sentiment_7d": "evt_news_sentiment_7d",
+    "news_pos_prob_7d": "evt_news_pos_prob_7d",
+    "news_neg_prob_7d": "evt_news_neg_prob_7d",
+    "hours_since_last_news": "evt_hours_since_last_news",
+}
+
+
+def build_event_sentiment_features(
+    bars: pd.DataFrame,
+    articles: pd.DataFrame,
+    symbol: str,
+    event_categories: tuple[str, ...] = EVENT_CATEGORIES,
+) -> pd.DataFrame:
+    """Same causal windows, restricted to material event categories.
+
+    Routine filings dominate the general sentiment features; this isolates
+    earnings/guidance-style events. Columns are prefixed ``evt_`` so both
+    sets can coexist in one panel.
+    """
+    if not articles.empty and "event_category" in articles.columns:
+        articles = articles[articles["event_category"].isin(event_categories)]
+    frame = build_sentiment_features(bars, articles, symbol)
+    keep = ["timestamp", "symbol", *_EVT_RENAME]
+    return frame[keep].rename(columns=_EVT_RENAME)
+
 
 def build_sentiment_features(
     bars: pd.DataFrame, articles: pd.DataFrame, symbol: str

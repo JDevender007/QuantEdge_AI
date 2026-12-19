@@ -181,6 +181,8 @@ def evaluate_incremental_value(
     min_rows_per_split: int = 30,
     random_state: int = 42,
     articles: pd.DataFrame | None = None,
+    sentiment_frames: list[pd.DataFrame] | None = None,
+    sentiment_columns: list[str] | None = None,
 ) -> dict:
     """Protocol: same purged splits + Logistic Regression, features vs
     features+sentiment. Requires enough sentiment-covered rows in EVERY
@@ -205,7 +207,9 @@ def evaluate_incremental_value(
     panel, _ = load_panel(base, symbols, split_config=SplitConfig())
     # merge sentiment features per symbol
     sent_frames = []
-    if articles is not None:
+    if sentiment_frames is not None:
+        sent_frames = list(sentiment_frames)
+    elif articles is not None:
         from quantedge.news.features import build_sentiment_features
 
         for symbol in symbols:
@@ -231,11 +235,16 @@ def evaluate_incremental_value(
     panel = panel[panel[target].notna()].copy()
 
     coverage = {}
+    count_col = next(
+        (c for c in ("news_count_7d", "evt_news_count_7d") if c in panel.columns), None
+    )
     for split in ("train", "val", "test"):
         rows = panel[panel["split"] == split]
         coverage[split] = {
             "rows": int(len(rows)),
-            "with_news_7d": int((rows["news_count_7d"].fillna(0) > 0).sum()),
+            "with_news_7d": (
+                int((rows[count_col].fillna(0) > 0).sum()) if count_col else 0
+            ),
         }
     insufficient = [s for s, c in coverage.items() if c["with_news_7d"] < min_rows_per_split]
     if insufficient:
@@ -252,7 +261,9 @@ def evaluate_incremental_value(
         }
 
     base_features = [s.name for s in FEATURE_REGISTRY if s.name in panel.columns]
-    sent_features = [c for c in SENTIMENT_FEATURE_COLUMNS if c in panel.columns]
+    sent_features = [
+        c for c in (sentiment_columns or SENTIMENT_FEATURE_COLUMNS) if c in panel.columns
+    ]
 
     def _run(cols):
         def make():

@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-12-19T08:19:16.296761+00:00",
+  "corpus": "D:\\Projects\\QuantEdge-AI\\data\\news\\scored_articles_finbert_v1.parquet",
+  "event_categories": [
+    "earnings",
+    "guidance"
+  ],
+  "event_article_counts": {
+    "earnings": 4998,
+    "guidance": 25
+  },
+  "feature_columns": [
+    "evt_news_count_1d",
+    "evt_news_count_7d",
+    "evt_news_sentiment_1d",
+    "evt_news_sentiment_7d",
+    "evt_news_pos_prob_7d",
+    "evt_news_neg_prob_7d",
+    "evt_hours_since_last_news"
+  ],
+  "protocol": {
+    "status": "EVALUATED",
+    "coverage": {
+      "train": {
+        "rows": 83335,
+        "with_news_7d": 1696
+      },
+      "val": {
+        "rows": 38511,
+        "with_news_7d": 4914
+      },
+      "test": {
+        "rows": 39282,
+        "with_news_7d": 5731
+      }
+    },
+    "without_sentiment": {
+      "val": {
+        "balanced_accuracy": 0.3749734325706253,
+        "macro_f1": 0.32816500344057503,
+        "sim_net": 0.49231908162784954,
+        "sim_pf": 1.1371976522578982
+      },
+      "test": {
+        "balanced_accuracy": 0.3710825104903816,
+        "macro_f1": 0.33037515787315896,
+        "sim_net": -0.1176628121958967,
+        "sim_pf": 0.8982858359781789
+      }
+    },
+    "with_sentiment": {
+      "val": {
+        "balanced_accuracy": 0.37546125740216074,
+        "macro_f1": 0.3286574593500191,
+        "sim_net": 0.3007877834123991,
+        "sim_pf": 1.0952935878659733
+      },
+      "test": {
+        "balanced_accuracy": 0.3723702163214135,
+        "macro_f1": 0.33083191697728037,
+        "sim_net": -0.11567648152662635,
+        "sim_pf": 0.8954343719071738
+      }
+    },
+    "val_balanced_accuracy_delta": 0.00048782483153542167,
+    "note": "selection on validation only; test reported untouched"
+  }
+}

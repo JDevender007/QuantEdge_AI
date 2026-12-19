@@ -86,3 +86,22 @@ store was not modified. The incremental-value protocol was re-run in memory
 (val balanced accuracy −0.0047) and slightly worse than the lexicon on PF.
 The P7 verdict remains KILL with both scorers.
 
+## 7. Event-window variant (P7c)
+
+Only earnings/guidance announcements enter the aggregation (same causal
+windows; FinBERT corpus read-only; 4,998 earnings + 25 guidance articles;
+val coverage 4,914 news rows). Pre-registered config
+`experiments/2.0_phase1/configs/p7c_event_sentiment.yaml`:
+
+| Split | Without sentiment | Event-window sentiment |
+|---|---|---|
+| val bacc | 0.3750 | 0.3755 (**+0.0005**) |
+| val PF | 1.137 | 1.095 (**−0.042**) |
+| test bacc | 0.3711 | 0.3724 |
+| test PF | 0.898 | 0.895 |
+
+**KILL**: accuracy ticks up but profit factor falls on validation (the
+pre-registered rule requires both). Event filtering did not turn sentiment
+into a usable feature either.
+
+
