@@ -1,0 +1,782 @@
+{
+  "run_timestamp": "2026-12-19T13:24:03.244049+00:00",
+  "provider": "yahoo_finance_chart",
+  "summary": {
+    "symbols_ok": 0,
+    "symbols_failed": 77,
+    "rows_raw_total": 0,
+    "rows_processed_total": 0
+  },
+  "results": [
+    {
+      "symbol": "^NSEI",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "^INDIAVIX",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ADANIENT",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "AXISBANK",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BEL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BSE",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "CIPLA",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "COALINDIA",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "DRREDDY",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "EICHERMOT",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ETERNAL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "GRASIM",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "HCLTECH",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "HINDALCO",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "INDIGO",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "INFY",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ITC",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "JIOFIN",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "LT",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "M&M",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "MARUTI",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "NESTLEIND",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "NTPC",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ONGC",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "POWERGRID",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "RELIANCE",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "SBILIFE",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "SBIN",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "TATACONSUM",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "TATASTEEL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "TCS",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "TECHM",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "TITAN",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "TMPV",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "TRENT",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ABB",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ACC",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BANKBARODA",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BHEL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BPCL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "BRITANNIA",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "DIVISLAB",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "GAIL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "HINDPETRO",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "IDEA",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "IOC",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "LUPIN",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "PNB",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "SHREECEM",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "TATAPOWER",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "UPL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "VEDL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "WIPRO",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "YESBANK",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    },
+    {
+      "symbol": "ZEEL",
+      "status": "failed",
+      "rows_raw": 0,
+      "rows_processed": 0,
+      "raw_path": null,
+      "processed_path": null,
+      "report": {},
+      "error": "Unsupported period '60d'; expected one of ['10y', '1d', '1mo', '1y', '2y', '3mo', '5d', '5y', '6mo', 'max', 'ytd']"
+    }
+  ]
+}

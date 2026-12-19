@@ -1,0 +1,54 @@
+# P2 intraday event research - Cycle 26 Phase 2 (pre-registration)
+# Registered: 2026-12-19, BEFORE the confirmation run.
+#
+# HONESTY NOTE: an exploratory run was executed first (before this file was
+# written) with H7 defined on NIFTY VWAP; the index has no reliable volume, so
+# H7 produced zero entries. That run is preserved as
+# experiments/cycle_26/results/p2_intraday_events_exploratory.json and the
+# exploratory trade parquets. The rule definitions below are identical to the
+# code that produced it EXCEPT H7 (price-based confirmation) and the added
+# forward-return diagnostic. Results are reported as exploratory vs
+# confirmation, never merged.
+#
+# DATA
+# Yahoo 5m bars, 75 symbols, 21 sessions (2026-11-19 .. 2026-12-18), fetched
+# 2026-12-19; no 15m history. 5m bars cannot establish tick-level execution
+# quality.
+#
+# HYPOTHESES (long unless stated; one entry per symbol-day each)
+H1_orb_baseline: close > OR-high and close > session VWAP and ema9 > ema20
+                 and relative volume >= 1 and before 14:30 IST
+H2_vwap_continuation: close > VWAP and VWAP 3-bar slope > 0 and ema9 > ema20
+                 and before 14:30
+H3_volume_confirmed_breakout: H1 with relative volume >= 2
+H4_volatility_expansion: close > OR-high and 5-bar range > 1.5 x mean 20-bar range
+                 and before 14:30
+H5_failed_breakout_reversal: broke above OR-high earlier, then closes back below
+                 it -> SHORT, before 14:30
+H6_time_of_day: H1 restricted to 09:45-10:45
+H7_market_confirmation: H1 and NIFTY 5m close > NIFTY session EMA-20
+                 (price-based; index volume is unreliable)
+#
+# EXECUTION
+entry: open of the bar AFTER the signal bar (never same-bar)
+stop: 1.5 x ATR14 (signal bar); target: 2R; stop assumed hit before target
+forced_exit: 15:15 IST
+costs: config/costs.yaml intraday schedule (verified 2026-12-18) +
+       7 bps slippage/side (5 bps + 2 bps half spread)
+#
+# METRICS
+primary: mean net bps per trade with a 95% cluster bootstrap CI (by date)
+secondary: profit factor, win rate, median, max drawdown, Sharpe per date
+forward diagnostic: net bps at 1/3/6/12/24 bars after entry (statutory costs
+included, slippage NOT included) - isolates entry edge from exit rules
+regime: production regime_rule at trade date (attribution only)
+#
+# DECISION RULE (fixed in advance)
+# A hypothesis is USEFUL only if mean net bps > 0 AND the CI lower bound > 0.
+# Otherwise KILL. Even USEFUL would only earn further validation: at 21
+# sessions nothing here can be a "profitable strategy".
+#
+# outputs:
+#   results: experiments/cycle_26/results/p2_intraday_events.json
+#   trades: experiments/cycle_26/results/p2_trades_<H>.parquet
+#   report: INTRADAY_EVENT_RESEARCH.md

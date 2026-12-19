@@ -1,0 +1,216 @@
+{
+  "data": {
+    "symbols": 75,
+    "sessions": 21,
+    "window": [
+      "2026-11-19 03:45:00+00:00",
+      "2026-12-18 10:00:00+00:00"
+    ],
+    "market_confirmation_available": true,
+    "note": "bar-level 5m evidence only; no tick-level claims"
+  },
+  "costs": {
+    "intraday_schedule": "config/costs.yaml (verified 2026-12-18)",
+    "slippage_bps_per_side": 5.0,
+    "half_spread_bps": 2.0
+  },
+  "hypotheses": {
+    "H1_orb_baseline": {
+      "entries": 682,
+      "n_trades": 682,
+      "win_rate": 0.2918,
+      "profit_factor": 0.421,
+      "mean_net_bps": -22.1,
+      "median_net_bps": -46.66,
+      "total_net_bps": -15070.6,
+      "mean_ci_bps": [
+        -28.1,
+        -17.2
+      ],
+      "max_drawdown_pct": -150.67,
+      "sharpe_per_date": -40.302,
+      "exit_reasons": {
+        "STOP": 467,
+        "TARGET": 175,
+        "FORCED": 40
+      },
+      "by_regime": {
+        "BULL_TREND": {
+          "n_trades": 509,
+          "mean_net_bps": -22.33,
+          "profit_factor": 0.421
+        },
+        "HIGH_VOLATILITY": {
+          "n_trades": 126,
+          "mean_net_bps": -28.37,
+          "profit_factor": 0.307
+        }
+      }
+    },
+    "H2_vwap_continuation": {
+      "entries": 1325,
+      "n_trades": 1324,
+      "win_rate": 0.2855,
+      "profit_factor": 0.4,
+      "mean_net_bps": -22.7,
+      "median_net_bps": -46.22,
+      "total_net_bps": -30052.3,
+      "mean_ci_bps": [
+        -29.1,
+        -16.6
+      ],
+      "max_drawdown_pct": -301.9,
+      "sharpe_per_date": -29.272,
+      "exit_reasons": {
+        "STOP": 888,
+        "TARGET": 306,
+        "FORCED": 130
+      },
+      "by_regime": {
+        "BULL_TREND": {
+          "n_trades": 954,
+          "mean_net_bps": -20.44,
+          "profit_factor": 0.446
+        },
+        "HIGH_VOLATILITY": {
+          "n_trades": 299,
+          "mean_net_bps": -32.49,
+          "profit_factor": 0.234
+        }
+      }
+    },
+    "H3_volume_confirmed_breakout": {
+      "entries": 546,
+      "n_trades": 546,
+      "win_rate": 0.3077,
+      "profit_factor": 0.467,
+      "mean_net_bps": -18.73,
+      "median_net_bps": -44.25,
+      "total_net_bps": -10226.0,
+      "mean_ci_bps": [
+        -26.1,
+        -12.0
+      ],
+      "max_drawdown_pct": -102.24,
+      "sharpe_per_date": -19.636,
+      "exit_reasons": {
+        "STOP": 352,
+        "TARGET": 148,
+        "FORCED": 46
+      },
+      "by_regime": {
+        "BULL_TREND": {
+          "n_trades": 401,
+          "mean_net_bps": -18.99,
+          "profit_factor": 0.465
+        },
+        "HIGH_VOLATILITY": {
+          "n_trades": 107,
+          "mean_net_bps": -27.25,
+          "profit_factor": 0.302
+        }
+      }
+    },
+    "H4_volatility_expansion": {
+      "entries": 735,
+      "n_trades": 735,
+      "win_rate": 0.283,
+      "profit_factor": 0.409,
+      "mean_net_bps": -23.41,
+      "median_net_bps": -48.02,
+      "total_net_bps": -17205.4,
+      "mean_ci_bps": [
+        -29.8,
+        -17.9
+      ],
+      "max_drawdown_pct": -172.12,
+      "sharpe_per_date": -32.275,
+      "exit_reasons": {
+        "STOP": 507,
+        "TARGET": 177,
+        "FORCED": 51
+      },
+      "by_regime": {
+        "BULL_TREND": {
+          "n_trades": 549,
+          "mean_net_bps": -23.1,
+          "profit_factor": 0.416
+        },
+        "HIGH_VOLATILITY": {
+          "n_trades": 136,
+          "mean_net_bps": -30.99,
+          "profit_factor": 0.285
+        }
+      }
+    },
+    "H5_failed_breakout_reversal": {
+      "entries": 831,
+      "n_trades": 820,
+      "win_rate": 0.2988,
+      "profit_factor": 0.446,
+      "mean_net_bps": -21.3,
+      "median_net_bps": -48.33,
+      "total_net_bps": -17465.8,
+      "mean_ci_bps": [
+        -29.6,
+        -10.9
+      ],
+      "max_drawdown_pct": -175.03,
+      "sharpe_per_date": -14.571,
+      "exit_reasons": {
+        "STOP": 527,
+        "TARGET": 192,
+        "FORCED": 101
+      },
+      "by_regime": {
+        "BULL_TREND": {
+          "n_trades": 614,
+          "mean_net_bps": -20.06,
+          "profit_factor": 0.472
+        },
+        "HIGH_VOLATILITY": {
+          "n_trades": 165,
+          "mean_net_bps": -21.12,
+          "profit_factor": 0.446
+        }
+      }
+    },
+    "H6_time_of_day": {
+      "entries": 277,
+      "n_trades": 277,
+      "win_rate": 0.3141,
+      "profit_factor": 0.499,
+      "mean_net_bps": -21.0,
+      "median_net_bps": -53.15,
+      "total_net_bps": -5815.9,
+      "mean_ci_bps": [
+        -29.9,
+        -12.9
+      ],
+      "max_drawdown_pct": -58.17,
+      "sharpe_per_date": -20.435,
+      "exit_reasons": {
+        "STOP": 188,
+        "TARGET": 82,
+        "FORCED": 7
+      },
+      "by_regime": {
+        "BULL_TREND": {
+          "n_trades": 206,
+          "mean_net_bps": -22.04,
+          "profit_factor": 0.482
+        },
+        "HIGH_VOLATILITY": {
+          "n_trades": 46,
+          "mean_net_bps": -30.02,
+          "profit_factor": 0.388
+        }
+      }
+    },
+    "H7_market_confirmation": {
+      "entries": 0,
+      "n_trades": 0,
+      "by_regime": {}
+    }
+  }
+}

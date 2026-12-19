@@ -39,7 +39,26 @@ even though AUC was marginally above the 0.5 trigger.
 
 ## Phase 2 - intraday event-driven research
 
-PENDING (execution control: not started until Phase 1 is reported and approved).
+Pre-registration: `experiments/cycle_26/configs/p2_intraday_events.yaml` (written after an
+exploratory run; the exploratory results are preserved separately and never merged).
+Data: Yahoo 5m bars, 75 symbols, 21 sessions (2026-11-19..12-18); no 15m history.
+Execution: next-bar open, stop-before-target, forced flat 15:15 IST, verified intraday
+statutory charges + 7 bps/side slippage.
+
+| ID | Hypothesis | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C26-P2-H1 | Opening-range breakout (baseline rule) | KILL | 682 trades, mean −22.1 bps (CI −28.1..−17.2), PF 0.421 | `experiments/cycle_26/results/p2_intraday_events.json` |
+| C26-P2-H2 | VWAP trend continuation | KILL | 1,324 trades, −22.7 bps (−29.1..−16.6), PF 0.400 | same |
+| C26-P2-H3 | Volume-confirmed breakout | KILL | 546 trades, −18.7 bps (−26.1..−12.0), PF 0.467 | same |
+| C26-P2-H4 | Intraday volatility expansion | KILL | 735 trades, −23.4 bps (−29.8..−17.9), PF 0.409 | same |
+| C26-P2-H5 | Failed-breakout reversal (short) | KILL | 820 trades, −21.3 bps (−29.6..−10.9), PF 0.446 | same |
+| C26-P2-H6 | Time-of-day conditional | KILL | 277 trades, −21.0 bps (−29.9..−12.9), PF 0.499 | same |
+| C26-P2-H7 | Market confirmation (NIFTY EMA trend) | KILL | 614 trades, −18.9 bps (−24.5..−14.1), PF 0.470 | same |
+
+Entry-edge diagnostic (net bps at 1..24 bars, statutory costs, no slippage): negative at
+every horizon for every hypothesis (−1.1 to −12.3 bps) - there is no gross entry edge to
+harvest. Regime splits are all negative (BULL_TREND −20..−23 bps; HIGH_VOLATILITY −20..−32).
+No hypothesis passed; nothing is promoted. Report: `INTRADAY_EVENT_RESEARCH.md`.
 
 ## Phase 3 - long-horizon portfolio construction
 
