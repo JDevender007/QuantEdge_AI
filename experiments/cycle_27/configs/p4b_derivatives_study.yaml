@@ -1,0 +1,44 @@
+# Derivatives daily study - Cycle 27 follow-up (pre-registration)
+# Registered: 2026-12-20, before the run.
+#
+# PURPOSE
+# The Phase 4 audit verified that the NSE UDiFF F&O bhavcopy is free and daily.
+# This step ingests ONE year of NIFTY index futures/options summaries and runs
+# a first, descriptive predictive check. No strategy, no promotion.
+#
+# DATA
+# NSE UDiFF F&O bhavcopy, one file per trading day, 2025-12-01 .. 2026-12-19.
+# Stored: near-month NIFTY futures (settle, OI, volume), underlying spot from
+# the file, and nearest-expiry option OI sums (calls/puts). Raw zips stay in
+# TEMP and are deleted; only the compact daily summary is kept.
+#
+# SIGNALS (all same-day close, evaluated against FUTURE returns only)
+# S1 basis_bps   = (near future settle - spot) / spot * 1e4
+# S2 basis_chg5  = 5-day change of basis_bps
+# S3 oi_chg_pct  = near-future OI % change
+# S4 pcr         = put OI / call OI (nearest expiry)
+#
+# TARGETS
+# next 1-day and next 5-day NIFTY (spot) log return.
+#
+# METRICS
+# Spearman IC with t (naive), and for the 5-day target also non-overlapping
+# (every 5th date) IC t. Top/bottom quintile mean forward return spread.
+# Deflated Sharpe on a simple sign-based daily return series per signal with
+# n_trials = 4.
+#
+# DECISION RULES
+# - DESCRIPTIVE ONLY: this cannot pass or fail a strategy, and nothing is
+#   promoted. A signal is flagged "worth studying" only if |IC t| > 2 on BOTH
+#   the 1-day and 5-day targets with the SAME sign, and the non-overlapping
+#   5-day t > 2. Otherwise it is recorded as no signal.
+# - No lookback, window or signal is changed after seeing results.
+#
+# LEAKAGE GUARDS
+# - Basis/OI/PCR at t use only day t data; returns are strictly after t.
+# - Non-overlapping subsample for the overlapping 5-day target.
+#
+# outputs:
+#   dataset: experiments/cycle_27/datasets/nifty_derivatives_daily.parquet
+#   results: experiments/cycle_27/results/derivatives_study.json
+#   report: experiments/cycle_27/reports/derivatives_study.md

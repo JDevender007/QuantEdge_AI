@@ -113,5 +113,19 @@ sensitivity, which is independent of that guard.
 **Cycle 27 is now closed:** no direction passed its pre-registered rule, and the strongest
 one (risk-based allocation) is not specification-robust.
 
+## Follow-up - NIFTY derivatives daily study
+
+Pre-registration: `experiments/cycle_27/configs/p4b_derivatives_study.yaml`. NSE UDiFF F&O
+bhavcopy ingested for 2025-12-01..2026-12-19 (259 trading days; raw files not kept), near-month
+NIFTY futures + nearest-expiry option OI, descriptive predictive check only.
+
+| ID | Hypothesis | Status | Key measured result | Artifacts |
+|---|---|---|---|---|
+| C27-F2 | Basis / OI change / PCR predict NIFTY returns | NO SIGNAL | basis: IC 1d −0.084 (t −1.34), IC 5d −0.184 (t −2.97), non-overlap 5d −0.198 (t −1.42); OI change: −0.109 / −0.191 / −0.047 (t −0.33); basis change and PCR ≈ 0. None meets the rule (\|t\|>2 on both horizons, same sign, non-overlap t>2). The negative 5-day IC of basis/OI is directionally interesting but not robust | `experiments/cycle_27/datasets/nifty_derivatives_daily.parquet`, `experiments/cycle_27/results/derivatives_study.json`, `experiments/cycle_27/reports/derivatives_study.md`, `scripts/cycle27_derivatives_study.py` |
+
+Note: 259 days is a short sample for a 5-day target; the non-overlapping check (52 points) is
+what kills the two marginal signals. Re-testing would need a longer archive (pre-UDiFF
+history remains unverified).
+
 Volatility forecasting, portfolio risk intelligence, derivatives data audit, regime-aware
 allocation and final validation are not started (execution control: one phase at a time).

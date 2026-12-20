@@ -1,0 +1,95 @@
+{
+  "n_days": 259,
+  "n_trials": 4,
+  "signals": {
+    "basis_bps": {
+      "ic1": {
+        "ic": -0.0839,
+        "t": -1.337,
+        "n": 254
+      },
+      "ic5": {
+        "ic": -0.1842,
+        "t": -2.974,
+        "n": 254
+      },
+      "ic5_nonoverlap": {
+        "ic": -0.1983,
+        "t": -1.416,
+        "n": 51
+      },
+      "n": 254,
+      "n_nonoverlap": 51,
+      "dsr_sign_ls": 0.022,
+      "quintile_spread_5d_pct": -0.881,
+      "worth_studying": false
+    },
+    "basis_chg5": {
+      "ic1": {
+        "ic": -0.0106,
+        "t": -0.167,
+        "n": 249
+      },
+      "ic5": {
+        "ic": -0.009,
+        "t": -0.141,
+        "n": 249
+      },
+      "ic5_nonoverlap": {
+        "ic": 0.0025,
+        "t": 0.018,
+        "n": 50
+      },
+      "n": 249,
+      "n_nonoverlap": 50,
+      "dsr_sign_ls": 0.1928,
+      "quintile_spread_5d_pct": 0.101,
+      "worth_studying": false
+    },
+    "oi_chg_pct": {
+      "ic1": {
+        "ic": -0.1086,
+        "t": -1.73,
+        "n": 253
+      },
+      "ic5": {
+        "ic": -0.1905,
+        "t": -3.074,
+        "n": 253
+      },
+      "ic5_nonoverlap": {
+        "ic": -0.0473,
+        "t": -0.332,
+        "n": 51
+      },
+      "n": 253,
+      "n_nonoverlap": 51,
+      "dsr_sign_ls": 0.0091,
+      "quintile_spread_5d_pct": -0.889,
+      "worth_studying": false
+    },
+    "pcr": {
+      "ic1": {
+        "ic": 0.0129,
+        "t": 0.204,
+        "n": 254
+      },
+      "ic5": {
+        "ic": 0.0461,
+        "t": 0.732,
+        "n": 254
+      },
+      "ic5_nonoverlap": {
+        "ic": 0.0574,
+        "t": 0.402,
+        "n": 51
+      },
+      "n": 254,
+      "n_nonoverlap": 51,
+      "dsr_sign_ls": 0.2958,
+      "quintile_spread_5d_pct": 0.977,
+      "worth_studying": false
+    }
+  },
+  "any_worth_studying": false
+}
