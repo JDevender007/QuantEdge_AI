@@ -127,5 +127,12 @@ Note: 259 days is a short sample for a 5-day target; the non-overlapping check (
 what kills the two marginal signals. Re-testing would need a longer archive (pre-UDiFF
 history remains unverified).
 
+## Follow-up - pre-UDiFF archive probe
+
+| ID | Item | Status | Result |
+|---|---|---|---|
+| C27-F3 | Retrieve pre-2024 derivatives bhavcopy | **BLOCKED** | UDiFF-pattern archive exists from 2024-01-01 (HTTP 200) but not 2023-01-02 or earlier (404). Legacy paths on `archives.nseindia.com` / `nsearchives.nseindia.com` return 503 even with browser-like User-Agent/Referer (WAF-style block, 8 date probes). Feasible extension: 2024-01 onward (~3x the original sample) from the verified archive. |
+| C27-F4 | Extend the derivatives study to 2024-01..2026-12 (731 days) | **ONE SIGNAL PASSES** (descriptive) | OI change: IC 1d −0.077 (t −2.08), 5d −0.152 (t −4.14), non-overlap 5d −0.198 (t −2.41), Q5-Q1 −0.70% -> worth_studying TRUE (rising near-month OI predicts LOWER NIFTY returns over 1-5 days). Basis: −0.075/−0.146 (t −3.97) but non-overlap t −1.58 -> no. Basis change and PCR: no. This is a descriptive signal, not a strategy: at ~70 bps per 5 days it would be roughly cost-neutral for a long-short even before further validation | `experiments/cycle_27/results/derivatives_study_extended.json`, `experiments/cycle_27/reports/derivatives_study_extended.md`, `experiments/cycle_27/datasets/nifty_derivatives_daily.parquet` (731 days) |
+
 Volatility forecasting, portfolio risk intelligence, derivatives data audit, regime-aware
 allocation and final validation are not started (execution control: one phase at a time).

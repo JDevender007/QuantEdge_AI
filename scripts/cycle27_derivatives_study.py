@@ -193,6 +193,7 @@ def main() -> int:
     parser.add_argument("--start", default="2025-12-01")
     parser.add_argument("--end", default="2026-12-19")
     parser.add_argument("--study-only", action="store_true")
+    parser.add_argument("--tag", default="", help="suffix for the output artifacts")
     args = parser.parse_args()
 
     if args.study_only:
@@ -204,13 +205,14 @@ def main() -> int:
         session.headers.update({"User-Agent": "Mozilla/5.0 (research; quantedge)"})
         data = ingest(args.start, args.end, session)
     result = study(data)
+    suffix = f"_{args.tag}" if args.tag else ""
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / "derivatives_study.json").write_text(
+    (RESULTS / f"derivatives_study{suffix}.json").write_text(
         json.dumps(result, indent=2), encoding="utf-8"
     )
     REPORTS.mkdir(parents=True, exist_ok=True)
-    (REPORTS / "derivatives_study.md").write_text(render(result), encoding="utf-8")
-    print(f"written: {RESULTS / 'derivatives_study.json'}")
+    (REPORTS / f"derivatives_study{suffix}.md").write_text(render(result), encoding="utf-8")
+    print(f"written: {RESULTS / f'derivatives_study{suffix}.json'}")
     return 0
 
 
